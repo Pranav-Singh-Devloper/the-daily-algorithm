@@ -1,14 +1,28 @@
+// Single source of copy. Sources: résumé (Dec 2026), github.com/Pranav-Singh-Devloper,
+// linkedin.com/in/pranav-singh-developer. `##phrase##` renders as an azure highlight.
+
 export const PERSON = {
   name: "Pranav Singh",
   shortName: "P. Singh",
-  role: "Student · Aspiring AI/ML Engineer",
+  role: "AI/ML Engineer · Open-Source Contributor",
   school: "Newton School of Technology, Rishihood University — B.Tech CS & AI, Class of 2028",
   email: "pranav.singh2024@nst.rishihood.edu.in",
   phone: "+91 7063992027",
-  github: "#",
-  linkedin: "#",
-  portrait:
-    "https://customer-assets-wrfwihn1.emergentagent.net/job_daily-ai-dispatch--6jak4ttr/artifacts/e8f48a022346f43f_IMG_5528%20-%20Edited.png",
+  tagline: "Building AI systems that move beyond the demo.",
+  summary:
+    "AI/ML engineer working on multi-agent systems, retrieval and agent memory, who fixes bugs upstream in crewAI, JdeRobot and Apicurio.",
+  status: "Open to AI/ML internships",
+  location: "Delhi NCR, India",
+  github: "https://github.com/Pranav-Singh-Devloper",
+  linkedin: "https://www.linkedin.com/in/pranav-singh-developer/",
+  huggingface: "https://huggingface.co/pranav-singh-developer-1",
+  kaggle: "https://www.kaggle.com/pranavsinghdeveloper",
+  leetcode: "https://leetcode.com/u/hawkeye_1/",
+  codeforces: "https://codeforces.com/profile/hawkeye_1",
+  codechef: "https://www.codechef.com/users/hawkeye_1",
+  instagram: "https://www.instagram.com/pranav_singh_0924/",
+  resumePdf: "/Pranav_Singh_Resume.pdf",
+  portrait: "/images/portrait.webp",
 };
 
 export const EDUCATION = [
@@ -18,45 +32,56 @@ export const EDUCATION = [
 ];
 
 export const HIGHLIGHTS = [
-  { value: "19", label: "agents in one medical AI system — architected in LangGraph at Slay Health" },
-  { value: "~300ms", label: "time-to-first-token shipped on a production WhatsApp RAG chatbot" },
-  { value: "250+", label: "competitive-programming problems solved across platforms" },
-  { value: "2", label: "AI/ML internships on the record — Slay Health & The MA Studio" },
+  { value: "19", label: "agents in one diagnostic AI system, architected in LangGraph at Slay Health" },
+  { value: "7", label: "pull requests merged into crewAI, JdeRobot and Apicurio Registry" },
+  { value: "1st", label: "of 150 teams picked for AI Studio (NVIDIA RTX PRO 4000 Blackwell)" },
+  { value: "5×", label: "hackathon winner, including DECODE 2025; Mumbai Hacks 2025 finalist" },
 ];
 
 export const TICKER_ITEMS = [
   "EXTRA! EXTRA! READ ALL ABOUT IT",
-  "AI/ML STUDENT ENGINEER SEEKS INTERNSHIP IN ML, GENAI & DEEP LEARNING",
-  "ARCHITECTED A 19-AGENT MEDICAL AI SYSTEM IN LANGGRAPH",
-  "WINNER — DECODE 2025 HACKATHON",
-  "PRODUCTION RAG ON GROQ, AWS BEDROCK & GEMINI",
-  "250+ PROBLEMS SOLVED — NO TENSOR TOO LARGE",
+  "AI/ML ENGINEER SEEKS INTERNSHIP IN AGENTS, RAG & DEEP LEARNING",
+  "PATCH MERGED INTO crewAI (★62K)",
+  "RANKED 1ST OF 150 TEAMS AT AI STUDIO",
+  "ENGRAM: BITEMPORAL MEMORY FOR AI AGENTS — 99% RECALL@8",
+  "19-AGENT DIAGNOSTIC SYSTEM SHIPPED AT SLAY HEALTH",
+  "FLAGLENS LANDS ON OPEN VSX",
+  "5× HACKATHON WINNER · MUMBAI HACKS 2025 FINALIST",
 ];
 
 export const NAV_LINKS = [
-  { id: "front-page", label: "Front Page" },
-  { id: "dispatches", label: "Dispatches" },
-  { id: "features", label: "Features" },
-  { id: "honours", label: "Honours" },
-  { id: "almanac", label: "Almanac" },
-  { id: "letters", label: "Letters" },
+  { id: "front-page", label: "Front Page", sub: "Home", tab: "Front Page" },
+  { id: "dispatches", label: "Dispatches", sub: "Experience", tab: "Experience" },
+  { id: "features", label: "Features", sub: "Projects", tab: "Projects" },
+  { id: "wire", label: "The Wire", sub: "Open Source" },
+  { id: "almanac", label: "Almanac", sub: "Skills" },
+  { id: "honours", label: "Honours", sub: "Achievements", tab: "Honours" },
+  { id: "letters", label: "Letters", sub: "Contact", tab: "Contact" },
 ];
 
 export const AT_A_GLANCE = [
-  ["FIELD", "LLM Engineering · Multi-Agent Systems · RAG"],
+  ["FIELD", "Multi-agent systems · RAG · Agent memory · Deep learning"],
   ["DEGREE", "B.Tech CS & AI, Newton School of Technology, 2024–2028"],
-  ["PROOF OF WORK", "19-agent medical AI system · production RAG · 250+ problems solved"],
+  ["PROOF OF WORK", "19-agent diagnostic system · 7 upstream merges · Engram · FlagLens"],
   ["STATUS", "OPEN TO AI/ML & GENAI INTERNSHIPS"],
 ];
 
 export const EXPERIENCES = [
   {
-    role: "LLM Engineering Intern",
-    org: "Slay Health, Delhi",
-    period: "MAY 2026 — PRESENT",
-    location: "DELHI",
+    role: "AI Engineering Intern",
+    org: "Slay Health",
+    period: "MAY 2026 — JULY 2026",
+    location: "DELHI · ON-SITE",
     summary:
-      "Architected a ##hierarchical 19-agent medical AI system## in LangGraph with fan-out/fan-in orchestration and CoT/ToT reasoning. Built production RAG pipelines with hybrid BGE + BM25 retrieval fused via Reciprocal Rank Fusion; integrated Groq, OpenRouter, AWS Bedrock and Gemini via FastAPI; ran MedGemma VLM locally via 4-bit quantization; and shipped a WhatsApp RAG chatbot on Supabase + pgvector at ##~300ms time-to-first-token##.",
+      "Architected a ##hierarchical 19-agent diagnostic system## in LangGraph with parallel fan-out/fan-in and custom reducers. Built hybrid dense-sparse RAG (BGE + BM25, Reciprocal Rank Fusion, gating) to cut hallucinations; productionised PDF/OCR extraction with Pydantic v2-validated JSON; routed work across Claude, Gemini, Llama and Groq by latency and cost; ran 4-bit VLMs in-house; and shipped a WhatsApp chatbot with Whisper/Sarvam voice input at ##~300ms time-to-first-token##.",
+  },
+  {
+    role: "Open-Source Contributor",
+    org: "crewAI · JdeRobot · Apicurio Registry · Flagsmith",
+    period: "NOV 2026 — PRESENT",
+    location: "REMOTE",
+    summary:
+      "Reproduce the bug, file the issue, send a small focused fix. ##7 pull requests merged## upstream: a UTF-8 fix in the crewAI CLI (★62k), websocket and stderr fixes across JdeRobot's RoboticsAcademy and RoboticsApplicationManager, and REST validation and pagination fixes in Apicurio Registry. Five more are in review, including Flagsmith (★10.6k).",
   },
   {
     role: "AI/ML Development Intern",
@@ -64,68 +89,240 @@ export const EXPERIENCES = [
     period: "MAY 2025 — JULY 2025",
     location: "REMOTE",
     summary:
-      "Architected a ##hybrid retrieval system## using MongoDB Atlas Search and BM25 to significantly improve context retrieval across LLM-powered workflows. Built asynchronous FastAPI REST APIs on OpenRouter and Together AI, restructured database schemas and migrations, secured endpoints with Supabase Auth and JWT, and supported deployment on Railway and Vercel.",
+      "Chose foundation models on OpenRouter and Together AI and designed ##lexical-semantic retrieval## on MongoDB Atlas Search (BM25 with a 70B model). Wrote async FastAPI services that stay non-blocking under load, deployed on Railway and Vercel; migrated database schemas and secured sessions with Supabase Auth and JWT; prototyped Streamlit and Vite/Tailwind test consoles. Started as a UI/UX developer intern, improving SEO and front-end performance.",
+  },
+  {
+    role: "Secretary",
+    org: "Google Developer Group, Rishihood University",
+    period: "JAN 2025 — JAN 2026",
+    location: "SONIPAT · ON-SITE",
+    summary:
+      "Ran operations, communications and logistics for the campus developer community. Managed two hackathons end to end: Ideaverse, an intra-college innovation sprint, and the ##NST Hackathon## at the Neutron tech fest, an inter-college event with a ₹70,000+ prize pool. Coordinated sponsors, mentors and faculty, and handled registrations and on-ground operations.",
   },
 ];
 
+// slug = first word of the title, lowercased (/projects/engram)
 export const PROJECTS = [
   {
-    title: "Engram: Persistent Memory Engine for AI Agents",
-    category: "FEATURE ARTICLE · AGENTIC MEMORY",
+    title: "Engram: Bitemporal Memory Engine for AI Agents",
+    category: "FEATURE ARTICLE · AGENT MEMORY",
+    date: "OCTOBER 2026",
     summary:
-      "A long-term memory engine for AI agents in TypeScript on Postgres plus pgvector, storing facts as ##immutable bitemporal versions## with rule-first conflict resolution and an LLM-based adjudication layer, exposed through ##6 MCP tools over stdio and HTTP##. Hybrid recall combines fact and episode vectors, full-text search and entity-graph hops, fused via Reciprocal Rank Fusion, with reversible decay and nightly consolidation.",
-    image:
-      "https://images.unsplash.com/photo-1664854953181-b12e6dda8b7c?crop=entropy&cs=srgb&fm=jpg&q=80&w=1600",
-    tags: ["TypeScript", "PostgreSQL", "pgvector", "MCP", "RRF"],
-    metrics: "45% LongMemEval-S · 640 Tests · 6 MCP Tools",
+      "A TypeScript memory engine for LLM assistants on Postgres, served as a ##6-tool MCP server## over stdio and HTTP. Every fact is an immutable bitemporal version (valid time and record time), so contradictions resolve in one transaction. Recall fuses HNSW vectors, full-text and entity-graph search through Reciprocal Rank Fusion, with nightly decay and consolidation. Benchmarked against top-k, full-context and LongMemEval-S baselines: ##99% recall@8##.",
+    image: "/images/projects/engram-card.jpg",
+    tags: ["TypeScript", "Postgres + pgvector", "MCP", "RRF", "LLM-as-judge"],
+    metrics: "99% Recall@8 · κ = 1.00 · 640 Tests · 6 MCP Tools",
     featured: true,
+    links: {
+      github: "https://github.com/Pranav-Singh-Devloper/Engram",
+      demo: "https://engram-lime.vercel.app",
+      video: "https://huggingface.co/datasets/pranav-singh-developer-1/engram-media/resolve/main/engram-film-1080p.mp4",
+      extra: { label: "Architecture explorer", href: "https://engram-lime.vercel.app/architecture" },
+    },
+    gallery: [
+      ["/images/projects/engram-hero.gif", "The hosted demo: a move to Berlin, a correction from Initech to Acme, then the entity timeline on both time axes."],
+      ["/images/projects/engram-film-poster.jpg", "From the 4-minute film: the write path, from chat turn to versioned facts."],
+    ],
+    caseStudy: {
+      problem:
+        "Chat assistants forget everything between sessions. The usual fix, retrieving old messages by similarity, cannot tell which of two contradicting messages is current.",
+      approach: [
+        "Episodes are stored as they arrive; facts are extracted into rows with two time axes: valid time (when it was true) and record time (when Engram believed it).",
+        "A change never overwrites a row. It closes the old belief and writes the new one in one transaction, so “where do I live?”, “where did I live in March?” and “what did you think in May?” are three exact queries.",
+        "Recall fuses pgvector HNSW, Postgres full-text and entity-graph hops with Reciprocal Rank Fusion, and keeps a per-candidate trace.",
+        "Ebbinghaus-style decay archives facts nobody uses; a nightly job consolidates episodes into long-term facts. A local-first mode runs on Ollama.",
+      ],
+      results: [
+        "99% recall@8; LLM-as-judge agrees with blind human labels at Cohen's κ = 1.00.",
+        "640 tests, 15 temporal-conflict invariants enforced on every commit, 22 architecture decision records.",
+        "Published loss included: plain RAG beats it on LongMemEval-S (52% vs 45%). Benchmarks you can't lose aren't benchmarks.",
+      ],
+    },
   },
   {
-    title: "Nexus: Autonomous Market Intelligence",
+    title: "Nexus: AI Market Research to LinkedIn",
     category: "INVESTIGATIVE DISPATCH · AGENTIC SAAS",
+    date: "NOVEMBER 2025",
     summary:
-      "An agentic market intelligence platform implementing a ##Plan-Search-Critique workflow## that combines hybrid vector search with self-correcting research logic, built as microservices with dual Google/JWT authentication for a production-style AI SaaS product.",
-    image:
-      "https://images.unsplash.com/photo-1573528839587-71883908b252?crop=entropy&cs=srgb&fm=jpg&q=80&w=1200",
-    tags: ["LangGraph", "Llama 3.3", "Groq", "Tavily", "Neon pgvector"],
-    metrics: "React · Node.js · FastAPI · Dual Auth",
+      "A full-stack SaaS on React 19, Express and Prisma that turns a market question into a cited report, then into a LinkedIn post. A graph-based ##ReAct agent on gpt-oss-120b## browses the live web through Tavily until the report cites its sources.",
+    image: "/images/projects/nexus-card.jpg",
+    tags: ["React 19", "Express + Prisma", "LangGraph", "pgvector", "Groq"],
+    metrics: "ReAct Agent · Hybrid Search · Scheduled Publishing",
+    links: {
+      github: "https://github.com/Pranav-Singh-Devloper/nexus-project",
+      demo: "https://nexus-ai-swarm.vercel.app",
+    },
+    gallery: [
+      ["/images/projects/nexus-research.jpg", "The research dashboard: a cited market report with tables and sources."],
+      ["/images/projects/nexus-compose.jpg", "The composer with a live LinkedIn-style preview."],
+      ["/images/projects/nexus-posts.jpg", "Posts library: drafts, scheduled, published and failed."],
+    ],
+    caseStudy: {
+      problem:
+        "Founders and analysts spend hours pulling scattered web data into a report, then more time turning it into something worth posting.",
+      approach: [
+        "A LangGraph agent (reason → search → reason) on openai/gpt-oss-120b via Groq plans, searches with Tavily and loops until it can answer.",
+        "Reports are searchable by meaning: FastEmbed bge-small (384-d) vectors in pgvector, blended with keyword matching, behind a SHA-256-keyed 7-day cache.",
+        "One click turns a report into a post with a generated image; a per-minute background worker publishes scheduled posts.",
+        "Google sign-in or email and password, LinkedIn and X providers behind one interface, rate limits on the API.",
+      ],
+      results: [
+        "Research, drafting, scheduling and publishing in one app, live on Vercel with the AI engine on Railway.",
+      ],
+    },
   },
   {
-    title: "Movie Sentiment Analyser",
-    category: "SPECIAL REPORT · DEEP LEARNING",
+    title: "Traffic Oracle: Graph Attention for Freeway Forecasting",
+    category: "SPECIAL REPORT · GRAPH DEEP LEARNING",
+    date: "OCTOBER 2026",
     summary:
-      "An end-to-end IMDb sentiment analysis app in TensorFlow 2.15 and Keras, using Text Vectorization, Embedding and GlobalAveragePooling1D layers over TensorFlow Datasets, with ##live confidence charts## in Streamlit.",
-    image:
-      "https://images.unsplash.com/photo-1647003439039-d90d730f2773?crop=entropy&cs=srgb&fm=jpg&q=80&w=1200",
-    tags: ["TensorFlow", "Keras", "Streamlit", "TF Datasets"],
-    metrics: "~88% Test Accuracy · Live Confidence Charts",
+      "Spatio-temporal ##graph attention (STGAT)## forecasting freeway speeds 5–60 minutes ahead across 207 Los Angeles sensors. A team of five; I own the deep-learning core: the GAT layer, STGAT, the GRU baseline and the trainer.",
+    image: "/images/projects/traffic-oracle-card.svg",
+    tags: ["PyTorch", "GAT", "METR-LA", "Streamlit"],
+    metrics: "Best 60-min MAPE of 12 Models (10.97%) · −32% vs Persistence",
+    links: {
+      github: "https://github.com/Pranav-Singh-Devloper/traffic-oracle",
+      demo: "https://traffic-oracle.streamlit.app/",
+    },
+    gallery: [["/images/projects/traffic-oracle-error.png", "Test error by forecast horizon for every model."]],
+    caseStudy: {
+      problem:
+        "Does knowing what the neighbouring sensors see make a freeway speed forecast better, and by how much, as the horizon grows?",
+      approach: [
+        "Graph attention over the METR-LA sensor graph, compared with segment-level ML (XGBoost, Random Forest) and a no-graph GRU.",
+        "Rebuilds from raw data with make data, which verifies downloads and writes a manifest; deep models run on 3 seeds.",
+        "A Streamlit test bench with an Outage Lab that silences sensors and re-runs the saved networks live.",
+      ],
+      results: ["Lowest 60-minute MAPE of all 12 models (10.97%), 32% lower error than persistence."],
+    },
+  },
+  {
+    title: "The Tokenizer: BPE and WordPiece from Scratch",
+    category: "EXPLAINER · NLP FUNDAMENTALS",
+    date: "OCTOBER 2026",
+    summary:
+      "Word-level, BPE, byte-level BPE and WordPiece tokenizers written from scratch in pure Python with zero dependencies, plus a browser visualiser that runs the real algorithms step by step. ##Token-for-token identical to GPT-2## on 338,025 tokens of Shakespeare.",
+    image: "/images/projects/tokenizer-card.jpg",
+    tags: ["Python", "JavaScript", "BPE", "WordPiece"],
+    metrics: "GPT-2 Parity · 48 Python + 9 JS Tests",
+    links: {
+      github: "https://github.com/Pranav-Singh-Devloper/The_Tokenizer",
+      demo: "https://the-tokenizer.vercel.app",
+      video: "https://huggingface.co/datasets/pranav-singh-developer-1/the-tokenizer-video/resolve/main/the-tokenizer.mp4",
+    },
+    gallery: [["/images/projects/tokenizer-poster.jpg", "From the 2-minute explainer, animated with Manim and composed with Remotion."]],
+    caseStudy: {
+      problem:
+        "An LLM reads integers, not text. The tokenizer decides sequence length, vocabulary size and what the model can represent at all.",
+      approach: [
+        "Each family built from first principles in src/tokenlab, with no dependencies.",
+        "The browser code is a port of the Python library, tested against golden fixtures exported from Python.",
+        "Five experiments on held-out text, written up as a research report.",
+      ],
+      results: ["Byte-level BPE matches OpenAI's GPT-2 tokenizer token for token on 338,025 tokens."],
+    },
+  },
+  {
+    title: "FlagLens: Feature Flags You Can See in VS Code",
+    category: "DEVELOPER TOOLS · OPEN SOURCE",
+    date: "NOVEMBER 2026",
+    summary:
+      "A VS Code extension for self-hosted Flagsmith: greys out code that can't run, previews flags as any user, proves your targeting rules and updates live. ##15,050 of 15,050## local evaluations match the live Flagsmith server. Built for Toggle Wars 2026; published on Open VSX.",
+    image: "/images/projects/flaglens-still.jpg",
+    tags: ["TypeScript", "VS Code API", "Flagsmith", "Webhooks"],
+    metrics: "15,050 / 15,050 Parity · ~3 s Live Updates",
+    links: {
+      github: "https://github.com/Pranav-Singh-Devloper/flaglens",
+      demo: "https://flaglens-one.vercel.app",
+      video: "https://youtu.be/n9qszMKXoB4",
+      extra: { label: "Open VSX", href: "https://open-vsx.org/extension/pranav-singh-devloper/flaglens" },
+    },
+    gallery: [
+      ["/images/projects/flaglens-still.jpg", "Previewing flags as a beta tester: CodeLens shows what that user gets, and why."],
+      ["/images/projects/flaglens-realtime.jpg", "A toggle in the Flagsmith dashboard reaches the editor in about 3 seconds."],
+    ],
+    caseStudy: {
+      problem:
+        "A flag check hides the most important fact about the code below it: does it run, and for whom? The answer lives in a dashboard, spread over environments, segments and overrides.",
+      approach: [
+        "A local evaluator mirrors Flagsmith's rules so the editor can grey out dead branches and preview any identity.",
+        "A rule checker flags segment overrides that can never apply or change nothing, and fixes them from the editor.",
+        "A signed Flagsmith webhook pushes dashboard toggles into the editor live.",
+      ],
+      results: ["15,050 of 15,050 local evaluations match the live server; about 3 s from dashboard toggle to editor."],
+    },
   },
 ];
 
+// Upstream pull requests (github.com search, Dec 2026)
+export const OPEN_SOURCE = {
+  summary: "7 merged · 5 in review · 4 organisations",
+  prs: [
+    ["crewAIInc/crewAI", "★62k", "fix(cli): read and write .env as UTF-8", "merged", "https://github.com/crewAIInc/crewAI/pull/9445"],
+    ["Apicurio/apicurio-registry", "★977", "fix(rest): reject unsupported orderby values in contract search", "merged", "https://github.com/Apicurio/apicurio-registry/pull/11527"],
+    ["Apicurio/apicurio-registry", "★977", "fix(rest): normalize pagination parameters in v3 groups endpoints", "merged", "https://github.com/Apicurio/apicurio-registry/pull/10854"],
+    ["JdeRobot/RoboticsAcademy", "★526", "Only send GUI messages once the websocket is connected", "merged", "https://github.com/JdeRobot/RoboticsAcademy/pull/4101"],
+    ["JdeRobot/RoboticsApplicationManager", "★13", "Send user code stderr to the exercise console", "merged", "https://github.com/JdeRobot/RoboticsApplicationManager/pull/307"],
+    ["JdeRobot/RoboticsAcademy", "★526", "Use model_path_func in DL exercise example code", "merged", "https://github.com/JdeRobot/RoboticsAcademy/pull/4097"],
+    ["JdeRobot/RoboticsAcademy", "★526", "Fix broken image paths in exercise docs", "merged", "https://github.com/JdeRobot/RoboticsAcademy/pull/4095"],
+    ["Flagsmith/flagsmith", "★10.6k", "fix(Features): allow partial updates of segment overrides via the feature states API", "review", "https://github.com/Flagsmith/flagsmith/pull/9123"],
+    ["Apicurio/apicurio-registry", "★977", "fix(contracts): store schema references for contracts written through the contracts endpoint", "review", "https://github.com/Apicurio/apicurio-registry/pull/11746"],
+    ["crewAIInc/crewAI", "★62k", "fix(tools): let DirectoryReadTool list its declared directory outside cwd", "review", "https://github.com/crewAIInc/crewAI/pull/9072"],
+    ["crewAIInc/crewAI", "★62k", "fix(flow): restore state for method-level @persist on resume and fork", "review", "https://github.com/crewAIInc/crewAI/pull/9021"],
+    ["JdeRobot/RoboticsAcademy", "★526", "Show the real reason when an exercise can't be opened", "review", "https://github.com/JdeRobot/RoboticsAcademy/pull/4111"],
+  ],
+};
+
 export const ACHIEVEMENTS = [
-  ["WINNER — DECODE 2025 HACKATHON", "Built an optimised search algorithm for querying open-source GitHub repositories."],
-  ["REPRESENTED HARYANA — NATIONAL YOUTH FESTIVAL", "Top 3,000 of 30 lakh; pitched a data-analytics solution for agri-climate resilience."],
-  ["RUNNER-UP — VISUAL VORTEX HACKATHON (GDG)", "High-fidelity Figma pet-adoption prototype; Secretary, GDG, Rishihood University."],
-  ["UC SAN DIEGO — DATA STRUCTURES CERTIFIED", "Plus SCALER C++ Essentials certification, 2024."],
+  ["RANKED 1ST OF 150 TEAMS — AI STUDIO", "Picked for NVIDIA RTX PRO 4000 Blackwell compute; built and fine-tuned our own model."],
+  ["5× HACKATHON WINNER — INCL. DECODE 2025", "DECODE: a persona-weighted ranking algorithm for discovering open-source repositories, judged by an AsyncAPI maintainer."],
+  ["FINALIST — MUMBAI HACKS 2025", "The world's largest agentic AI hackathon."],
+  ["PRESENTED TO THE HON'BLE PRIME MINISTER", "An agri-climate idea at the National Youth Festival, representing Haryana; top 3,000 of 30 lakh."],
+  ["PITCHED AT FITT, IIT DELHI & INDIAN ANGEL NETWORK", "Top 10 of 50+ applicants in Rishihood's Venture Studio; also selected for StartX-NST."],
+  ["FINALIST (TOP 7) — SMART INDIA HACKATHON 2024", "Plus UC San Diego Data Structures and Scaler C++ certifications."],
 ];
 
 export const SKILLS = [
   {
-    category: "AI/ML & LLM Stack",
-    skills: ["LangGraph", "LangChain", "RAG · MCP", "Multi-Agent Systems", "Hugging Face", "TensorFlow / Keras", "PyTorch", "Generative AI"],
+    category: "AI & LLMs",
+    skills: ["LangGraph · LangChain · crewAI", "RAG (BM25 + dense, RRF)", "MCP servers", "PyTorch · TensorFlow", "Graph neural networks", "Quantisation (4-bit VLMs)", "Hugging Face · scikit-learn", "LLM evaluation"],
   },
   {
-    category: "Languages & Frameworks",
-    skills: ["Python", "C++", "TypeScript / JavaScript", "SQL", "FastAPI", "React / Next.js", "Node.js", "Tailwind CSS"],
+    category: "Languages & Backend",
+    skills: ["Python", "TypeScript / JavaScript", "C++", "SQL", "FastAPI · asyncio", "Node.js · Express · Prisma", "React · Next.js", "Data structures & algorithms"],
   },
   {
-    category: "Platforms, Data & Cloud",
-    skills: ["Gemini / OpenAI APIs", "Groq / OpenRouter", "AWS Bedrock", "PostgreSQL / pgvector", "Supabase / MongoDB", "n8n", "Railway / Vercel", "Git & GitHub"],
+    category: "Data, Cloud & Models",
+    skills: ["PostgreSQL · pgvector", "Supabase · MongoDB · FAISS", "Docker · AWS", "GitHub Actions", "Vercel · Railway", "Claude · Gemini · OpenAI APIs", "Groq · OpenRouter · Llama", "Git & GitHub"],
   },
 ];
 
 export const ABOUT_BODY = [
-  "There is a moment, somewhere between the loss curve finally flattening and the eval set finally breaking, when an engineer knows the model is going to ship. This correspondent has been chasing that moment across startup war-rooms, hackathon floors and late-night terminal sessions.",
-  "A Computer Science & Artificial Intelligence undergraduate at Newton School of Technology, Rishihood University (Class of 2028), this paper's subject specialises in LLM engineering, multi-agent systems and Retrieval-Augmented Generation — architecting a ##19-agent medical AI system## in LangGraph, shipping production RAG pipelines across Groq, AWS Bedrock and Gemini, and holding a competitive-programming foundation of ##250+ solved problems##.",
-  "The stated ambition, printed here for the record: to join an AI firm where the agents are ambitious, the benchmarks are honest, and the interns ship to production. Readers with positions to fill are invited to turn to the Letters column.",
+  "A Computer Science & AI undergraduate at Newton School of Technology, Rishihood University (Class of 2028). At Slay Health he architected a ##19-agent diagnostic system## in LangGraph; on his own time he gives AI agents a memory that knows when facts changed, and fixes other people's systems at the source: ##7 patches merged## into crewAI, JdeRobot and Apicurio Registry. Looking for an AI team where the agents are ambitious, the benchmarks are honest and the interns ship to production.",
 ];
+
+// Weekend supplement: the life around the code
+export const OFF_THE_RECORD = [
+  ["Leads people", "Two years as Clan Leader for 2,500+ students (operations, logistics, fest sponsorships), now Clan Advisor. Mentors 60+ juniors through AI/ML projects."],
+  ["Goes the distance", "Five half marathons (first: SBI Green Marathon, 2:23 chip time; latest: Sekhon Indian Air Force Marathon 2026), the 100 km Walk twice, and captain of the college swimming team at BOSOM 2025."],
+  ["Plays lead guitar", "Back on electric after four years away. Plays with The Deadlocks, the college band, and is part of Saarang, the college music club."],
+  ["Follows the field", "Met Jensen Huang at the NVIDIA AI Summit India; toured JD.com and Alibaba Cloud in Beijing. Writes Tech Breakthroughs, a monthly LinkedIn newsletter (428 subscribers)."],
+];
+
+// Photo desk for the weekend supplement (from Instagram @pranav_singh_0924)
+export const LIFE_PHOTOS = [
+  ["/images/life/guitar-stage.jpg", "On stage with The Deadlocks, the college band.", "Pranav playing electric guitar on stage"],
+  ["/images/life/green-marathon.jpg", "First half marathon: SBI Green Marathon, Delhi.", "Pranav with his finisher's medal at the SBI Green Marathon"],
+];
+
+// Bhagavad Gita 2.47: signed beneath this correspondent's posts
+export const SHLOKA = {
+  lines: ["कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।", "मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥"],
+  translation:
+    "Your right is to the work alone, never to its fruits. Let the fruits not be your motive, and do not cling to inaction.",
+  source: "Bhagavad Gita 2.47",
+};
+
+// Case-file URL: the project name before the colon ("The Tokenizer: …" → /projects/the-tokenizer)
+export const slugOf = (title) =>
+  title.split(":")[0].trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

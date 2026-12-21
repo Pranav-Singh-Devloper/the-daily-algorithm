@@ -1,9 +1,11 @@
 # The Daily Algorithm — Newspaper-Editorial AI/ML Portfolio
 
 A single-page portfolio for **Pranav Singh** (aspiring AI/ML engineer) designed as a
-classic broadsheet newspaper: masthead, dateline, drop caps, halftone photography,
-classified-ad experience grid, honours gazette and a "Letters to the Editor" contact
-desk — narrated by a paper aero-plane that flies the page as you scroll.
+classic broadsheet newspaper: masthead, dateline, drop caps, photo plates,
+classified-ad experience grid, open-source wire, honours gazette and a "Letters to the
+Editor" contact desk — narrated by a paper aero-plane that flies the page as you scroll.
+Sections run in recruiter order: who he is, where he worked, what he built, what he
+fixed upstream, skills, honours, then the person behind it.
 
 ## Highlights
 
@@ -11,13 +13,17 @@ desk — narrated by a paper aero-plane that flies the page as you scroll.
   cycle that flies the plane in front of and behind content.
 - **The Press Run intro** — every load: title card, plane fly-by with whoosh, six-panel
   paper accordion unfolding with lighting sweeps and paper-crinkle sound design.
-- **Evening Edition** — full dark-ink theme (persisted), with night-press photo treatment.
+- **Evening Edition** — full dark-ink theme (persisted).
 - **No BS mode** — one toggle strips the theatre into a plain, recruiter-first résumé page.
-- **Résumé Snapshot** — print-only three-column sheet ("Print / Save PDF").
-- **Live contact form** — FastAPI + Emergent-managed Resend delivers letters to the inbox.
+- **Résumé strip** — download the PDF, or print a three-column one-pager.
+- **Contact form** — opens the visitor's mail app with the letter addressed and filled in.
+- **Case files** — `/projects/:slug` pages with problem, approach, results and figures.
+- **A devotee's touches** — ॥ जय श्री कृष्ण ॥ above the masthead, an ink peacock feather
+  (CC0 art) on the portrait, Gita 2.47 with a synthesized bansuri, and a hidden
+  easter egg (type "krishna").
 - **Ambient jazz** — subtle looping soundtrack (user-supplied track, auto-trimmed 110 s),
   fade-in on first interaction, persisted mute.
-- **Fountain-pen nib cursor**, azure **press-progress bar**, **pull-quote break**, and a
+- **Fountain-pen nib cursor**, azure **press-progress bar**, and a
   rubber-stamp **"APPROVED FOR HIRING"** on the honours box.
 
 ## Stack
@@ -25,61 +31,50 @@ desk — narrated by a paper aero-plane that flies the page as you scroll.
 | Layer    | Tech                                                        |
 | -------- | ----------------------------------------------------------- |
 | Frontend | React (CRA + craco), Tailwind, framer-motion, Lenis, sonner  |
-| Backend  | FastAPI, httpx (Emergent email proxy)                       |
-| Data     | MongoDB (present, unused by pages)                          |
+| Hosting  | Vercel, static build (no backend)                           |
 
 ## Quickstart
 
 ```bash
-# frontend
 cd frontend && yarn install && yarn start        # :3000 (hot reload)
-
-# backend (uvicorn via supervisor in Emergent pods; standalone:)
-cd backend && pip install -r requirements.txt
-uvicorn server:app --host 0.0.0.0 --port 8001
+cd frontend && yarn build                        # static build → frontend/build
 ```
 
-Copy `.env.example` → `.env` in both `frontend/` and `backend/` and fill values
-(see `docs/DEPLOY.md` for the env-var table).
+No environment variables are required.
 
 ## Folder Structure
 
 ```
-/app
+/
 ├── CLAUDE.md                  ← working guide for Claude Code
 ├── README.md
 ├── docs/
 │   ├── DESIGN.md              ← design system: palette, type, motion catalog
-│   ├── ARCHITECTURE.md        ← component map, scroll/plane engines, backend
+│   ├── ARCHITECTURE.md        ← component map, scroll/plane engines
 │   ├── ASSETS.md              ← every asset: fonts, images, audio, icons
-│   ├── DEPLOY.md              ← env vars + deploy checklist
-│   └── CHANGELOG.md           ← v1 → v16 history
-├── backend/                   ← FastAPI (contact email endpoint)
-│   ├── server.py
-│   ├── requirements.txt
-│   └── .env                   ← secrets, never committed
-├── frontend/                  ← CRA app
-│   ├── public/ (favicon.svg, audio/jazz-loop.mp3)
-│   └── src/
-│       ├── App.js             ← routes + Lenis + ErrorBoundary + pen cursor
-│       ├── pages/             ← Home (newspaper), CaseStudy (/projects/:slug)
-│       ├── components/        ← 15+ editorial components
-│       ├── data/content.js    ← ⭐ ALL copy lives here — edit this to rebrand
-│       └── utils/             ← date, ambient audio singleton
-└── memory/PRD.md              ← living product doc (not committed)
+│   ├── DEPLOY.md              ← Vercel deploy checklist
+│   └── CHANGELOG.md           ← history
+└── frontend/                  ← CRA app
+    ├── public/                ← favicon, OG image, résumé PDF, images/, audio/
+    └── src/
+        ├── App.js             ← routes + Lenis + ErrorBoundary + pen cursor
+        ├── pages/             ← Home (newspaper), CaseStudy (/projects/:slug)
+        ├── components/        ← editorial components (+ krishna/)
+        ├── data/content.js    ← ⭐ ALL copy lives here
+        └── utils/             ← date, ambient audio, bansuri synth
 ```
 
 ## Documentation
 
 - [DESIGN.md](docs/DESIGN.md) — palette, typography, motion catalog
-- [ARCHITECTURE.md](docs/ARCHITECTURE.md) — how the plane flies, the intro unfolds, the mail is sent
+- [ARCHITECTURE.md](docs/ARCHITECTURE.md) — how the plane flies and the intro unfolds
 - [ASSETS.md](docs/ASSETS.md) — asset inventory & sources
-- [DEPLOY.md](docs/DEPLOY.md) — environment & deploy checklist
+- [DEPLOY.md](docs/DEPLOY.md) — deploy checklist
 - [CHANGELOG.md](docs/CHANGELOG.md) — everything shipped, dated
 
 ## Editing your content
 
 Open [`frontend/src/data/content.js`](frontend/src/data/content.js) — name, links,
-highlights, experiences, projects, achievements, skills, education and the about copy
-all live in one file. Case-study URLs are derived from project titles
-(`Engram: …` → `/projects/engram`).
+highlights, experiences, projects, open-source PRs, achievements, skills, education and
+the about copy all live in one file. Case-study URLs are derived from project titles
+(`The Tokenizer: …` → `/projects/the-tokenizer`).

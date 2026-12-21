@@ -7,7 +7,9 @@ export default function AmbientAudio() {
 
   useEffect(() => {
     const a = getAudio();
-    const tryStart = () => {
+    const tryStart = (e) => {
+      // let the toggle button handle its own clicks (otherwise it starts then instantly mutes)
+      if (e?.target?.closest?.('[data-testid="ambient-sound-toggle"]')) return;
       if (isOn() && a.paused) {
         startAmbient().then((ok) => setPlaying(ok));
       }
@@ -27,7 +29,7 @@ export default function AmbientAudio() {
 
   const toggle = async () => {
     const a = getAudio();
-    if (a.paused) {
+    if (a.paused || a.volume === 0) {
       setOn(true);
       setPlaying(await startAmbient());
     } else {
@@ -42,6 +44,7 @@ export default function AmbientAudio() {
       type="button"
       onClick={toggle}
       data-testid="ambient-sound-toggle"
+      aria-label="Toggle ambient jazz"
       title="Ambient jazz — subtle, loops forever"
       className="flex items-center gap-1.5 font-mono-np text-[9px] uppercase tracking-widest border border-ink px-2 py-0.5 hover:bg-ink hover:text-paper transition-colors duration-200 cursor-pointer"
     >
@@ -56,7 +59,7 @@ export default function AmbientAudio() {
       )}
       <span className="flex items-center gap-1">
         <Music size={11} />
-        Jazz
+        <span className="hidden sm:inline">Jazz</span>
       </span>
     </button>
   );

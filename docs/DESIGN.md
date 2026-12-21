@@ -40,9 +40,9 @@ body `15–18px` (Newsreader), meta `9–11px` mono.
   (JAZZ · NIGHT · NO BS with tooltip).
 - Double rules (`border-double`), hairlines (`--rule-light`), column rules via
   `[column-rule]`, drop caps (`.dropcap`, Fraunces 3.5em).
-- Halftone photography: `grayscale + contrast`, `mix-blend multiply` over white card,
-  radial-dot overlay `.halftone::after`; night = `screen` blend, no invert (photo shot
-  on black melts into card).
+- Photo plates: natural colour inside a hairline ink frame (`.halftone` is now just the
+  frame wrapper, no filters). Portrait: background-removed cutout on `.portrait-backdrop`.
+- Krishna ornaments in ink only (feather, bansuri); the feather's eye is the one azure spot.
 - Aged paper: fixed `z-0` texture (SVG crease lines + stains at 0.02–0.05 alpha + noise),
   night variant blends `screen` at 0.35; cursor-reactive sheen (radial gradient at
   `--mx/--my`, `soft-light` day / `screen` night) + 10px texture parallax drift.
@@ -67,7 +67,7 @@ body `15–18px` (Newsreader), meta `9–11px` mono.
 ## 5. Layout rules
 
 - One padding rhythm: `py-12 sm:py-20` per section, `px-4 sm:px-8` page gutters,
-  `max-w-6xl` (4xl pull-quote/honours, 3xl no-BS) centred containers.
+  `max-w-6xl` (4xl honours, 3xl no-BS) centred containers.
 - Grids: experiences 2-col, projects lead 2-col + secondary 2-col, skills 3-col,
   stats 4-col (2-col mobile) — all with hairline dividers, equal-height cards.
 - Mobile 390px is first-class: every grid collapses, headline wraps, no fixed widths.

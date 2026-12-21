@@ -23,11 +23,11 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggle}
       data-testid="theme-toggle"
-      title="Switch edition"
+      title="Switch edition" aria-label="Switch edition"
       className="flex items-center gap-1 font-mono-np text-[9px] uppercase tracking-widest border border-ink px-2 py-0.5 hover:bg-ink hover:text-paper transition-colors duration-200 cursor-pointer"
     >
       {night ? <Sun size={11} /> : <Moon size={11} />}
-      {night ? "Day" : "Night"}
+      <span className="hidden sm:inline">{night ? "Day" : "Night"}</span>
     </button>
   );
 }

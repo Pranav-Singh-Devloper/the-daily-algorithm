@@ -7,12 +7,12 @@ export default function Experiences() {
     <section id="dispatches" className="relative z-10 px-4 sm:px-8 py-12 sm:py-20" data-testid="experiences-section">
       <div className="max-w-6xl mx-auto">
         <SectionHeading kicker="Dispatches from the Field" title="Classified Experience Ads" />
-        <div className="grid grid-cols-1 md:grid-cols-2 border border-ink" data-testid="experience-grid">
+        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-ink" data-testid="experience-grid">
           {EXPERIENCES.map((x, i) => (
             <Reveal
               key={x.role}
-              delay={i * 0.12}
-              className={`border-ink ${i < EXPERIENCES.length - 1 ? "md:border-r border-b md:border-b-0" : ""}`}
+              delay={(i % 2) * 0.12}
+              className="border-r border-b border-ink"
               testid={`experience-card-${i}`}
             >
               <div className="h-full p-5 sm:p-7 bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-[8px_8px_0_#1A5D8F] cursor-default">

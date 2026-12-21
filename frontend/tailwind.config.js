@@ -16,7 +16,6 @@ module.exports = {
       },
       colors: {
         azure: 'var(--azure)',
-        gold: '#C9A227',
         ink: 'var(--ink)',
         paper: 'var(--paper)',
         card: 'var(--card)',

@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
-import { PROJECTS } from "@/data/content";
+import { PROJECTS, slugOf } from "@/data/content";
 import { MaskedLines, Reveal, SectionHeading } from "@/components/Reveal";
 import { Rich } from "@/components/Rich";
+import ProjectLinks from "@/components/ProjectLinks";
 
-const slugOf = (t) => t.split(/[ :]/)[0].toLowerCase();
 
 const Tags = ({ tags }) => (
   <div className="flex flex-wrap gap-1.5 mt-4">
@@ -52,7 +52,7 @@ export default function Projects() {
               <img
                 src={lead.image}
                 alt={lead.title}
-                className="w-full h-[300px] sm:h-[420px] object-cover transition-transform duration-700 group-hover:scale-105"
+                className="w-full h-[260px] sm:h-[360px] object-cover transition-transform duration-700 group-hover:scale-105"
                 loading="lazy"
               />
             </div>
@@ -73,12 +73,22 @@ export default function Projects() {
               <Rich text={lead.summary} className="font-body text-base sm:text-lg leading-relaxed justify-editorial mt-4" />
               <Tags tags={lead.tags} />
               <Metric>{lead.metrics}</Metric>
+              <div className="flex flex-wrap items-center gap-3 mt-4">
+                <Link
+                  to={`/projects/${slugOf(lead.title)}`}
+                  data-testid="project-featured-link"
+                  className="font-kicker font-bold uppercase tracking-[0.2em] text-[10px] bg-azure text-paper border border-azure px-3 py-1 hover:bg-ink hover:border-ink transition-colors"
+                >
+                  Read the case file →
+                </Link>
+                <ProjectLinks links={lead.links} />
+              </div>
             </Reveal>
           </div>
         </article>
 
         {/* Secondary stories */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mt-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12 mt-10">
           {rest.map((p, i) => (
             <article
               key={p.title}
@@ -90,7 +100,7 @@ export default function Projects() {
                   <img
                     src={p.image}
                     alt={p.title}
-                    className="w-full h-[240px] sm:h-[300px] object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-[200px] sm:h-[230px] object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                   />
                 </div>
@@ -108,15 +118,18 @@ export default function Projects() {
                     {p.title}
                   </Link>
                 </h3>
-                <Link
-                  to={`/projects/${slugOf(p.title)}`}
-                  className="inline-block font-kicker font-bold uppercase tracking-[0.22em] text-[10px] text-azure mt-2 hover:underline underline-offset-4"
-                >
-                  Read the case file →
-                </Link>
-                <Rich text={p.summary} className="font-body text-[15px] leading-relaxed justify-editorial mt-2" />
+                <Rich text={p.summary} className="font-body text-[15px] leading-relaxed justify-editorial mt-2 line-clamp-4" />
                 <Tags tags={p.tags} />
                 <Metric>{p.metrics}</Metric>
+                <div className="flex flex-wrap items-center gap-3 mt-3">
+                  <Link
+                    to={`/projects/${slugOf(p.title)}`}
+                    className="font-kicker font-bold uppercase tracking-[0.2em] text-[10px] bg-azure text-paper border border-azure px-3 py-1 hover:bg-ink hover:border-ink transition-colors"
+                  >
+                    Case file →
+                  </Link>
+                  <ProjectLinks links={p.links} testid={`project-links-${i}`} />
+                </div>
               </Reveal>
             </article>
           ))}

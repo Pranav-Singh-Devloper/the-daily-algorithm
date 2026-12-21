@@ -29,22 +29,56 @@ function smoothPath(pts) {
   return d;
 }
 
-/* Organic wander: irregular phase + varying amplitude, launching from centre */
+/* Hand-drawn opening: lifts off the top-left white space, sweeps right across
+   the hero, then curves back left and down. Points are [x as fraction of width,
+   y in px]; after that the organic wander takes over for the rest of the page. */
+const OPENING = [
+  [0.09, 142],
+  [0.15, 150],
+  [0.235, 200],
+  [0.33, 320],
+  [0.45, 430],
+  [0.575, 465],
+  [0.64, 545],
+  [0.69, 650],
+  [0.645, 740],
+  [0.55, 830],
+  [0.41, 890],
+  [0.335, 990],
+  [0.34, 1100],
+  [0.36, 1180],
+];
+
+const START_Y = OPENING[0][1];
+
+function pForY({ ys, N }, y) {
+  if (y <= ys[0]) return 0;
+  if (y >= ys[N]) return 1;
+  let lo = 0;
+  let hi = N;
+  while (hi - lo > 1) {
+    const mid = (lo + hi) >> 1;
+    if (ys[mid] < y) lo = mid;
+    else hi = mid;
+  }
+  const span = ys[hi] - ys[lo] || 1;
+  return (lo + (y - ys[lo]) / span) / N;
+}
+
 function buildPath(w, h) {
   const pad = Math.max(24, w * 0.045);
-  const N = 20;
-  const top = 60;
   const bottom = h - Math.max(220, h * 0.035);
-  const pts = [];
-  let phase = 0.5;
-  for (let i = 0; i <= N; i++) {
-    const t = i / N;
-    const y = top + t * (bottom - top);
+  const pts = OPENING.map(([fx, y]) => [clamp(fx * w, pad, w - pad), y]);
+
+  // Organic wander: irregular phase + varying amplitude
+  const startY = OPENING[OPENING.length - 1][1] + 160;
+  const M = Math.max(2, Math.round((bottom - startY) / 300));
+  let phase = 4.2;
+  for (let i = 1; i <= M; i++) {
+    const y = startY + (i / M) * (bottom - startY);
     phase += 1.15 + 0.65 * Math.sin(i * 2.31 + 0.8);
     const amp = w * (0.29 + 0.085 * Math.sin(i * 1.27 + 1.2));
-    const launch = clamp(t / 0.07, 0, 1);
-    const x = w / 2 + amp * Math.sin(phase) * launch;
-    pts.push([clamp(x, pad, w - pad), y]);
+    pts.push([clamp(w / 2 + amp * Math.sin(phase), pad, w - pad), y]);
   }
   return smoothPath(pts);
 }
@@ -97,8 +131,8 @@ export default function PaperPlaneLayer() {
     };
   }, []);
 
-  const { scrollYProgress } = useScroll();
-  const smooth = useSpring(scrollYProgress, { stiffness: 70, damping: 20, mass: 0.7 });
+  const { scrollY } = useScroll();
+  const smoothY = useSpring(scrollY, { stiffness: 120, damping: 24, mass: 0.6 });
 
   // ---- Cinematic take-off: plane unfolds at the masthead and lifts off on load ----
   const introP = useMotionValue(REDUCED ? 1 : 0);
@@ -120,8 +154,42 @@ export default function PaperPlaneLayer() {
     };
   }, [introP, unfold, introScale, introOp]);
 
-  // Flight position = whichever is further: scroll, or the take-off timeline
-  const effP = useTransform([smooth, introP], ([s, i]) => Math.max(s, i * 0.05));
+  // Lookup table: path progress -> page y, so the plane can be placed by screen position
+  const lookupRef = useRef(null);
+  const lookupVer = useMotionValue(0);
+  const path = useMemo(
+    () => (dims.w > 0 && dims.h > 0 ? buildPath(dims.w, dims.h) : ""),
+    [dims]
+  );
+  useEffect(() => {
+    const el = basePathRef.current;
+    if (!el || !path) return;
+    const L = el.getTotalLength();
+    const N = 900;
+    const ys = new Float32Array(N + 1);
+    let m = -Infinity;
+    for (let i = 0; i <= N; i++) {
+      m = Math.max(m, el.getPointAtLength((L * i) / N).y);
+      ys[i] = m;
+    }
+    lookupRef.current = { ys, N };
+    lookupVer.set(lookupVer.get() + 1);
+  }, [path, lookupVer]);
+
+  // At rest the plane sits top-left; as you scroll it glides to the vertical
+  // centre of the screen and stays there, flying along the path as the page moves.
+  const effP = useTransform([smoothY, introP, lookupVer], ([sy, i]) => {
+    const lk = lookupRef.current;
+    let pScroll = 0;
+    if (lk) {
+      const vh = window.innerHeight;
+      const t = clamp(sy / (vh * 0.45), 0, 1);
+      const e = t * t * (3 - 2 * t);
+      const target = sy + START_Y + (vh / 2 - START_Y) * e;
+      pScroll = pForY(lk, target);
+    }
+    return Math.max(pScroll, i * 0.015);
+  });
   const offsetDistance = useTransform(effP, (p) => `${p * 100}%`);
   const trailLength = useTransform(effP, [0, 1], [0.001, 1]);
 
@@ -135,12 +203,24 @@ export default function PaperPlaneLayer() {
   const shY = useMotionValue(3);
   const shB = useMotionValue(5);
   const zIdx = useMotionValue(50);
+  // Idle hover: the plane never sits perfectly still
+  const idleX = useMotionValue(0);
+  const idleY = useMotionValue(0);
+  const idleRot = useMotionValue(0);
+  const idleBank = useMotionValue(0);
+  useEffect(() => {
+    if (REDUCED) return undefined;
+    const loop = (mv, to, dur, delay = 0) =>
+      animate(mv, to, { duration: dur, delay, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" });
+    const ctl = [
+      loop(idleY, 5, 3.4),
+      loop(idleX, 3, 5.3, 0.4),
+      loop(idleRot, 2.2, 4.1, 0.2),
+      loop(idleBank, 5, 6.2),
+    ];
+    return () => ctl.forEach((c) => c.stop());
+  }, [idleX, idleY, idleRot, idleBank]);
   const filter = useMotionTemplate`blur(${blurPx}px) drop-shadow(0 ${shY}px ${shB}px rgba(18,18,18,0.3))`;
-
-  const path = useMemo(
-    () => (dims.w > 0 && dims.h > 0 ? buildPath(dims.w, dims.h) : ""),
-    [dims]
-  );
 
   useMotionValueEvent(effP, "change", (p) => {
     const el = basePathRef.current;
@@ -173,7 +253,7 @@ export default function PaperPlaneLayer() {
 
   // Compose intro + flight dynamics
   const rotateYTotal = useTransform([yaw, unfold], ([y, u]) => y + (1 - u) * -165);
-  const rotateXTotal = useTransform([bank, roll], ([b, r]) => b + r);
+  const rotateXTotal = useTransform([bank, roll, idleBank], ([b, r, i]) => b + r + i);
   const scaleTotal = useTransform([scale, introScale], ([a, b]) => a * b);
   const opacityTotal = useTransform([opacity, introOp], ([a, b]) => a * b);
 
@@ -250,6 +330,9 @@ export default function PaperPlaneLayer() {
           <motion.div
             className="relative"
             style={{
+              x: idleX,
+              y: idleY,
+              rotateZ: idleRot,
               rotateX: rotateXTotal,
               rotateY: rotateYTotal,
               scale: scaleTotal,

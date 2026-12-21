@@ -1,7 +1,7 @@
 let audio = null;
 let fade = null;
 
-export const AMBIENT_VOLUME = 0.14;
+export const AMBIENT_VOLUME = 0.2;
 
 export function getAudio() {
   if (!audio) {
@@ -48,5 +48,7 @@ export async function startAmbient() {
 export function stopAmbient() {
   fadeTo(0, 900);
   const a = getAudio();
-  setTimeout(() => a.pause(), 950);
+  setTimeout(() => {
+    if (!isOn()) a.pause();
+  }, 950);
 }

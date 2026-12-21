@@ -10,21 +10,30 @@
 | Barlow Condensed   | 500–800                             | kickers, labels, buttons    |
 | JetBrains Mono     | 400/500/700                         | folio/meta                  |
 | Archivo            | 400–800                             | No BS edition               |
+| Tiro Devanagari Sanskrit | 400 + italic                  | invocation, Gita 2.47       |
 | Cinzel Decorative  | 700/900                             | legacy fallback only        |
 
 Link lives in `frontend/public/index.html` (preconnect + one stylesheet URL).
 
-## Images
+## Images (all self-hosted under `frontend/public/`)
 
-| Asset                | Source / File | Treatment |
-| -------------------- | ------------- | --------- |
-| Portrait of Pranav   | user-uploaded `IMG_5528 - Edited.png` — `https://customer-assets-wrfwihn1.emergentagent.net/job_daily-ai-dispatch--6jak4ttr/artifacts/e8f48a022346f43f_IMG_5528%20-%20Edited.png` (URL also in `content.js → PERSON.portrait`) | day: grayscale+multiply halftone plate; night: screen blend, black bg melts into card |
-| Project lead image (Engram) | Unsplash `photo-1664854953181-b12e6dda8b7c` | halftone plate, "★ Lead Story" tab |
-| Project image (Nexus)       | Unsplash `photo-1573528839587-71883908b252` | halftone plate |
-| Project image (Sentiment)   | Unsplash `photo-1647003439039-d90d730f2773` | halftone plate |
+| Asset | File | Source |
+| ----- | ---- | ------ |
+| Portrait | `images/portrait.webp` | owner's group photo, cropped, upscaled, background removed (rembg isnet) |
+| Project images | `images/projects/*` | screenshots, posters and GIFs from the owner's GitHub READMEs and demo sites |
+| Life photos | `images/life/guitar-stage.jpg`, `green-marathon.jpg` | owner's Instagram |
+| Résumé | `Pranav_Singh_Resume.pdf` | owner-supplied |
+| Social card | `og-image.jpg` | owner-supplied |
 
-To swap: edit `frontend/src/data/content.js`. Keep `object-top` framing on the
-portrait for the parallax crop.
+Photos are shown in natural colour, no filters. Paths are referenced from
+`frontend/src/data/content.js`.
+
+## Peacock feather & bansuri
+
+- `components/krishna/featherArt.js` — "Peacock feather" by javedfrnd (Openclipart),
+  **CC0 / public domain**, via https://commons.wikimedia.org/wiki/File:Peacock_feather.svg.
+  Rendered in ink (`currentColor`) with only the eye in azure.
+- `components/krishna/Bansuri.jsx` — original line drawing for this project.
 
 ## Favicon / logo
 
@@ -44,7 +53,7 @@ portrait for the parallax crop.
 
 ## Icons
 
-- `lucide-react` only: `Moon`, `Sun` (ThemeToggle), `Music`, `VolumeX` (AmbientAudio).
+- `lucide-react` only (ThemeToggle, AmbientAudio, BottomTabBar, About).
 - Ornament glyphs (✦, ★, →, ↑, ☎/✉ in snapshot) are typographic, not emoji.
 
 ## Textures (inline SVG data-URIs in `index.css`)

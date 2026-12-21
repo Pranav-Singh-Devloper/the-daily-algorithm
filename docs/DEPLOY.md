@@ -1,51 +1,25 @@
-# DEPLOY.md — environment & deploy checklist
+# DEPLOY.md
 
-## Environment variables
+The site is a static React build hosted on Vercel. There is no backend and no
+environment variable is required.
 
-### frontend/.env
-| Key                    | Value (preview pod)                                | Notes |
-| ---------------------- | -------------------------------------------------- | ----- |
-| `REACT_APP_BACKEND_URL`| `https://daily-ai-dispatch--6jak4ttr.preview.emergentagent.com` | **Protected.** The live site gets its own value on Deploy. |
-| `WDS_SOCKET_PORT`      | platform-managed                                    | don't touch |
-| `ENABLE_HEALTH_CHECK`  | platform-managed                                    | don't touch |
+## Vercel settings (`frontend/vercel.json`)
 
-### backend/.env
-| Key                 | Value | Notes |
-| ------------------- | ----- | ----- |
-| `MONGO_URL`         | local Mongo URI | **Protected**, platform-managed |
-| `DB_NAME`           | `test_database` | don't rename |
-| `CORS_ORIGINS`      | `*` | tighten for production if desired |
-| `EMERGENT_EMAIL_KEY`| managed key | Emergent-managed Resend integration |
-| `EMAIL_FROM_NAME`   | `The Daily Algorithm` | sender display name |
-| `EMAIL_REPLY_TO`    | `pranav.singh2024@nst.rishihood.edu.in` | owner inbox |
-| `OWNER_EMAIL`       | `pranav.singh2024@nst.rishihood.edu.in` | contact-form recipient |
+- Root directory: `frontend`
+- Install: `yarn install` · Build: `yarn build` · Output: `build`
+- SPA rewrite: every path → `/index.html` (so `/projects/engram` loads directly)
 
-`.env` files are git-ignored; `.env.example` files document the shape.
+## Contact form
 
-## Pre-deploy checklist (all passing as of 2026-11-04)
+The "Letters" form opens the visitor's mail app (`mailto:`) with the recipient,
+subject and body filled in. To receive form posts without a mail app, wire the form
+to a form service (e.g. Formspree or Web3Forms) in `components/Contact.jsx`.
 
-- [x] `/` 200, `/api/` 200, `/api/status` 200
-- [x] `POST /api/contact` → 200 valid / 422 invalid email (real letter delivered to inbox)
-- [x] `/audio/jazz-loop.mp3` 200 (1.54 MB)
-- [x] SPA fallback `/projects/engram` 200
-- [x] `/favicon.svg` 200
-- [x] Screenshots 1440×900 + 390×844, day + night, no overflow-x, no console errors
-- [x] Intro plays & dismisses; stamp, quote, count-up, plane all fire
+## Pre-deploy checklist
 
-## Deploy notes (Emergent)
-
-- **Deploy ships code only.** The live site gets a fresh database on first Deploy;
-  this app stores no content in Mongo, so nothing to migrate.
-- Contact form on the live site uses the same managed email key (email integration is
-  platform-managed; live/test slots already provisioned).
-- After Deploy: send one real letter from the live form to confirm `OWNER_EMAIL`
-  delivery, and open `/projects/engram` directly to confirm SPA fallback on the
-  live host.
-
-## Local reproduction
-
-1. `cd frontend && yarn install && yarn start` (needs `REACT_APP_BACKEND_URL` in
-   `frontend/.env` pointing at a reachable backend).
-2. `cd backend && pip install -r requirements.txt && uvicorn server:app --port 8001`
-   with backend `.env` filled.
-3. `mkdir frontend/public/audio` and place any `jazz-loop.mp3` (see ASSETS.md).
+- [ ] `cd frontend && yarn build` compiles
+- [ ] `/`, `/projects/engram`, `/projects/the-tokenizer` load (SPA fallback)
+- [ ] `/Pranav_Singh_Resume.pdf`, `/audio/jazz-loop.mp3`, `/favicon.svg`, `/og-image.jpg` → 200
+- [ ] Screenshots 1440×900 + 390×844, day + night, no overflow-x, no console errors
+- [ ] Intro plays & dismisses; stamp, count-up, plane all fire
+- [ ] Canonical / OG URLs in `public/index.html` match the production domain

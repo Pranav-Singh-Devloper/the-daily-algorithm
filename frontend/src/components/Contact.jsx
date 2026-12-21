@@ -1,5 +1,3 @@
-import { useState } from "react";
-import axios from "axios";
 import { toast } from "sonner";
 import { PERSON } from "@/data/content";
 import { MaskedLines, Reveal, SectionHeading } from "@/components/Reveal";
@@ -7,33 +5,30 @@ import { MaskedLines, Reveal, SectionHeading } from "@/components/Reveal";
 const LINKS = [
   { label: "Email", value: PERSON.email, href: `mailto:${PERSON.email}`, id: "email-link" },
   { label: "Telegram", value: PERSON.phone, href: `tel:${PERSON.phone.replace(/\s/g, "")}`, id: "phone-link" },
-  { label: "GitHub", value: "github.com/pranav — link on request", href: PERSON.github, id: "github-profile-link" },
-  { label: "LinkedIn", value: "linkedin.com/in/pranav — link on request", href: PERSON.linkedin, id: "linkedin-profile-link" },
+  { label: "GitHub", value: "github.com/Pranav-Singh-Devloper", href: PERSON.github, id: "github-profile-link" },
+  { label: "LinkedIn", value: "linkedin.com/in/pranav-singh-developer", href: PERSON.linkedin, id: "linkedin-profile-link" },
+  { label: "Hugging Face", value: "huggingface.co/pranav-singh-developer-1", href: PERSON.huggingface, id: "hf-profile-link" },
+  { label: "Kaggle", value: "kaggle.com/pranavsinghdeveloper", href: PERSON.kaggle, id: "kaggle-profile-link" },
+  { label: "LeetCode · Codeforces", value: "hawkeye_1", href: PERSON.leetcode, id: "cp-profile-link" },
 ];
 
-export default function Contact() {
-  const [sending, setSending] = useState(false);
+// No server: the letter opens in the visitor's own mail app, addressed and filled in.
+const mailtoLetter = ({ name, email, subject, body }) => {
+  const text = `${body}\n\n— ${name}${email ? ` <${email}>` : ""}`;
+  window.location.href = `mailto:${PERSON.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+};
 
-  const onSubmit = async (e) => {
+export default function Contact() {
+  const onSubmit = (e) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    const payload = {
+    mailtoLetter({
       name: (f.get("name") || "").toString(),
       email: (f.get("email") || "").toString(),
       subject: (f.get("subject") || "Internship Inquiry").toString(),
       body: (f.get("body") || "").toString(),
-    };
-    setSending(true);
-    try {
-      await axios.post(`${process.env.REACT_APP_BACKEND_URL}/api/contact`, payload);
-      toast.success("Despatch received — replies usually within one news cycle.");
-      e.target.reset();
-    } catch (err) {
-      const detail = err?.response?.data?.detail;
-      toast.error(detail || "The post office hiccuped — please email the editor directly.");
-    } finally {
-      setSending(false);
-    }
+    });
+    toast.success("Your mail app is opening with the letter ready to send.");
   };
 
   const field =
@@ -83,11 +78,10 @@ export default function Contact() {
               </label>
               <button
                 type="submit"
-                disabled={sending}
                 data-testid="submit-letter-button"
                 className="font-kicker font-bold uppercase tracking-[0.25em] text-xs bg-azure text-paper border border-azure px-8 py-3.5 hover:bg-transparent hover:text-azure hover:shadow-[6px_6px_0_#1A5D8F] hover:-translate-y-0.5 transition-all duration-200 w-full sm:w-auto disabled:opacity-60 disabled:pointer-events-none"
               >
-                {sending ? "Sending despatch…" : "Send Despatch →"}
+                Send Despatch →
               </button>
             </form>
           </Reveal>

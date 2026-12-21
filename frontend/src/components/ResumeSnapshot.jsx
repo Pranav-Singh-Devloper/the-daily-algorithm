@@ -1,29 +1,50 @@
-import { motion } from "framer-motion";
 import { PERSON, EDUCATION, EXPERIENCES, PROJECTS, ACHIEVEMENTS, SKILLS } from "@/data/content";
-import { Reveal, SectionHeading } from "@/components/Reveal";
+import { Reveal } from "@/components/Reveal";
 
 export default function ResumeSnapshot() {
   const printIt = () => window.print();
 
   return (
-    <section id="resume" className="relative z-10 px-4 sm:px-8 py-12 sm:py-20" data-testid="resume-snapshot-section">
+    <section id="resume" className="relative z-10 px-4 sm:px-8 py-6 sm:py-10" data-testid="resume-snapshot-section">
       <div className="max-w-6xl mx-auto">
-        <SectionHeading kicker="Clippings Desk — Clip & Keep" title="The Résumé Snapshot" />
-
+        {/* On screen: a slim clip-and-keep strip. The full sheet below is print-only. */}
         <Reveal>
-          <div className="print-snapshot border-2 border-ink bg-card" data-testid="resume-snapshot">
-            <div className="flex items-center justify-between gap-3 border-b-2 border-ink bg-azure text-paper px-4 py-2">
-              <span className="font-kicker font-bold uppercase tracking-[0.25em] text-[10px] sm:text-[11px]">
-                Curriculum Vitæ — everything a recruiter needs on one sheet
-              </span>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-y-2 border-ink py-5">
+            <div>
+              <p className="font-kicker font-bold uppercase tracking-[0.25em] text-[10px] text-azure">
+                Clippings Desk — Clip & Keep
+              </p>
+              <p className="font-heading font-black text-xl sm:text-2xl leading-tight mt-1">
+                The whole record, on one page.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={PERSON.resumePdf}
+                download
+                data-testid="resume-download-button"
+                className="font-kicker font-bold uppercase tracking-[0.2em] text-[11px] bg-azure text-paper border border-azure px-5 py-2.5 hover:bg-ink hover:border-ink transition-colors"
+              >
+                Download résumé (PDF)
+              </a>
               <button
                 type="button"
                 onClick={printIt}
                 data-testid="print-snapshot-button"
-                className="font-kicker font-bold uppercase tracking-[0.2em] text-[10px] bg-paper text-azure border border-paper px-3 py-1 hover:bg-ink hover:text-paper hover:border-ink transition-colors duration-200 flex-none"
+                className="font-kicker font-bold uppercase tracking-[0.2em] text-[11px] border border-ink px-5 py-2.5 hover:bg-ink hover:text-paper transition-colors"
               >
-                Print / Save PDF
+                Print the one-pager
               </button>
+            </div>
+          </div>
+        </Reveal>
+
+        <div>
+          <div className="print-snapshot print-only border-2 border-ink bg-card" data-testid="resume-snapshot">
+            <div className="flex items-center justify-between gap-3 border-b-2 border-ink bg-azure text-paper px-4 py-2">
+              <span className="font-kicker font-bold uppercase tracking-[0.25em] text-[10px] sm:text-[11px]">
+                Curriculum Vitæ — everything a recruiter needs on one sheet
+              </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-ink">
@@ -53,6 +74,8 @@ export default function ResumeSnapshot() {
                 <ul className="space-y-1 font-mono-np text-[10px] leading-relaxed break-all">
                   <li>✉ {PERSON.email}</li>
                   <li>☎ {PERSON.phone}</li>
+                  <li>⌂ github.com/Pranav-Singh-Devloper</li>
+                  <li>in linkedin.com/in/pranav-singh-developer</li>
                 </ul>
               </div>
 
@@ -110,7 +133,7 @@ export default function ResumeSnapshot() {
               </div>
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

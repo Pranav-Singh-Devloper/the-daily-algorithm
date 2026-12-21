@@ -1,4 +1,17 @@
 import { TODAY_LINE } from "@/utils/date";
+import { PERSON } from "@/data/content";
+import PeacockFeather from "@/components/krishna/PeacockFeather";
+import { callKrishna } from "@/components/krishna/FeatherShower";
+
+const ELSEWHERE = [
+  ["GitHub", PERSON.github],
+  ["LinkedIn", PERSON.linkedin],
+  ["Hugging Face", PERSON.huggingface],
+  ["Kaggle", PERSON.kaggle],
+  ["LeetCode", PERSON.leetcode],
+  ["Codeforces", PERSON.codeforces],
+  ["Instagram", PERSON.instagram],
+];
 
 export default function Footer() {
   const toTop = (e) => {
@@ -15,7 +28,7 @@ export default function Footer() {
             The Daily Algorithm
           </p>
           <p className="font-mono-np text-[9px] sm:text-[10px] uppercase tracking-widest text-ink-soft">
-            © 2026 · All stories filed from the ML desk · {TODAY_LINE}
+            © 2026 {PERSON.name} · All stories filed from the ML desk · {TODAY_LINE}
           </p>
           <a
             href="#top"
@@ -26,10 +39,36 @@ export default function Footer() {
             ↑ Return to Front Page
           </a>
         </div>
+
+        <nav aria-label="Elsewhere" className="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-6">
+          {ELSEWHERE.map(([label, href]) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              className="font-kicker font-bold uppercase tracking-[0.2em] text-[10px] text-ink-soft hover:text-azure transition-colors"
+            >
+              {label} ↗
+            </a>
+          ))}
+        </nav>
+
         <p className="text-center font-body italic text-xs text-ink-soft mt-6">
-          Printed entirely in the browser · Set in Cinzel Decorative, Playfair Display & Newsreader ·
+          Printed entirely in the browser · Set in Fraunces, Newsreader & Tiro Devanagari ·
           Delivered by paper aero-plane, zero emissions.
         </p>
+        <button
+          type="button"
+          onClick={callKrishna}
+          className="group mx-auto mt-4 flex items-center gap-2 cursor-pointer text-ink-soft hover:text-ink transition-colors"
+          aria-label="Jai Shri Krishna: play the flute"
+        >
+          <PeacockFeather className="h-7 w-auto -rotate-[24deg] transition-transform duration-500 group-hover:-rotate-[8deg]" />
+          <span className="font-mono-np text-[9px] uppercase tracking-widest">
+            psst: type “krishna” anywhere
+          </span>
+        </button>
       </div>
     </footer>
   );

@@ -1,6 +1,21 @@
 # CHANGELOG
 
-All notable changes, newest first. Full product context: `memory/PRD.md` (not committed).
+All notable changes, newest first.
+
+## v18 — 2026-12-21
+- Recruiter-first order: Experience → Projects → Open Source → Skills → Honours → Off the Record.
+  Page length cut from ~11.6 to ~8.5 screens (pull quote removed, essay trimmed, project
+  cards compacted, Thought for the Day folded into Off the Record, résumé sheet print-only).
+- Krishna touches toned down to ink: CC0 engraved peacock feather, ink bansuri,
+  invocation ॥ जय श्री कृष्ण ॥, easter egg on "krishna"; gold/peacock colours removed.
+- Band facts: The Deadlocks (college band), Saarang (college music club).
+- Removed template leftovers: Emergent script/overlay/visual-edits/health-check, FastAPI
+  backend (Emergent email proxy), 45 unused UI components, ~25 unused packages, agent
+  test/memory files. Contact form now uses mailto.
+
+## v17 — 2026-12-21
+- Real content from GitHub, LinkedIn, Instagram and the résumé; case-study pages;
+  "The Wire" open-source section; new portrait; Off the Record; Krishna theme.
 
 - ## v16.1 — 2026-11-04
 - Cursor slimmed to just the fountain-pen nib (no barrel), same press/ripple/hover manners.

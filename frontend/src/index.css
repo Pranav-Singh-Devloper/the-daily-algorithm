@@ -9,7 +9,7 @@
   --ink: #121212;
   --ink-soft: #5a5a5a;
   --rule-light: #d2cec4;
-  --azure: #1a5d8f;
+  --azure: #1a5d8f; /* shyam blue */
 
   --background: 45 33% 96%;
   --foreground: 0 0% 7%;
@@ -77,11 +77,14 @@ body {
 .font-mono-np {
   font-family: "JetBrains Mono", "Courier New", monospace;
 }
+.font-deva {
+  font-family: "Tiro Devanagari Sanskrit", "Noto Serif Devanagari", "Kohinoor Devanagari", serif;
+}
 .font-sans-np {
   font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
 }
 
-/* ---- Newspaper printing effects ---- */
+/* ---- Photo plates: printed in full colour, no filters ---- */
 .halftone {
   position: relative;
   overflow: hidden;
@@ -89,33 +92,15 @@ body {
   transition: background-color 0.5s ease, box-shadow 0.3s ease;
 }
 .halftone img {
-  filter: grayscale(1) contrast(1.08) brightness(1.02);
-  mix-blend-mode: multiply;
   display: block;
 }
-.halftone::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(18, 18, 18, 0.32) 0.6px, transparent 1.1px);
-  background-size: 4px 4px;
-  pointer-events: none;
-  mix-blend-mode: multiply;
-  transition: opacity 0.5s ease, background-image 0.5s ease;
-}
-.halftone:hover::after {
-  opacity: 0.35;
-}
 
-/* Night press: photos printed light-on-dark — black backgrounds melt into the card */
-.night .halftone img {
-  mix-blend-mode: screen;
-  filter: grayscale(1) contrast(1.12) brightness(1.06);
+/* Portrait backdrop: a quiet studio grey-blue, so the cut-out sits on something */
+.portrait-backdrop {
+  background: linear-gradient(180deg, #e7ecef 0%, #cfd9df 100%);
 }
-.night .halftone::after {
-  background-image: radial-gradient(rgba(232, 228, 216, 0.25) 0.6px, transparent 1.1px);
-  mix-blend-mode: screen;
-  opacity: 0.55;
+.night .portrait-backdrop {
+  background: linear-gradient(180deg, #1d2631 0%, #141b23 100%);
 }
 
 .paper-grain {
@@ -321,7 +306,15 @@ body {
 }
 
 /* ---- Print: only the Résumé Snapshot reaches the paper, always day edition ---- */
+/* Screen hides the full résumé sheet; print shows only it. */
+.print-only {
+  display: none;
+}
+
 @media print {
+  .print-only {
+    display: block !important;
+  }
   :root,
   .night {
     --paper: #f9f7f1;

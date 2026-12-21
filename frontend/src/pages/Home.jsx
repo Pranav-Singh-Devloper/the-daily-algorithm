@@ -4,16 +4,19 @@ import PaperPlaneLayer from "@/components/PaperPlaneLayer";
 import Masthead from "@/components/Masthead";
 import About from "@/components/About";
 import Experiences from "@/components/Experiences";
-import PullQuote from "@/components/PullQuote";
 import Projects from "@/components/Projects";
 import Achievements from "@/components/Achievements";
 import Skills from "@/components/Skills";
 import ResumeSnapshot from "@/components/ResumeSnapshot";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import BottomTabBar from "@/components/BottomTabBar";
 import NoBS from "@/components/NoBS";
 import IntroUnfold from "@/components/IntroUnfold";
 import PressProgress from "@/components/PressProgress";
+import OpenSource from "@/components/OpenSource";
+import OffTheRecord from "@/components/OffTheRecord";
+import FeatherShower from "@/components/krishna/FeatherShower";
 
 export default function Home() {
   const [noBs, setNoBs] = useState(() => localStorage.getItem("view") === "nobs");
@@ -53,17 +56,24 @@ export default function Home() {
       <PaperPlaneLayer />
       <Masthead onNoBs={() => setNoBs(true)} />
       <main>
+        {/* Recruiter order: who → where he worked → what he built → proof upstream →
+            skills → honours → the person → résumé → contact */}
         <About />
         <Experiences />
-        <PullQuote />
         <Projects />
-        <Achievements />
+        <OpenSource />
         <Skills />
+        <Achievements />
+        <OffTheRecord />
         <ResumeSnapshot />
         <Contact />
       </main>
-      <Footer />
-      <Toaster position="bottom-center" />
+      <div className="pb-16 md:pb-0">
+        <Footer />
+      </div>
+      <BottomTabBar />
+      <FeatherShower />
+      <Toaster position="bottom-center" mobileOffset={{ bottom: 76 }} />
     </div>
   );
 }

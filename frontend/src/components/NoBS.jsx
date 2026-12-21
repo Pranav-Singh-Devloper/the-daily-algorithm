@@ -39,7 +39,7 @@ export default function NoBS({ onExit }) {
               {PERSON.name}
             </h1>
             <p className="text-azure font-semibold mt-1.5">
-              AI/ML Engineer — LLM systems · Multi-agent · RAG · Deep Learning
+              AI/ML Engineer — Multi-agent systems · RAG · Agent memory · Open source
             </p>
             <p className="text-sm text-ink-soft mt-2 leading-relaxed">
               B.Tech CS & AI, Newton School of Technology (Class of 2028).
@@ -64,8 +64,9 @@ export default function NoBS({ onExit }) {
         <div className="flex flex-wrap gap-2.5 mt-6">
           <Chip label="Email me" href={`mailto:${PERSON.email}`} testid="nobs-contact-email" />
           <Chip label={PERSON.phone} href={`tel:${PERSON.phone.replace(/\s/g, "")}`} testid="nobs-contact-phone" />
-          <Chip label="GitHub — on request" testid="nobs-contact-github" />
-          <Chip label="LinkedIn — on request" testid="nobs-contact-linkedin" />
+          <Chip label="GitHub" href={PERSON.github} testid="nobs-contact-github" />
+          <Chip label="LinkedIn" href={PERSON.linkedin} testid="nobs-contact-linkedin" />
+          <Chip label="Résumé (PDF)" href={PERSON.resumePdf} testid="nobs-contact-resume" />
         </div>
 
         {/* Stats */}
@@ -79,8 +80,8 @@ export default function NoBS({ onExit }) {
         <div className="mt-12">
           <H>Experience</H>
           <div className="space-y-7">
-            {EXPERIENCES.map((x) => (
-              <div key={x.role} data-testid={`nobs-experience-${x.role.includes("LLM") ? 0 : 1}`}>
+            {EXPERIENCES.map((x, i) => (
+              <div key={x.role} data-testid={`nobs-experience-${i}`}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <p className="font-bold">{x.role} · {x.org}</p>
                   <p className="text-xs text-ink-soft font-mono-np uppercase tracking-widest">{x.period}</p>
@@ -102,7 +103,25 @@ export default function NoBS({ onExit }) {
                   <p className="text-xs text-azure font-semibold">{p.metrics}</p>
                 </div>
                 <p className="text-[15px] leading-relaxed mt-1.5">{strip(p.summary)}</p>
-                <p className="text-xs text-ink-soft mt-1.5">{p.tags.join(" · ")}</p>
+                <p className="text-xs text-ink-soft mt-1.5">
+                  {p.tags.join(" · ")}
+                  {p.links?.github && (
+                    <>
+                      {" · "}
+                      <a href={p.links.github} target="_blank" rel="noreferrer" className="text-azure font-semibold hover:underline">
+                        Source
+                      </a>
+                    </>
+                  )}
+                  {p.links?.demo && (
+                    <>
+                      {" · "}
+                      <a href={p.links.demo} target="_blank" rel="noreferrer" className="text-azure font-semibold hover:underline">
+                        Live
+                      </a>
+                    </>
+                  )}
+                </p>
               </div>
             ))}
           </div>

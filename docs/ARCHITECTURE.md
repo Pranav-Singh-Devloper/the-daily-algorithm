@@ -3,14 +3,12 @@
 ## Runtime shape
 
 ```
-Browser (CRA dev :3000 / static build)
- ├── React SPA (react-router: "/" Home, "/projects/:slug" CaseStudy)
- │    ├── Lenis rAF loop (window.__lenis singleton)
- │    ├── framer-motion (reveals, plane dynamics, intro, stamp, count-up)
- │    └── WebAudio (synth SFX + ambient <Audio> singleton)
- └── fetch/axios → FastAPI :8001  (k8s ingress: /api → backend)
-        ├── POST /api/contact → Emergent email proxy (managed Resend)
-        └── GET  /api, /api/status (Mongo-backed, health-ish; Mongo unused by UI)
+Browser (CRA dev :3000 / static build on Vercel)
+ └── React SPA (react-router: "/" Home, "/projects/:slug" CaseStudy)
+      ├── Lenis rAF loop (window.__lenis singleton)
+      ├── framer-motion (reveals, plane dynamics, intro, stamp, count-up)
+      ├── WebAudio (synth SFX, bansuri phrase, ambient <Audio> singleton)
+      └── Contact form → mailto: (no server)
 ```
 
 ## Frontend engines
@@ -53,27 +51,19 @@ CSS vars in `:root` / `.night` (html class toggled by ThemeToggle, persisted
 `localStorage.edition`). Tailwind maps: `ink, paper, card, paper2, ink-soft,
 rule-light, azure` → vars. `--card` must remain an HSL triplet (shadcn maps
 `card: hsl(var(--card))`). Print CSS forces day values and shows only
-`.print-snapshot`.
+`.print-snapshot` (hidden on screen via `.print-only`).
 
 ### View switch
 `Home` reads `localStorage.view`; `"nobs"` renders the plain `NoBS` portfolio
 (same content data), anything else renders the newspaper. The ambient audio singleton
 lives in `utils/ambient.js` so the soundtrack survives the switch.
 
-## Backend (`backend/server.py`, single file)
-
-- FastAPI + CORS; router prefix `/api`.
-- **POST /api/contact**: pydantic validation → email-format regex → in-memory
-  rate limit (5/min/IP) → fixed subject, server-side HTML template with `escape()`d
-  fields → `send_email()` → Emergent proxy `POST {EMAIL_BASE_URL}/api/v1/email/send`
-  with `X-Email-Key`. Recipient is always env `OWNER_EMAIL`; `EMAIL_REPLY_TO` set as
-  contact email. Guardrails (`_assert_safe_email`): no forms/inputs in HTML, no
-  credential-bait phrases, https-only links, no shorteners/raw-IP hosts, anchor-text
-  spoof check.
-- **GET /api** hello, **GET/POST /api/status** Mongo demo (indexes built in a
-  background task on startup).
-- Env: `MONGO_URL`, `DB_NAME`, `CORS_ORIGINS`, `EMERGENT_EMAIL_KEY`,
-  `EMAIL_FROM_NAME`, `EMAIL_REPLY_TO`, `OWNER_EMAIL`.
+### Krishna touches (`components/krishna/`)
+- `PeacockFeather` renders CC0 feather paths (`featherArt.js`) rotated upright; ink
+  layers at different opacities, eye in `var(--azure)`.
+- `FeatherShower` listens for the typed word "krishna" (or `callKrishna()` from the
+  invocation/footer): feathers drift down while `utils/bansuri.js` plays a short
+  Raag Bhupali phrase (ducks the jazz, restores it after).
 
 ## Data flow for content edits
 
@@ -82,9 +72,8 @@ No CMS, no DB writes for content.
 
 ## Verification checklist (pre-deploy)
 
-1. `curl` against `REACT_APP_BACKEND_URL`: `/` 200, `/api/` 200, `/api/status` 200,
-   `/api/contact` 200 valid / 422 invalid, `/audio/jazz-loop.mp3` 200,
-   `/projects/engram` 200 (SPA fallback), `/favicon.svg` 200.
+1. `yarn build` compiles; `/audio/jazz-loop.mp3`, `/Pranav_Singh_Resume.pdf`,
+   `/projects/engram` (SPA fallback) and `/favicon.svg` return 200.
 2. Screenshots 1440×900 + 390×844, scroll-through (reveals), check: intro plays &
-   dismisses, plane + trail z-order, stamp, quote, night mode, No BS switch, no
+   dismisses, plane + trail z-order, stamp, night mode, No BS switch, no
    overflow-x, no console errors.

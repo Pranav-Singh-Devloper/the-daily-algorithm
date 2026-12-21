@@ -1,7 +1,9 @@
 import { TODAY_LINE } from "@/utils/date";
 import { TICKER_ITEMS, NAV_LINKS } from "@/data/content";
 import ThemeToggle from "@/components/ThemeToggle";
+import useScrollSpy from "@/hooks/useScrollSpy";
 import AmbientAudio from "@/components/AmbientAudio";
+import Invocation from "@/components/krishna/Invocation";
 
 const scrollTo = (id) => (e) => {
   e.preventDefault();
@@ -11,26 +13,41 @@ const scrollTo = (id) => (e) => {
   else el.scrollIntoView({ behavior: "smooth" });
 };
 
-const NavLink = ({ id, label }) => (
+const NAV_IDS = NAV_LINKS.map((l) => l.id);
+
+const NavLink = ({ id, label, sub, active }) => (
   <a
     href={`#${id}`}
     data-testid={`nav-link-${id}`}
     onClick={scrollTo(id)}
-    className="font-kicker font-bold uppercase tracking-[0.22em] text-[11px] sm:text-xs text-ink hover:bg-azure hover:text-paper transition-colors duration-200 px-2 py-1"
+    aria-current={active ? "true" : undefined}
+    className={`flex flex-col items-center px-4 py-1 border-b-2 transition-colors duration-200 hover:text-azure ${
+      active ? "border-azure text-azure" : "border-transparent text-ink"
+    }`}
   >
-    {label}
+    <span className="font-kicker font-bold uppercase tracking-[0.22em] text-xs">{label}</span>
+    <span className="font-mono-np uppercase tracking-widest text-[9px] text-ink-soft">/ {sub}</span>
   </a>
 );
 
+const SHORT_DATE = new Date()
+  .toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+  .toUpperCase();
+
 export default function Masthead({ onNoBs }) {
+  const active = useScrollSpy(NAV_IDS);
   return (
-    <header className="relative z-10 px-4 sm:px-8 pt-5" data-testid="masthead">
+    <header className="relative z-10 px-4 sm:px-8 pt-3" data-testid="masthead">
+      {/* Invocation, as Indian ledgers and letters open */}
+      <Invocation className="mb-2" />
+
       {/* Dateline */}
       <div className="flex items-center justify-between border-b border-ink pb-2 font-mono-np text-[9px] sm:text-[11px] uppercase tracking-widest text-ink-soft">
         <span>Vol. I · No. 1</span>
+        <span className="sm:hidden">{SHORT_DATE}</span>
         <span className="hidden sm:inline">{TODAY_LINE}</span>
-        <span className="flex items-center gap-3">
-          <span>Price: One Offer</span>
+        <span className="flex items-center gap-2 sm:gap-3">
+          <span className="hidden lg:inline">Now accepting AI/ML internship opportunities</span>
           <AmbientAudio />
           <ThemeToggle />
           <span className="relative group flex">
@@ -49,14 +66,11 @@ export default function Masthead({ onNoBs }) {
           </span>
         </span>
       </div>
-      <div className="sm:hidden text-center font-mono-np text-[9px] uppercase tracking-widest text-ink-soft pt-1">
-        {TODAY_LINE}
-      </div>
 
       {/* Masthead */}
       <h1
         data-testid="masthead-title"
-        className="font-masthead font-black text-center uppercase leading-none tracking-tight text-[11vw] sm:text-7xl lg:text-8xl mt-4 sm:mt-6"
+        className="font-masthead font-black text-center uppercase leading-none tracking-tight text-[11vw] sm:text-7xl lg:text-8xl mt-3 sm:mt-6"
       >
         The Daily Algorithm
       </h1>
@@ -69,17 +83,21 @@ export default function Masthead({ onNoBs }) {
       </div>
 
       {/* Nav */}
-      <nav className="mt-4 border-y-2 border-ink py-2 flex flex-wrap items-center justify-center gap-x-1 gap-y-1">
+      <nav aria-label="Primary" className="hidden md:flex mt-4 border-y-2 border-ink py-1 items-center justify-center gap-x-2">
         {NAV_LINKS.map((l) => (
-          <NavLink key={l.id} {...l} />
+          <NavLink key={l.id} {...l} active={active === l.id} />
         ))}
       </nav>
 
       {/* Ticker */}
       <div
-        className="np-ticker mt-0 border-b border-ink overflow-hidden bg-azure text-paper"
+        className="np-ticker relative mt-3 md:mt-0 border-b border-ink overflow-hidden bg-azure text-paper"
         data-testid="news-ticker"
       >
+        <span className="absolute left-0 inset-y-0 z-10 flex items-center gap-1.5 bg-azure pl-3 pr-3 font-kicker font-black uppercase tracking-wider text-[10px] sm:text-xs">
+          Breaking
+          <span className="h-2 w-2 rounded-full bg-paper animate-pulse" aria-hidden="true" />
+        </span>
         <div className="np-ticker-track py-1.5">
           {[0, 1].map((copy) => (
             <span
