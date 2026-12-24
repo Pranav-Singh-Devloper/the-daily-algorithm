@@ -2,6 +2,11 @@
 
 All notable changes, newest first.
 
+## v27 — 2026-12-25
+- Every game has a "How to play" sheet (ⓘ in the header, or the i key): the story, the
+  controls as key caps, every element with a little ink drawing, and tips. Opening it
+  pauses the game and holds back the game's keys; Esc closes it.
+
 ## v26 — 2026-12-25
 - The Lost & Found card in the Arcade wears a round azure rubber stamp, "Pranav's
   Favourite" (`fav: true` in GAMES; `FavStamp` in Games.jsx).

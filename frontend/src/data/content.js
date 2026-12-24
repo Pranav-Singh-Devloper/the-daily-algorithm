@@ -368,6 +368,91 @@ export const GAMES = [
 ];
 
 /* Matki Phod: the handis, each higher than the last. [name, tagline] */
+/* "How to play" sheets, opened from the ⓘ button in each game. Elements are
+   [icon id (components/games/HelpIcons.jsx), name, what it does]. */
+export const GAME_HELP = {
+  "paper-plane-post": {
+    story:
+      "Deliver the morning paper. Keep the little plane in the air, thread it through the gaps between newspaper columns, and see how many editions it lasts.",
+    controls: [
+      ["Space · ↑ · W", "Flap"],
+      ["Click · Tap", "Flap"],
+      ["Enter", "Fly again after a crash"],
+    ],
+    elements: [
+      ["plane", "Your plane", "Gravity pulls it down, every flap lifts it. Touch a column, the ground or an ink blot and it crashes."],
+      ["column", "Columns", "Fly through the gap. Every column passed scores 1."],
+      ["token", "✦ Tokens", "Worth 1 each, and they keep the plane smiling."],
+      ["extra", "Extras", "Every 5 tokens prints an Extra: a real headline from Pranav's record."],
+      ["blot", "Ink blots", "Googly-eyed and bobbing, from the Afternoon Edition. Avoid them."],
+      ["feather", "Peacock feather", "A 4.5-second shield: fly straight through columns and pop blots."],
+      ["gust", "Gusts", "From the Evening Edition, the wind shoves the plane about."],
+      ["sway", "Swaying columns", "From the Night Edition, the gaps drift up and down."],
+    ],
+    tips: [
+      "Five editions: Morning, Afternoon (8 columns), Evening (18), Night (30) and Special (44). Each starts with a short breather.",
+      "Small, steady taps beat big panicky ones.",
+      "Your best score and furthest edition are saved on this device.",
+    ],
+  },
+  "lost-and-found": {
+    story:
+      "Little calves have wandered across the meadow. Play the bansuri and they follow the music: lead every one into the cowshed before the sun sets.",
+    controls: [
+      ["Hold", "Play the flute where you hold (mouse or finger)"],
+      ["Drag", "Lead the calves that hear it"],
+      ["Up · Down", "Higher on the field plays a higher note (Raag Bhupali)"],
+      ["Let go", "Silence: the calves wander off again"],
+    ],
+    elements: [
+      ["calf", "Calves", "A calf inside the flute's ring trots after it; outside, it wanders. Each is named after a sweet."],
+      ["flute", "The flute's ring", "The dotted circle is how far the music carries. Calves well inside it also stay brave."],
+      ["barn", "Home", "The pen by the shed. A calf that steps in is home for good."],
+      ["sun", "Sunset", "The bar at the top. When the sun sets the round is lost; the clock ticks for the last 10 seconds."],
+      ["sleepy", "Sleepy calves", "Won't budge until you play close by for about a second."],
+      ["fence", "Fences", "Calves can't pass. Lead them round the ends."],
+      ["puddle", "Puddles", "Nobody likes wet hooves: calves walk around."],
+      ["butterfly", "Butterflies", "Calves chase them whenever the music is far away."],
+      ["hay", "Hay", "+2 seconds when a calf eats one. Wandering calves drift towards it."],
+      ["river", "River & bridges", "Calves can't swim: they cross only on a bridge."],
+      ["crow", "Crows", "Swoop low every few seconds and scatter the calves they pass."],
+      ["pup", "Moti the puppy", "Wants to play with everyone at once and scatters them. Play right by him for a second and he naps."],
+      ["storm", "Monsoon cloud", "Rain slows calves down. A rumble warns you; then thunder scatters calves near the cloud."],
+      ["chain", "Chains", "Calves home within about 2 seconds of each other: +1 second each."],
+      ["stars", "Stars", "By daylight left: over half for ★★★, over a quarter for ★★."],
+    ],
+    tips: [
+      "Gather a whole group before heading home: one trip beats five.",
+      "Lead from just ahead; calves stop when they reach the flute.",
+      "Keep the herd tight around the flute when crows or thunder are near.",
+      "Eight meadows, each one unlocks the next. Your stars are saved.",
+    ],
+  },
+  "matki-phod": {
+    story:
+      "Dahi Handi: build a human pyramid one govinda at a time, high enough to break the matki of makhan hanging above.",
+    controls: [
+      ["Space · ↓ · S", "Let go"],
+      ["Click · Tap", "Let go"],
+      ["Enter", "Climb again after the fall"],
+    ],
+    elements: [
+      ["swing", "The swinging govinda", "Hangs from a long rope. Let go and he keeps a little of the swing's speed, so he drifts as he falls."],
+      ["perfect", "Perfect", "Land right on the shoulders below and he snaps straight. Three in a row gives a life back."],
+      ["govinda", "Off-centre", "Close enough and he holds on, but the pyramid gets a shove and leans."],
+      ["lives", "Three lives", "Land too far off and he tips off: one life gone. Lose all three and the climb is over."],
+      ["lean", "The lean", "The pyramid is springy and sways. Worried faces and a creak mean it leans too far; any further and it topples."],
+      ["gust", "Wind", "Gets stronger the higher you climb."],
+      ["matki", "The matki", "Hangs at 4, 8, 13, 19 and 26 layers, then every 8 more. Reach it and it breaks: makhan for everyone."],
+    ],
+    tips: [
+      "Watch the rope, not the pyramid: he drifts the way the rope was moving.",
+      "A pyramid leaning one way can be steadied by landing a touch to the other side.",
+      "Endless: your best height and handis broken are saved.",
+    ],
+  },
+};
+
 export const HANDI_NAMES = [
   ["Gully Handi", "Four layers. A warm-up."],
   ["Chawl Handi", "Eight layers. The neighbours are watching."],

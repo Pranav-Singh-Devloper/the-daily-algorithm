@@ -138,12 +138,16 @@ export default function PaperPlanePost() {
 
   const [edName, edTag] = PLANE_EDITIONS[level] || PLANE_EDITIONS[0];
 
+  const pauseForHelp = useCallback(() => game.current?.pause(), []);
+
   return (
     <GameShell
       kicker="Puzzle Corner · No. 1"
       title="Paper Plane Post"
       hint="Space / ↑ / tap to fly · Enter to fly again · five editions to reach"
       testid="play-page"
+      slug="paper-plane-post"
+      onHelp={pauseForHelp}
     >
       <div
         ref={wrap}

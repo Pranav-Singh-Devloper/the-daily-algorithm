@@ -20,7 +20,7 @@ Static site only: no backend. Deployed on Vercel (`frontend/vercel.json`, SPA re
 `NAV_LINKS`, `AT_A_GLANCE`, `EDUCATION`, `EXPERIENCES`, `PROJECTS`, `OPEN_SOURCE`,
 `ACHIEVEMENTS`, `SKILLS`, `ABOUT_BODY`, `OFF_THE_RECORD`, `LIFE_PHOTOS`, `SHLOKA`,
 `PLAY_HEADLINES` (the plane game's Extras), `GAMES`, `PLANE_EDITIONS`, `MEADOW_NAMES`,
-`CALF_NAMES`, `HANDI_NAMES` / `handiName()` (the Arcade).
+`CALF_NAMES`, `HANDI_NAMES` / `handiName()`, `GAME_HELP` (the Arcade).
 
 - Blue keyword highlights in body copy use `##phrase##` markup (rendered by
   `components/Rich.jsx`).
@@ -49,7 +49,10 @@ frontend/src/
 ├── pages/games/              PaperPlanePost.jsx (5 editions, HUD, Extras, game-over card),
 │                             LostAndFound.jsx (bansuri herding, 8 meadows, stars),
 │                             MatkiPhod.jsx (Dahi Handi tower, endless, handis as milestones)
-├── components/games/GameShell.jsx   shared frame: back link, title, mute, edition toggle
+├── components/games/GameShell.jsx   shared frame: back link, title, How to play (ⓘ / i key,
+│                             pauses via onHelp), mute, edition toggle
+├── components/games/HelpSheet.jsx   "How to play" sheet from GAME_HELP; HelpIcons.jsx draws
+│                             one ink icon per game element (ids used in GAME_HELP)
 ├── game/planePost.js         canvas engine (plane, columns, ✦ tokens, ink blots, editions)
 ├── game/calves.js            canvas engine (calves, flute, barn, fences, puddles, butterflies,
 │                             hay, river + bridges, crows, Moti the pup, monsoon cloud)

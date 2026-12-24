@@ -1,12 +1,44 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Volume2, VolumeX } from "lucide-react";
+import { Info, Volume2, VolumeX } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
+import HelpSheet from "@/components/games/HelpSheet";
+import { GAME_HELP } from "@/data/content";
 import { sfx } from "@/game/sfx";
 
-/* The newspaper frame every arcade game sits in: back to the Arcade, title, sound, edition. */
-export default function GameShell({ kicker, title, hint, children, testid }) {
+/* The newspaper frame every arcade game sits in: back to the Arcade, title, how to play
+   (ⓘ or the i key; pauses the game through onHelp), sound, edition. */
+export default function GameShell({ kicker, title, hint, children, testid, slug, onHelp }) {
   const [muted, setMuted] = useState(sfx.isMuted());
+  const [helpOpen, setHelpOpen] = useState(false);
+  const help = GAME_HELP[slug];
+
+  const openHelp = useCallback(() => {
+    onHelp?.();
+    setHelpOpen(true);
+  }, [onHelp]);
+
+  useEffect(() => {
+    if (!help) return undefined;
+    // while the sheet is open it swallows the game's keys (they listen on window too)
+    const onKey = (e) => {
+      const typing = /input|textarea/i.test(e.target?.tagName || "");
+      if (helpOpen) {
+        if (e.key === "Escape" || e.key === "i" || e.key === "I") {
+          e.preventDefault();
+          setHelpOpen(false);
+        }
+        if (e.key !== "Tab" && e.key !== "Enter") e.stopImmediatePropagation();
+        if (e.code === "Space" && e.target === document.body) e.preventDefault();
+      } else if (!typing && !e.metaKey && !e.ctrlKey && (e.key === "i" || e.key === "I" || e.key === "?")) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        openHelp();
+      }
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [help, helpOpen, openHelp]);
 
   useEffect(() => {
     document.title = `${title} — The Daily Algorithm`;
@@ -37,6 +69,19 @@ export default function GameShell({ kicker, title, hint, children, testid }) {
             <h1 className="font-masthead font-black uppercase tracking-tight leading-none whitespace-nowrap text-base min-[400px]:text-lg sm:text-3xl">{title}</h1>
           </div>
           <div className="shrink-0 flex items-center gap-2 font-mono-np text-[9px] uppercase tracking-widest">
+            {help && (
+              <button
+                type="button"
+                onClick={openHelp}
+                aria-label="How to play"
+                title="How to play (i)"
+                className="flex items-center gap-1 border border-ink px-2 py-0.5 hover:bg-ink hover:text-paper transition-colors cursor-pointer"
+                data-testid="game-help"
+              >
+                <Info size={11} />
+                <span className="hidden sm:inline">How to play</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={toggle}
@@ -53,6 +98,7 @@ export default function GameShell({ kicker, title, hint, children, testid }) {
       </header>
       <main className="flex-1 min-h-0 px-4 sm:px-8 pb-2">{children}</main>
       <p className="pb-3 px-4 text-center font-mono-np text-[9px] uppercase tracking-widest text-ink-soft">{hint}</p>
+      <HelpSheet open={helpOpen} onClose={() => setHelpOpen(false)} title={title} kicker={kicker} help={help} />
     </div>
   );
 }

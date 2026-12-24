@@ -131,12 +131,16 @@ export default function LostAndFound() {
   const [mName, mBlurb] = MEADOW_NAMES[level];
   const last = level === MEADOWS.length - 1;
 
+  const pauseForHelp = useCallback(() => game.current?.pause(), []);
+
   return (
     <GameShell
       kicker="Classifieds · No. 2"
       title="Lost & Found"
       hint="Hold & drag to play the flute · higher on the field = higher note · lead every calf home"
       testid="calves-page"
+      slug="lost-and-found"
+      onHelp={pauseForHelp}
     >
       <div
         ref={wrap}

@@ -147,12 +147,16 @@ export default function MatkiPhod() {
 
   const toGo = Math.max(0, handiAt(handi) - height);
 
+  const pauseForHelp = useCallback(() => game.current?.pause(), []);
+
   return (
     <GameShell
       kicker="Festival Page · No. 3"
       title="Matki Phod"
       hint="Space / tap to let go · line them up for a Perfect · reach the matki"
       testid="handi-page"
+      slug="matki-phod"
+      onHelp={pauseForHelp}
     >
       <div
         ref={wrap}
