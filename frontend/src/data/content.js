@@ -357,7 +357,24 @@ export const GAMES = [
     blurb: "LOST: eight very small calves. Answer to the flute. Hold to play the bansuri and lead them home before sunset.",
     how: "Hold & drag",
   },
+  {
+    slug: "matki-phod",
+    kicker: "Festival Page · No. 3",
+    title: "Matki Phod",
+    blurb: "Stack the govinda gang shoulder on shoulder, climb to the hanging matki and break it for the makhan. How high can your pyramid go?",
+    how: "Tap · Space",
+  },
 ];
+
+/* Matki Phod: the handis, each higher than the last. [name, tagline] */
+export const HANDI_NAMES = [
+  ["Gully Handi", "Four layers. A warm-up."],
+  ["Chawl Handi", "Eight layers. The neighbours are watching."],
+  ["Mohalla Handi", "Thirteen layers. Mind the breeze."],
+  ["Society Handi", "Nineteen layers. The pyramid sways."],
+  ["City Handi", "Twenty-six layers. The big one."],
+];
+export const handiName = (k) => (k < HANDI_NAMES.length ? HANDI_NAMES[k][0] : `Record Handi ${k - HANDI_NAMES.length + 1}`);
 
 export const PLANE_EDITIONS = [
   ["Morning Edition", "Clear skies"],

@@ -2,6 +2,12 @@
 
 All notable changes, newest first.
 
+## v23 — 2026-12-24
+- New game in the Arcade, Matki Phod: a cute Dahi Handi tower. Drop the swinging govinda
+  onto the shoulders below, line them up for Perfects, keep the pyramid straight, and climb
+  to each matki (4, 8, 13, 19, 26 layers, then higher) to break it for the makhan.
+- Plane cover art in the Arcade now matches the plane's new face.
+
 ## v22 — 2026-12-24
 - The Arcade at /games, reached from a blue Rejuvenate button in the masthead (and the
   Off the Record strip and footer). /play now redirects to the plane game.

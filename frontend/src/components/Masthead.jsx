@@ -63,7 +63,7 @@ export default function Masthead({ onNoBs }) {
               <span className="hidden sm:inline">Rejuvenate</span>
             </Link>
             <span className="pointer-events-none absolute top-full right-0 mt-2 w-56 border border-ink bg-ink text-paper font-mono-np text-[9px] uppercase tracking-widest leading-relaxed p-3 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-200 z-50">
-              A one-minute break: fly the paper plane or bring the calves home
+              A one-minute break: fly the paper plane, bring the calves home or break the matki
             </span>
           </span>
           <span className="relative group flex">

@@ -110,7 +110,7 @@ export default function OffTheRecord() {
               </span>
               <span className="font-heading font-bold text-base sm:text-lg">The Arcade</span>
               <span className="hidden sm:inline font-body italic text-sm opacity-80">
-                fly the morning paper, or play the flute and bring the calves home
+                fly the morning paper, bring the calves home, or climb to the matki
               </span>
             </span>
             <span className="font-kicker font-bold uppercase tracking-[0.22em] text-[11px]">Play →</span>

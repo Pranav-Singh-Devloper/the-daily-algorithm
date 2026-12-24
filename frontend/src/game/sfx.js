@@ -181,6 +181,30 @@ export const sfx = {
   },
   win: () => chime([1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2], 0.11, 0.09),
   lose: () => chime([3 / 2, 5 / 4, 9 / 8, 1], 0.16, 0.07),
+  // Matki Phod
+  hup: () => tone(420, { dur: 0.1, type: "triangle", vol: 0.05, glide: 1.4 }),
+  thud: () => {
+    tone(120, { dur: 0.14, vol: 0.14, glide: 0.6 });
+    noise({ dur: 0.08, freq: 500, vol: 0.06, type: "lowpass" });
+  },
+  perfect: (n) => {
+    tone(SA * BHUPALI[(n - 1) % BHUPALI.length], { dur: 0.24, type: "triangle", vol: 0.1 });
+    tone(SA * 2 * BHUPALI[(n - 1) % BHUPALI.length], { dur: 0.16, vol: 0.03, delay: 0.04 });
+    tone(110, { dur: 0.1, vol: 0.1, glide: 0.7 });
+  },
+  oops: () => {
+    tone(640, { dur: 0.38, type: "triangle", vol: 0.06, glide: 0.45 });
+    noise({ dur: 0.35, freq: 1500, sweep: 0.25, vol: 0.05 });
+  },
+  creak: () => tone(190, { dur: 0.3, type: "sawtooth", vol: 0.025, glide: 0.8 }),
+  clay: () => {
+    noise({ dur: 0.22, freq: 2400, q: 1.4, vol: 0.18 });
+    noise({ dur: 0.32, freq: 320, vol: 0.12, type: "lowpass" });
+    tone(95, { dur: 0.25, vol: 0.16, glide: 0.5 });
+    chime([1, 5 / 4, 3 / 2, 2, 5 / 2], 0.09, 0.08);
+  },
+  dhol: () =>
+    [0.25, 0.43, 0.61, 0.7].forEach((d, i) => tone(i === 3 ? 140 : 82, { dur: 0.16, vol: 0.16, glide: 0.55, delay: d })),
   isMuted: () => muted,
   setMuted: (m) => {
     muted = m;

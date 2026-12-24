@@ -56,7 +56,8 @@ title, mute, edition toggle, hint line). The engines in `game/` are plain canvas
 React inside; the pages own the UI through hooks. One rAF loop each, dt clamped to 1/30 s,
 colours read from the CSS vars and re-read when the html class changes (Day/Evening).
 `/play` redirects to `/games/paper-plane-post`. The masthead's Rejuvenate button
-(`data-testid="rejuvenate-button"`), the Off the Record strip and the footer link to /games.
+(`data-testid="rejuvenate-button"`), the Off the Record strip and the footer link to /games. Three games: the plane, the calves,
+the matki.
 
 #### Paper Plane Post (/games/paper-plane-post)
 `game/planePost.js`, UI in `pages/games/PaperPlanePost.jsx`. Units scale with height
@@ -78,6 +79,19 @@ and faces its neighbour. Five `MEADOWS` (3/4/5/6/8 calves, 45–72 s before suns
 by daylight left (>45% = 3, >18% = 2). The layout transposes on portrait screens; `u`
 gets a phone boost (`max(min(W,H)/560, max(W,H)/900)`). Progress in `calvesProgress`.
 Calf names come from `CALF_NAMES` (sweets).
+
+#### Matki Phod (/games/matki-phod)
+`game/handi.js`, UI in `pages/games/MatkiPhod.jsx`. A Dahi Handi pyramid built one govinda
+at a time. World units: x from the centre line, y up from the ground; `u = min(W/360, H/540)`;
+one layer `T = 40`. The next govinda swings on a long rope (pivot at −0.7H, so the arc is
+flat); tap/Space drops him straight down. Landing within `PERFECT` (4.5) of the govinda below
+snaps him level (Perfect, Bhupali note, 3 in a row returns a life); within `HOLD` (22) he
+holds on; further he slips off (−1 of 3 lives). The pyramid sways with height (`off(i)`,
+larger with wind and lean); average lean past `TOPPLE` (26) tumbles it. `HANDIS` sit at 4, 8,
+13, 19, 26 layers, then every 8 (`handiAt`); reaching one cracks and bursts the matki
+(shards, makhan blobs, butter on a few heads, dhol). Endless: best height in `handiBest`,
+most handis in `handiBestPots`. Draw order: bodies bottom→top, then heads bottom→top, so
+each head sits in front of the legs of the govinda on its shoulders.
 
 ### Sound design (all synthesized, zero assets)
 - `playLift()` in IntroPress: soft paper slide as the sheet lifts (0.8 s noise buffer,

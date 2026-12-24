@@ -19,10 +19,11 @@ const PlaneArt = () => (
       <path d="M70 30 L4 50 L38 30 Z" fill="#c9c3b2" />
       <path d="M70 30 L38 30 L44 58 Z" fill="#eee9da" />
       <path d="M70 30 L4 8 L38 30 Z" fill="#ffffff" />
-      <ellipse cx="49" cy="22.5" rx="1.9" ry="2.3" fill="#121212" stroke="none" />
-      <ellipse cx="57" cy="24.5" rx="1.9" ry="2.3" fill="#121212" stroke="none" />
-      <path d="M51 26.5 Q53.5 29.5 56 26.5" fill="none" strokeWidth="1.6" />
-      <ellipse cx="44.5" cy="26.5" rx="2.8" ry="1.6" fill="#e7b9b0" stroke="none" opacity="0.6" />
+      <ellipse cx="46.5" cy="35.5" rx="2.4" ry="2.9" fill="#121212" stroke="none" />
+      <ellipse cx="55.5" cy="35" rx="2.4" ry="2.9" fill="#121212" stroke="none" />
+      <path d="M48.6 39.6 Q51 42.4 53.4 39.6" fill="none" strokeWidth="1.8" />
+      <ellipse cx="43.2" cy="40" rx="2.6" ry="1.6" fill="#e7b9b0" stroke="none" opacity="0.6" />
+      <ellipse cx="58.6" cy="39.4" rx="2.6" ry="1.6" fill="#e7b9b0" stroke="none" opacity="0.6" />
     </g>
     <path d="M40 34 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z" fill="var(--azure)" />
     <path d="M196 26 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" fill="var(--azure)" />
@@ -61,7 +62,80 @@ const CalfArt = () => (
   </svg>
 );
 
-const ART = { "paper-plane-post": PlaneArt, "lost-and-found": CalfArt };
+/* A govinda in the game's own units: feet at (0,0), about 58 tall. */
+const Govinda = ({ x, y, s = 0.6, arms = "hold", splay = false, happy = false, tail = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} strokeLinecap="round" strokeLinejoin="round">
+    <path d={splay ? "M-8 -12 L-14 -1 M8 -12 L14 -1" : "M-6 -12 L-7 -1 M6 -12 L7 -1"} stroke="var(--ink)" strokeWidth="4.2" />
+    <rect x="-13" y="-18" width="26" height="8" rx="3" fill="var(--ink)" />
+    <rect x="-16" y="-33" width="32" height="20" rx="8" fill="hsl(var(--card))" stroke="var(--ink)" strokeWidth="2.1" />
+    <path d="M-10 -31 L10 -15.5" stroke="var(--azure)" strokeWidth="3" />
+    <g stroke="var(--ink)" strokeWidth="3.4" fill="none">
+      {arms === "up" ? (
+        <path d="M-13 -30 Q-21 -46 -11 -66 M13 -30 Q21 -46 11 -66" />
+      ) : arms === "hips" ? (
+        <path d="M-14 -29 Q-25 -24 -15 -17 M14 -29 Q25 -24 15 -17" />
+      ) : (
+        <path d="M-14 -29 Q-24 -33 -15 -40 M14 -29 Q24 -33 15 -40" />
+      )}
+    </g>
+    <circle cx="0" cy="-45" r="13" fill="hsl(var(--card))" />
+    <path d="M-11.55 -51 A13 13 0 0 1 11.55 -51 Z" fill="var(--ink)" />
+    <path d="M-11.55 -51 L11.55 -51 L12.75 -47.6 L-12.75 -47.6 Z" fill="var(--azure)" />
+    <path d={`M${12 * tail} -49.5 Q${17 * tail} -50 ${20 * tail} -47 M${12 * tail} -49.5 Q${17 * tail} -54 ${20 * tail} -53.5`} stroke="var(--azure)" strokeWidth="2.4" fill="none" />
+    <path d="M-1 -57 Q2 -64 6 -60" stroke="var(--ink)" strokeWidth="2.2" fill="none" />
+    <circle cx="0" cy="-45" r="13" fill="none" stroke="var(--ink)" strokeWidth="2.1" />
+    {happy ? (
+      <path d="M-7 -42 Q-4.6 -45 -2.2 -42 M2.2 -42 Q4.6 -45 7 -42 M-3.4 -38 A3.4 3.4 0 0 0 3.4 -38 Z" stroke="var(--ink)" strokeWidth="1.8" fill="var(--ink)" />
+    ) : (
+      <>
+        <ellipse cx="-4.6" cy="-42.5" rx="1.9" ry="2.4" fill="var(--ink)" />
+        <ellipse cx="4.6" cy="-42.5" rx="1.9" ry="2.4" fill="var(--ink)" />
+        <path d="M-2.6 -38.6 Q0 -36.4 2.6 -38.6" stroke="var(--ink)" strokeWidth="1.8" fill="none" />
+      </>
+    )}
+    <ellipse cx="-8.8" cy="-38.6" rx="2.6" ry="1.5" fill="#e7b9b0" opacity="0.6" />
+    <ellipse cx="8.8" cy="-38.6" rx="2.6" ry="1.5" fill="#e7b9b0" opacity="0.6" />
+  </g>
+);
+
+const HandiArt = () => (
+  <svg viewBox="0 0 220 130" className="w-full h-full" aria-hidden>
+    {/* rope + bunting */}
+    <path d="M0 10 Q55 26 110 22 Q165 26 220 10" stroke="var(--ink)" strokeWidth="1.4" fill="none" />
+    {[[22, 15], [44, 19], [66, 21], [88, 22], [132, 22], [154, 21], [176, 19], [198, 15]].map(([x, y], i) => (
+      <path key={x} d={`M${x - 4} ${y} L${x + 4} ${y} L${x} ${y + 8} Z`} fill={i % 2 ? "var(--azure)" : "hsl(var(--card))"} stroke="var(--ink)" strokeWidth="1" />
+    ))}
+    {/* the matki */}
+    <g transform="translate(110 62) scale(0.62)" strokeLinejoin="round" strokeLinecap="round">
+      <path d="M-11 -45 L0 -66 L11 -45 M0 -47 L0 -66" stroke="var(--ink)" strokeWidth="1.6" fill="none" />
+      <g fill="#fffaf0" stroke="var(--ink)" strokeWidth="1.5">
+        <circle cx="-5.5" cy="-47" r="4.2" />
+        <circle cx="6" cy="-47" r="4" />
+        <circle cx="0.5" cy="-49.5" r="5.2" />
+      </g>
+      <path d="M-10 -44 L-11 -38 C-30 -34 -28 -2 -12 0 L12 0 C28 -2 30 -34 11 -38 L10 -44 Z" fill="var(--paper-2)" stroke="var(--ink)" strokeWidth="2.2" />
+      <ellipse cx="0" cy="-44" rx="12.5" ry="3.4" fill="hsl(var(--card))" stroke="var(--ink)" strokeWidth="2.2" />
+      <path d="M-20 -12 Q0 -6 20 -12" stroke="var(--azure)" strokeWidth="3" fill="none" />
+      <circle cx="-6" cy="-22" r="1.8" fill="var(--ink)" />
+      <circle cx="6" cy="-22" r="1.8" fill="var(--ink)" />
+      <path d="M-2.2 -19.6 Q0 -17.6 2.2 -19.6" stroke="var(--ink)" strokeWidth="1.6" fill="none" />
+      <ellipse cx="-11" cy="-18.5" rx="2.4" ry="1.4" fill="#e7b9b0" opacity="0.6" />
+      <ellipse cx="11" cy="-18.5" rx="2.4" ry="1.4" fill="#e7b9b0" opacity="0.6" />
+    </g>
+    {/* sparkles near the pot */}
+    <path d="M140 46 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" fill="var(--azure)" />
+    <path d="M76 52 l1.5 3.5 l3.5 1.5 l-3.5 1.5 l-1.5 3.5 l-1.5 -3.5 l-3.5 -1.5 l3.5 -1.5 z" fill="var(--ink)" />
+    {/* the pyramid: two friends, one on their shoulders reaching up */}
+    <path d="M30 126 H190" stroke="var(--rule-light)" strokeWidth="1.5" />
+    <Govinda x={110} y={102} s={0.58} arms="up" splay happy tail={-1} />
+    <Govinda x={92} y={126} s={0.6} />
+    <Govinda x={128} y={126} s={0.6} tail={-1} />
+    <Govinda x={62} y={126} s={0.5} arms="hips" happy />
+    <Govinda x={158} y={126} s={0.5} arms="hips" happy tail={-1} />
+  </svg>
+);
+
+const ART = { "paper-plane-post": PlaneArt, "lost-and-found": CalfArt, "matki-phod": HandiArt };
 
 function useProgress() {
   const [p, setP] = useState({});
@@ -71,9 +145,12 @@ function useProgress() {
       const ed = Number(localStorage.getItem("planeBestEdition")) || 0;
       const c = JSON.parse(localStorage.getItem("calvesProgress") || "{}");
       const stars = (c.stars || []).reduce((a, b) => a + (b || 0), 0);
+      const hb = Number(localStorage.getItem("handiBest")) || 0;
+      const hp = Number(localStorage.getItem("handiBestPots")) || 0;
       setP({
         "paper-plane-post": best ? `Best ${best} · reached the ${PLANE_EDITIONS[ed][0]}` : "Not yet flown",
         "lost-and-found": stars ? `${stars} of 15 ★ · meadow ${(c.unlocked || 0) + 1} open` : "No calves found yet",
+        "matki-phod": hb > 1 ? `Highest ${hb} layers · ${hp} ${hp === 1 ? "handi" : "handis"} broken` : "Not yet climbed",
       });
     } catch (e) {
       /* ignore */
@@ -110,11 +187,11 @@ export default function Games() {
             <div className="h-px bg-ink mt-[3px]" />
           </div>
           <p className="font-body italic text-ink-soft text-sm sm:text-base mt-4 max-w-lg mx-auto">
-            Two small games, drawn in the same ink as the paper. Play one, breathe, then get back to the hiring.
+            Three small games, drawn in the same ink as the paper. Play one, breathe, then get back to the hiring.
           </p>
         </header>
 
-        <div className="grid sm:grid-cols-2 gap-5 sm:gap-8 mt-8 sm:mt-12">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-8 sm:mt-12">
           {GAMES.map((g, i) => {
             const Art = ART[g.slug];
             return (
@@ -160,7 +237,7 @@ export default function Games() {
         </div>
 
         <p className="text-center font-mono-np text-[9px] uppercase tracking-widest text-ink-soft mt-10 mb-4">
-          Both games are synthesized in the browser: no downloads, no trackers, sound on for the flute
+          Every sound is synthesized in the browser: no downloads, no trackers. Turn the sound on for the flute and the dhol
         </p>
       </div>
     </div>
