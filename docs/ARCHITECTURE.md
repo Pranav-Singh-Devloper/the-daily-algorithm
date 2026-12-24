@@ -30,16 +30,24 @@ Browser (CRA dev :3000 / static build on Vercel)
    stacking context.
 5. **Tap-to-fly** — click → `animate(roll, 360°, 0.95s)` on rotateX + speed-line burst.
 
-### Going to Press (IntroPress)
-All typography, ~2.8 s, once per session (`utils/intro.js`, sessionStorage `introSeen`;
-`?intro` in the URL replays it). Waits for `document.fonts.ready` (max 700 ms), then:
-masthead letters rise out of a 12px blur (38 ms stagger) → double rule draws outward →
-azure press bar + 000→100% counter fill (1.3 s). At 1.5 s the title copy FLIPs onto the
-real `[data-testid=masthead-title]` rect (measured, translate + scale); at 1.65 s the
-paper sheet lifts (`y → -104%`, 0.95 s, ease [.76,0,.24,1]) and `markIntroReady()`
-remounts the About hero so it enters as it's uncovered. `html.intro-running` hides the
-real title until the hand-off (2.55 s) so the two never double. Scroll and Lenis are
-locked meanwhile. Click, tap, key or wheel skips; reduced motion skips entirely.
+### Model to Press (IntroPress)
+Four beats, ~3.9 s, once per session (`utils/intro.js`, sessionStorage `introSeen`;
+`?intro` replays). Waits for `document.fonts.ready` + the signature font (max 900 ms).
+1. **Generate** (0–1.05 s): `> write today's front page` types out; each masthead cell
+   shows scrambling azure mono "tokens" until it settles (42 ms stagger) into a hollow
+   proof letter (`-webkit-text-stroke`). Cells are sized by the final glyph, so layout
+   never shifts.
+2. **Ink** (1.1–1.72 s): a solid copy of the title is revealed by `clip-path: inset()`
+   behind an ink roller (`ink` motion value 0→1).
+3. **Sign** (1.52–2.47 s): "Pranav Singh" (Mrs Saint Delafield, SVG `<text>`) is revealed
+   by a moving CSS mask; the fountain-pen nib rides the ink — `traceSignature()` renders
+   the text on a canvas and records the mean ink y per column. A small peacock feather
+   springs in at the end.
+4. **Press**: camera (`cam` scale 1.16→1.11 drift, →1 at 1.7 s) pulls back; at 2.6 s
+   the title FLIPs onto the real `masthead-title` rect; at 2.75 s the sheet lifts
+   (`sheetY`, the title cancels it via `titleY = fy − sheetY`) and `markIntroReady()`
+   remounts the About hero. `html.intro-running` hides the real title until 3.65 s.
+Scroll/Lenis locked meanwhile. Click, tap, key or wheel skips; reduced motion skips.
 
 ### Sound design (all synthesized, zero assets)
 - `playLift()` in IntroPress: soft paper slide as the sheet lifts (0.8 s noise buffer,

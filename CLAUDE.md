@@ -43,8 +43,9 @@ frontend/src/
 ├── pages/CaseStudy.jsx       case files from PROJECTS (slugOf), figures, next-project link
 ├── components/
 │   ├── PaperPlaneLayer.jsx   ⭐ scroll-driven 3D paper plane + trail (see notes)
-│   ├── IntroPress.jsx        "Going to Press" opening: type set → title FLIPs into the
-│   │                         masthead as the sheet lifts (once/session, utils/intro.js)
+│   ├── IntroPress.jsx        "Model to Press" opening: tokens decode → roller inks →
+│   │                         nib signs → title FLIPs into the masthead as the sheet
+│   │                         lifts (once/session, utils/intro.js)
 │   ├── Masthead.jsx          invocation, dateline, title, nav, JAZZ / NIGHT / NO BS, ticker
 │   ├── About.jsx             hero (name-first) + By-the-Numbers band + portrait + featured
 │   ├── Experiences.jsx       classified-ad 2×2 grid (4 cards, opaque bg-card)

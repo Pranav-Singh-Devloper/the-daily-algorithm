@@ -2,6 +2,12 @@
 
 All notable changes, newest first.
 
+## v20 — 2026-12-24
+- Opening rebuilt as "Model to Press": a prompt types, the masthead decodes from
+  scrambled tokens into hollow proofs, an ink roller prints it, the fountain-pen nib
+  signs "Pranav Singh" with a feather flourish, then the camera pulls back and the title
+  glides into the masthead as the sheet lifts. Adds the Mrs Saint Delafield font.
+
 ## v19 — 2026-12-23
 - New opening, "Going to Press": letters sharpen out of an ink blur, double rule and press
   bar fill, then the title glides into the masthead as the sheet lifts and the hero rises.
