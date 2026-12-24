@@ -326,3 +326,17 @@ export const SHLOKA = {
 // Case-file URL: the project name before the colon ("The Tokenizer: …" → /projects/the-tokenizer)
 export const slugOf = (title) =>
   title.split(":")[0].trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/* Paper Plane Post (/play): every 5 ✦ tokens prints one of these, in order. */
+export const PLAY_HEADLINES = [
+  "19-agent diagnostic system shipped at Slay Health",
+  "7 patches merged into crewAI, JdeRobot & Apicurio",
+  "Ranked 1st of 150 teams at AI Studio",
+  "Engram gives AI agents a memory: 99% recall@8",
+  "5× hackathon winner, incl. DECODE 2025",
+  "Finalist at Mumbai Hacks, the largest agentic AI hackathon",
+  "FlagLens lands on Open VSX",
+  "Presented to the Hon'ble Prime Minister",
+  "Met Jensen Huang at the NVIDIA AI Summit",
+  "Five half marathons, and still flying",
+];

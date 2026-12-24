@@ -18,7 +18,8 @@ Static site only: no backend. Deployed on Vercel (`frontend/vercel.json`, SPA re
 
 `frontend/src/data/content.js` holds **all** copy: `PERSON`, `HIGHLIGHTS`, `TICKER_ITEMS`,
 `NAV_LINKS`, `AT_A_GLANCE`, `EDUCATION`, `EXPERIENCES`, `PROJECTS`, `OPEN_SOURCE`,
-`ACHIEVEMENTS`, `SKILLS`, `ABOUT_BODY`, `OFF_THE_RECORD`, `LIFE_PHOTOS`, `SHLOKA`.
+`ACHIEVEMENTS`, `SKILLS`, `ABOUT_BODY`, `OFF_THE_RECORD`, `LIFE_PHOTOS`, `SHLOKA`,
+`PLAY_HEADLINES` (the game's Extras).
 
 - Blue keyword highlights in body copy use `##phrase##` markup (rendered by
   `components/Rich.jsx`).
@@ -37,10 +38,13 @@ ResumeSnapshot (download/print strip) → Contact. `NAV_LINKS` follows the same 
 
 ```
 frontend/src/
-├── App.js                    routes (/ → Home, /projects/:slug → CaseStudy),
+├── App.js                    routes (/ → Home, /projects/:slug → CaseStudy, /play → Play),
 │                             Lenis singleton (window.__lenis), ErrorBoundary, PenCursor
 ├── pages/Home.jsx            view switch (No BS vs newspaper), intro, texture, cursor-parallax
 ├── pages/CaseStudy.jsx       case files from PROJECTS (slugOf), figures, next-project link
+├── pages/Play.jsx            Puzzle Corner: "Paper Plane Post" UI (HUD, Extras, game-over card)
+├── game/planePost.js         canvas engine (plane, columns, ✦ tokens, ink blots, feather shield)
+├── game/sfx.js               game sounds; tokens climb Raag Bhupali; mute in localStorage
 ├── components/
 │   ├── PaperPlaneLayer.jsx   ⭐ scroll-driven 3D paper plane + trail (see notes)
 │   ├── IntroPress.jsx        "Model to Press" opening: tokens decode → roller inks →
@@ -100,7 +104,11 @@ frontend/src/
 9. **Intro hand-off**: IntroPress measures the real `masthead-title` and glides its copy
    onto it; the intro title must keep the masthead's exact classes (`TITLE_CLASS`), and
    the About hero waits on `useIntroReady()`. Replay with `?intro`.
-10. **Sound**: all SFX are synthesized WebAudio (no assets) except the jazz loop.
+10. **The game** (/play) is linked only from the Puzzle Corner strip in Off the Record and
+   the footer — keep it off the recruiter path. It reads theme colours from the CSS vars
+   (re-read on html class change); world units scale with height (`u = H/600`).
+   `window.__ppp` exists in dev builds only, for automated play-tests.
+11. **Sound**: all SFX are synthesized WebAudio (no assets) except the jazz loop.
    Autoplay may be blocked — every sound silently no-ops; jazz waits for interaction.
 
 ## Verification habits

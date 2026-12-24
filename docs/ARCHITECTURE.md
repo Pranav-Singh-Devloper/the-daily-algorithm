@@ -49,6 +49,16 @@ Four beats, ~3.9 s, once per session (`utils/intro.js`, sessionStorage `introSee
    remounts the About hero. `html.intro-running` hides the real title until 3.65 s.
 Scroll/Lenis locked meanwhile. Click, tap, key or wheel skips; reduced motion skips.
 
+### Paper Plane Post (/play)
+`game/planePost.js` is a plain canvas engine with no React inside; `pages/Play.jsx` owns
+the UI through hooks (`onScore`, `onExtra`, `onOver`, …). One rAF loop, dt clamped to
+1/30 s; units scale with height (`u = H/600`). Plane: gravity 1550u/s², flap −440u/s,
+circle hitbox r=12u. Columns (76u wide) get harder per column passed: speed 188→335u/s,
+gap 218→152u, spacing 312→236u. ✦ tokens sit in ~72% of gaps and 45% of the spaces
+between; ink blots (from column 6, 26%) bob in the gap; a feather every 11–16 columns
+gives a 4.5 s shield (passes through columns, pops blots). Pauses on blur or hidden tab.
+Colours come from the CSS vars, so it follows Day/Evening.
+
 ### Sound design (all synthesized, zero assets)
 - `playLift()` in IntroPress: soft paper slide as the sheet lifts (0.8 s noise buffer,
   lowpass 700→2400→500 Hz). Usually silent on a first visit (autoplay policy).

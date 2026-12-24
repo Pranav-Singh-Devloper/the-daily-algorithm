@@ -2,6 +2,13 @@
 
 All notable changes, newest first.
 
+## v21 — 2026-12-24
+- Puzzle Corner: "Paper Plane Post" at /play. Fly the paper plane between newspaper
+  columns, catch ✦ tokens (each one plays the next note of Raag Bhupali), dodge ink
+  blots; every 5 ✦ prints an Extra about Pranav (`PLAY_HEADLINES`); a rare peacock
+  feather gives a 4.5 s shield. Best score saved; "Hire the pilot" goes to /#letters.
+  Linked from Off the Record and the footer. Deep links (/#letters, /play) skip the intro.
+
 ## v20 — 2026-12-24
 - Opening rebuilt as "Model to Press": a prompt types, the masthead decodes from
   scrambled tokens into hollow proofs, an ink roller prints it, the fountain-pen nib

@@ -13,6 +13,7 @@ const reduced =
 let seen = false;
 try {
   seen = sessionStorage.getItem(KEY) === "1";
+  if (window.location.hash || window.location.pathname !== "/") seen = true; // deep links skip it
   if (new URLSearchParams(window.location.search).has("intro")) seen = false;
 } catch (e) {
   /* storage blocked: play it */

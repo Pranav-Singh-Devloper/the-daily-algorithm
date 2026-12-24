@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { OFF_THE_RECORD, LIFE_PHOTOS, SHLOKA } from "@/data/content";
 import { Reveal, SectionHeading } from "@/components/Reveal";
@@ -94,6 +95,26 @@ export default function OffTheRecord() {
               </span>
             </button>
           </div>
+        </Reveal>
+
+        {/* Puzzle corner: the paper's one game */}
+        <Reveal delay={0.1}>
+          <Link
+            to="/play"
+            className="group mt-6 flex flex-wrap items-center justify-between gap-3 border border-ink bg-card px-4 sm:px-5 py-3 hover:bg-ink hover:text-paper transition-colors duration-200"
+            data-testid="puzzle-corner-link"
+          >
+            <span className="flex items-baseline gap-3">
+              <span className="font-kicker font-bold uppercase tracking-[0.3em] text-[10px] text-azure group-hover:text-paper">
+                Puzzle Corner
+              </span>
+              <span className="font-heading font-bold text-base sm:text-lg">Paper Plane Post</span>
+              <span className="hidden sm:inline font-body italic text-sm opacity-80">
+                fly the morning paper, catch ✦ tokens, dodge the ink
+              </span>
+            </span>
+            <span className="font-kicker font-bold uppercase tracking-[0.22em] text-[11px]">Play →</span>
+          </Link>
         </Reveal>
       </div>
     </section>

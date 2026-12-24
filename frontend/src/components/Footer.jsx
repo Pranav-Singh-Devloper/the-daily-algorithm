@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { TODAY_LINE } from "@/utils/date";
 import { PERSON } from "@/data/content";
 import PeacockFeather from "@/components/krishna/PeacockFeather";
@@ -54,7 +55,16 @@ export default function Footer() {
           ))}
         </nav>
 
-        <p className="text-center font-body italic text-xs text-ink-soft mt-6">
+        <p className="text-center mt-6">
+          <Link
+            to="/play"
+            className="font-kicker font-bold uppercase tracking-[0.25em] text-[10px] text-ink hover:text-azure transition-colors"
+            data-testid="footer-play-link"
+          >
+            Puzzle Corner: Paper Plane Post →
+          </Link>
+        </p>
+        <p className="text-center font-body italic text-xs text-ink-soft mt-4">
           Printed entirely in the browser · Set in Fraunces, Newsreader & Tiro Devanagari ·
           Delivered by paper aero-plane, zero emissions.
         </p>

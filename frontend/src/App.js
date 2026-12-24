@@ -4,6 +4,7 @@ import Lenis from "lenis";
 import "@/App.css";
 import Home from "@/pages/Home";
 import CaseStudy from "@/pages/CaseStudy";
+import Play from "@/pages/Play";
 import PenCursor from "@/components/PenCursor";
 
 class ErrorBoundary extends Component {
@@ -26,11 +27,20 @@ class ErrorBoundary extends Component {
 }
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
     if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
     else window.scrollTo(0, 0);
-  }, [pathname]);
+    if (!hash) return undefined;
+    // e.g. /#letters from the game: land on that section once the page has laid out
+    const t = setTimeout(() => {
+      const el = document.getElementById(hash.slice(1));
+      if (!el) return;
+      if (window.__lenis) window.__lenis.scrollTo(el, { offset: -12 });
+      else el.scrollIntoView({ behavior: "smooth" });
+    }, 350);
+    return () => clearTimeout(t);
+  }, [pathname, hash]);
   return null;
 }
 
@@ -59,6 +69,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects/:slug" element={<CaseStudy />} />
+          <Route path="/play" element={<Play />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </BrowserRouter>
