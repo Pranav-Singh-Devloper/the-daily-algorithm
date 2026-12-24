@@ -2,6 +2,13 @@
 
 All notable changes, newest first.
 
+## v19 — 2026-12-23
+- New opening, "Going to Press": letters sharpen out of an ink blur, double rule and press
+  bar fill, then the title glides into the masthead as the sheet lifts and the hero rises.
+  ~2.8 s (was 3.4 s), once per session, skippable by click/tap/key/scroll; replaces the
+  six-panel fold + plane intro (IntroUnfold).
+- New portrait from a sharper background-removed photo; share card (og-image) updated.
+
 ## v18 — 2026-12-21
 - Recruiter-first order: Experience → Projects → Open Source → Skills → Honours → Off the Record.
   Page length cut from ~11.6 to ~8.5 screens (pull quote removed, essay trimmed, project

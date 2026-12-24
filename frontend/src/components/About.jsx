@@ -7,6 +7,7 @@ import { MaskedLines, Reveal } from "@/components/Reveal";
 import { Rich } from "@/components/Rich";
 import { CountUp } from "@/components/CountUp";
 import PeacockFeather from "@/components/krishna/PeacockFeather";
+import { useIntroReady } from "@/utils/intro";
 
 const plain = (t) => t.replace(/##/g, "");
 
@@ -25,12 +26,17 @@ export default function About() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const imgY = useTransform(scrollYProgress, [0, 1], ["-4%", "4%"]);
   const [lede] = ABOUT_BODY;
+  // The hero waits under the opening sheet, then enters as it lifts (remount on ready).
+  const introReady = useIntroReady();
 
   return (
     <section id="front-page" ref={ref} className="relative z-10 px-4 sm:px-8 pt-8 sm:pt-12" data-testid="about-section">
       <div className="max-w-6xl mx-auto">
         {/* Hero: everything a recruiter needs, in one screen */}
-        <div className="grid grid-cols-[1fr_40%] gap-x-4 gap-y-5 lg:grid-cols-[280px_1fr_380px] lg:gap-x-8 lg:gap-y-0">
+        <div
+          key={introReady ? "in" : "wait"}
+          className={`grid grid-cols-[1fr_40%] gap-x-4 gap-y-5 lg:grid-cols-[280px_1fr_380px] lg:gap-x-8 lg:gap-y-0 ${introReady ? "" : "invisible"}`}
+        >
           {/* A — headline */}
           <div className="lg:col-start-2 lg:row-start-1">
             <Reveal>

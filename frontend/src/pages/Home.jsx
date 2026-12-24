@@ -12,7 +12,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import BottomTabBar from "@/components/BottomTabBar";
 import NoBS from "@/components/NoBS";
-import IntroUnfold from "@/components/IntroUnfold";
+import IntroPress from "@/components/IntroPress";
 import PressProgress from "@/components/PressProgress";
 import OpenSource from "@/components/OpenSource";
 import OffTheRecord from "@/components/OffTheRecord";
@@ -49,7 +49,7 @@ export default function Home() {
 
   return (
     <div className="relative min-h-screen bg-paper text-ink" id="top">
-      <IntroUnfold />
+      <IntroPress />
       <PressProgress />
       <div className="paper-texture" aria-hidden="true" />
       <div className="paper-sheen" aria-hidden="true" />

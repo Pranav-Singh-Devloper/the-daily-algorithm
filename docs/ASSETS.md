@@ -19,7 +19,8 @@ Link lives in `frontend/public/index.html` (preconnect + one stylesheet URL).
 
 | Asset | File | Source |
 | ----- | ---- | ------ |
-| Portrait | `images/portrait.webp` | owner's group photo, cropped, upscaled, background removed (rembg isnet) |
+| Portrait | `images/portrait.webp` | owner's background-removed group photo (Dec 2026); centre figure split from the friends with a seeded watershed, 3:4 crop head→wrists, 1200×1600 |
+| Share card | `og-image.jpg` | 1200×630; right panel = same cutout in greyscale |
 | Project images | `images/projects/*` | screenshots, posters and GIFs from the owner's GitHub READMEs and demo sites |
 | Life photos | `images/life/guitar-stage.jpg`, `green-marathon.jpg` | owner's Instagram |
 | Résumé | `Pranav_Singh_Resume.pdf` | owner-supplied |
@@ -48,8 +49,8 @@ Photos are shown in natural colour, no filters. Paths are referenced from
   from the uploaded MP3 (originally 190 MB).
 - UI: JAZZ toggle w/ animated EQ bars (`components/AmbientAudio.jsx` +
   `.eq-bars` CSS), singleton player in `src/utils/ambient.js`.
-- SFX (no files): whoosh/crinkles/thump synthesized with WebAudio in
-  `IntroUnfold.jsx` + `Achievements.jsx`.
+- SFX (no files): paper slide / stamp thump synthesized with WebAudio in
+  `IntroPress.jsx` + `Achievements.jsx`.
 
 ## Icons
 

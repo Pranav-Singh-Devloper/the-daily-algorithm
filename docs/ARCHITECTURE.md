@@ -30,17 +30,20 @@ Browser (CRA dev :3000 / static build on Vercel)
    stacking context.
 5. **Tap-to-fly** — click → `animate(roll, 360°, 0.95s)` on rotateX + speed-line burst.
 
-### The Press Run (IntroUnfold)
-Overlay `z-[100]`: dim layer (0.3→0) → 6-panel accordion, panels `rotateY ±178° → 0`
-(spring 64/15, inner folds first at 0.99s, outer 1.3s) with per-panel brightness
-0.55→1 and fold-shadow gradients fading → title lockup ("The Daily Algorithm —
-Tonight's paper is unfolding") in 0.1–2.6s → plane crosses (-30vw→108vw) with speed
-lines → vignette → overlay fade 2.7–3.3s. `onAnimationComplete` + timeout dismiss;
-click = instant skip; `prefers-reduced-motion` skips entirely.
+### Going to Press (IntroPress)
+All typography, ~2.8 s, once per session (`utils/intro.js`, sessionStorage `introSeen`;
+`?intro` in the URL replays it). Waits for `document.fonts.ready` (max 700 ms), then:
+masthead letters rise out of a 12px blur (38 ms stagger) → double rule draws outward →
+azure press bar + 000→100% counter fill (1.3 s). At 1.5 s the title copy FLIPs onto the
+real `[data-testid=masthead-title]` rect (measured, translate + scale); at 1.65 s the
+paper sheet lifts (`y → -104%`, 0.95 s, ease [.76,0,.24,1]) and `markIntroReady()`
+remounts the About hero so it enters as it's uncovered. `html.intro-running` hides the
+real title until the hand-off (2.55 s) so the two never double. Scroll and Lenis are
+locked meanwhile. Click, tap, key or wheel skips; reduced motion skips entirely.
 
 ### Sound design (all synthesized, zero assets)
-- `playPressSound()`: whoosh (noise buffer → bandpass 220→2600→160Hz over 1.2s),
-  6 paper crinkles (35ms highpass ticks), settle thump (sine 120→55Hz).
+- `playLift()` in IntroPress: soft paper slide as the sheet lifts (0.8 s noise buffer,
+  lowpass 700→2400→500 Hz). Usually silent on a first visit (autoplay policy).
 - `thump()` in Achievements for the stamp.
 - Ambient jazz: `utils/ambient.js` singleton `<Audio src="/audio/jazz-loop.mp3" loop>`,
   volume fades (0→0.14 over 1.5s), starts on first pointer/key/wheel/touch (autoplay

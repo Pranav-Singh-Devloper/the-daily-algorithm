@@ -43,7 +43,8 @@ frontend/src/
 ├── pages/CaseStudy.jsx       case files from PROJECTS (slugOf), figures, next-project link
 ├── components/
 │   ├── PaperPlaneLayer.jsx   ⭐ scroll-driven 3D paper plane + trail (see notes)
-│   ├── IntroUnfold.jsx       "The Press Run" load cinematic + WebAudio sound design
+│   ├── IntroPress.jsx        "Going to Press" opening: type set → title FLIPs into the
+│   │                         masthead as the sheet lifts (once/session, utils/intro.js)
 │   ├── Masthead.jsx          invocation, dateline, title, nav, JAZZ / NIGHT / NO BS, ticker
 │   ├── About.jsx             hero (name-first) + By-the-Numbers band + portrait + featured
 │   ├── Experiences.jsx       classified-ad 2×2 grid (4 cards, opaque bg-card)
@@ -67,7 +68,7 @@ frontend/src/
 │   ├── PenCursor.jsx         fountain-pen nib cursor (fine pointers, newspaper only)
 │   └── ui/sonner.jsx         toaster (only shadcn component kept)
 ├── data/content.js           ⭐ single source of copy
-└── utils/{date.js, ambient.js, bansuri.js}   bansuri = synthesized Raag Bhupali, ducks jazz
+└── utils/{date.js, ambient.js, bansuri.js, intro.js}   bansuri = synthesized Raag Bhupali, ducks jazz
 ```
 
 ## Non-obvious engineering rules
@@ -95,7 +96,10 @@ frontend/src/
    hides everything but `.print-snapshot`, forcing day vars.
 8. **craco devServer shim**: `makeDevServerV5Compatible` in craco.config.js is required —
    package.json pins webpack-dev-server 5 (resolutions) and CRA 5 passes v4 options.
-9. **Sound**: all SFX are synthesized WebAudio (no assets) except the jazz loop.
+9. **Intro hand-off**: IntroPress measures the real `masthead-title` and glides its copy
+   onto it; the intro title must keep the masthead's exact classes (`TITLE_CLASS`), and
+   the About hero waits on `useIntroReady()`. Replay with `?intro`.
+10. **Sound**: all SFX are synthesized WebAudio (no assets) except the jazz loop.
    Autoplay may be blocked — every sound silently no-ops; jazz waits for interaction.
 
 ## Verification habits
