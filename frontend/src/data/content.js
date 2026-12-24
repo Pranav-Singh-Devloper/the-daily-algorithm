@@ -356,6 +356,7 @@ export const GAMES = [
     title: "Lost & Found",
     blurb: "LOST: eight very small calves. Answer to the flute. Lead them home past rivers, crows, a puppy and a monsoon before sunset.",
     how: "Hold & drag",
+    fav: true, // Pranav's favourite: gets the rubber stamp in the Arcade
   },
   {
     slug: "matki-phod",

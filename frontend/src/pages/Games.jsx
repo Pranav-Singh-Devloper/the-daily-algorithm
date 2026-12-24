@@ -137,6 +137,54 @@ const HandiArt = () => (
 
 const ART = { "paper-plane-post": PlaneArt, "lost-and-found": CalfArt, "matki-phod": HandiArt };
 
+/* A round rubber stamp, inked in azure: "Pranav's Favourite". */
+function FavStamp() {
+  return (
+    <motion.div
+      className="absolute -top-6 -right-3 sm:-top-8 sm:-right-7 z-20 w-[92px] h-[92px] sm:w-[112px] sm:h-[112px] text-azure pointer-events-none select-none"
+      initial={{ scale: 2.4, opacity: 0, rotate: -40 }}
+      animate={{ scale: 1, opacity: 0.94, rotate: -14 }}
+      transition={{ delay: 0.75, type: "spring", stiffness: 320, damping: 15 }}
+      data-testid="fav-stamp"
+      aria-label="Pranav's favourite"
+      role="img"
+    >
+      <div className="w-full h-full transition-transform duration-300 group-hover:rotate-[10deg] group-hover:scale-105">
+        <svg viewBox="0 0 120 120" className="w-full h-full overflow-visible" aria-hidden="true">
+          <defs>
+            <path id="fav-top" d="M 24 60 A 36 36 0 0 1 96 60" />
+            <path id="fav-bot" d="M 15 60 A 45 45 0 0 0 105 60" />
+          </defs>
+          <circle cx="60" cy="60" r="57" fill="var(--paper)" fillOpacity="0.96" />
+          <circle cx="60" cy="60" r="57" fill="var(--azure)" fillOpacity="0.07" />
+          <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" strokeWidth="3" />
+          <circle cx="60" cy="60" r="50.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="60" cy="60" r="29" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <g fill="currentColor" style={{ fontFamily: '"Barlow Condensed", sans-serif', fontWeight: 800, letterSpacing: "0.14em" }}>
+            <text fontSize="13">
+              <textPath href="#fav-top" startOffset="50%" textAnchor="middle">
+                PRANAV&apos;S
+              </textPath>
+            </text>
+            <text fontSize="12">
+              <textPath href="#fav-bot" startOffset="50%" textAnchor="middle">
+                FAVOURITE
+              </textPath>
+            </text>
+            <text x="21" y="64" fontSize="10" textAnchor="middle">★</text>
+            <text x="99" y="64" fontSize="10" textAnchor="middle">★</text>
+          </g>
+          {/* a heart in the middle, and a tiny "No. 1" */}
+          <path d="M60 66 C49 58 50 47 57 48 C59 48 60 50 60 51 C60 50 61 48 63 48 C70 47 71 58 60 66 Z" fill="currentColor" />
+          <text x="60" y="78" fontSize="7" textAnchor="middle" fill="currentColor" style={{ fontFamily: "ui-monospace, monospace", letterSpacing: "0.2em" }}>
+            NO. 1
+          </text>
+        </svg>
+      </div>
+    </motion.div>
+  );
+}
+
 function useProgress() {
   const [p, setP] = useState({});
   useEffect(() => {
@@ -205,9 +253,10 @@ export default function Games() {
               >
                 <Link
                   to={`/games/${g.slug}`}
-                  className="group block border-2 border-ink bg-card shadow-[6px_6px_0_0_var(--ink)] hover:shadow-[3px_3px_0_0_var(--ink)] hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-200"
+                  className="group relative block border-2 border-ink bg-card shadow-[6px_6px_0_0_var(--ink)] hover:shadow-[3px_3px_0_0_var(--ink)] hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-200"
                   data-testid={`game-card-${g.slug}`}
                 >
+                  {g.fav && <FavStamp />}
                   <div className="h-40 sm:h-48 border-b-2 border-ink bg-paper px-4 pt-3 overflow-hidden">
                     <motion.div
                       className="h-full"

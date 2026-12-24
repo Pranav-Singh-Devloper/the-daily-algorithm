@@ -2,6 +2,10 @@
 
 All notable changes, newest first.
 
+## v26 — 2026-12-25
+- The Lost & Found card in the Arcade wears a round azure rubber stamp, "Pranav's
+  Favourite" (`fav: true` in GAMES; `FavStamp` in Games.jsx).
+
 ## v25 — 2026-12-24
 - Lost & Found is harder and busier: eight meadows (new: River Crossing, Crow Corner,
   Moti's Mischief, Monsoon Round-up), shorter days and stricter stars. New things in the
