@@ -191,12 +191,14 @@ export default function Games() {
           </p>
         </header>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-8 sm:mt-12">
+        <div className="grid sm:grid-cols-2 gap-5 sm:gap-8 mt-8 sm:mt-12">
           {GAMES.map((g, i) => {
             const Art = ART[g.slug];
             return (
               <motion.div
                 key={g.slug}
+                // an odd card out sits centred on its own row, at the same size as the rest
+                className={GAMES.length % 2 && i === GAMES.length - 1 ? "sm:col-span-2 sm:w-[calc(50%-1rem)] sm:mx-auto" : ""}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 + i * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
