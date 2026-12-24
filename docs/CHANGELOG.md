@@ -2,6 +2,15 @@
 
 All notable changes, newest first.
 
+## v22 — 2026-12-24
+- The Arcade at /games, reached from a blue Rejuvenate button in the masthead (and the
+  Off the Record strip and footer). /play now redirects to the plane game.
+- Paper Plane Post is cuter and longer: the plane has a face, ink blots have googly eyes,
+  clouds sleep, the sun smiles; five editions (Morning to Special) with banners, wind
+  gusts and swaying columns. ✦ tokens no longer jitter.
+- New game, Lost & Found: play the bansuri and lead the lost calves home before sunset,
+  across five meadows with fences, puddles, sleepy calves and butterflies.
+
 ## v21 — 2026-12-24
 - Puzzle Corner: "Paper Plane Post" at /play. Fly the paper plane between newspaper
   columns, catch ✦ tokens (each one plays the next note of Raag Bhupali), dodge ink

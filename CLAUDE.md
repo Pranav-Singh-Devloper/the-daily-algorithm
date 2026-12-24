@@ -19,7 +19,8 @@ Static site only: no backend. Deployed on Vercel (`frontend/vercel.json`, SPA re
 `frontend/src/data/content.js` holds **all** copy: `PERSON`, `HIGHLIGHTS`, `TICKER_ITEMS`,
 `NAV_LINKS`, `AT_A_GLANCE`, `EDUCATION`, `EXPERIENCES`, `PROJECTS`, `OPEN_SOURCE`,
 `ACHIEVEMENTS`, `SKILLS`, `ABOUT_BODY`, `OFF_THE_RECORD`, `LIFE_PHOTOS`, `SHLOKA`,
-`PLAY_HEADLINES` (the game's Extras).
+`PLAY_HEADLINES` (the plane game's Extras), `GAMES`, `PLANE_EDITIONS`, `MEADOW_NAMES`,
+`CALF_NAMES` (the Arcade).
 
 - Blue keyword highlights in body copy use `##phrase##` markup (rendered by
   `components/Rich.jsx`).
@@ -38,19 +39,25 @@ ResumeSnapshot (download/print strip) → Contact. `NAV_LINKS` follows the same 
 
 ```
 frontend/src/
-├── App.js                    routes (/ → Home, /projects/:slug → CaseStudy, /play → Play),
+├── App.js                    routes (/ → Home, /projects/:slug → CaseStudy, /games → Games,
+│                             /games/paper-plane-post, /games/lost-and-found; /play redirects),
 │                             Lenis singleton (window.__lenis), ErrorBoundary, PenCursor
 ├── pages/Home.jsx            view switch (No BS vs newspaper), intro, texture, cursor-parallax
 ├── pages/CaseStudy.jsx       case files from PROJECTS (slugOf), figures, next-project link
-├── pages/Play.jsx            Puzzle Corner: "Paper Plane Post" UI (HUD, Extras, game-over card)
-├── game/planePost.js         canvas engine (plane, columns, ✦ tokens, ink blots, feather shield)
-├── game/sfx.js               game sounds; tokens climb Raag Bhupali; mute in localStorage
+├── pages/Games.jsx           The Arcade hub (cards from GAMES, progress from localStorage)
+├── pages/games/              PaperPlanePost.jsx (5 editions, HUD, Extras, game-over card),
+│                             LostAndFound.jsx (bansuri herding, 5 meadows, stars)
+├── components/games/GameShell.jsx   shared frame: back link, title, mute, edition toggle
+├── game/planePost.js         canvas engine (plane, columns, ✦ tokens, ink blots, editions)
+├── game/calves.js            canvas engine (calves, flute, barn, fences, puddles, butterflies)
+├── game/sfx.js               game sounds + held bansuri, Raag Bhupali; mute in localStorage
 ├── components/
 │   ├── PaperPlaneLayer.jsx   ⭐ scroll-driven 3D paper plane + trail (see notes)
 │   ├── IntroPress.jsx        "Model to Press" opening: tokens decode → roller inks →
 │   │                         nib signs → title FLIPs into the masthead as the sheet
 │   │                         lifts (once/session, utils/intro.js)
-│   ├── Masthead.jsx          invocation, dateline, title, nav, JAZZ / NIGHT / NO BS, ticker
+│   ├── Masthead.jsx          invocation, dateline, title, nav, JAZZ / NIGHT / Rejuvenate
+│   │                         (→ /games) / NO BS, ticker
 │   ├── About.jsx             hero (name-first) + By-the-Numbers band + portrait + featured
 │   ├── Experiences.jsx       classified-ad 2×2 grid (4 cards, opaque bg-card)
 │   ├── Projects.jsx          lead + secondary stories, links to case files
@@ -104,10 +111,12 @@ frontend/src/
 9. **Intro hand-off**: IntroPress measures the real `masthead-title` and glides its copy
    onto it; the intro title must keep the masthead's exact classes (`TITLE_CLASS`), and
    the About hero waits on `useIntroReady()`. Replay with `?intro`.
-10. **The game** (/play) is linked only from the Puzzle Corner strip in Off the Record and
-   the footer — keep it off the recruiter path. It reads theme colours from the CSS vars
-   (re-read on html class change); world units scale with height (`u = H/600`).
-   `window.__ppp` exists in dev builds only, for automated play-tests.
+10. **The Arcade** (/games) is reached from the masthead's small Rejuvenate button, the
+   Off the Record strip and the footer; the games never sit in the recruiter page flow.
+   Engines read theme colours from the CSS vars (re-read on html class change). Plane
+   units scale with height (`u = H/600`); calf units with the short side plus a phone
+   boost. `window.__ppp` and `window.__calves` exist in dev builds only, for play-tests.
+   The games' one extra colour is the pink blush `#e7b9b0`; keep it to cheeks.
 11. **Sound**: all SFX are synthesized WebAudio (no assets) except the jazz loop.
    Autoplay may be blocked — every sound silently no-ops; jazz waits for interaction.
 

@@ -1,10 +1,12 @@
 import { useEffect, Component } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Lenis from "lenis";
 import "@/App.css";
 import Home from "@/pages/Home";
 import CaseStudy from "@/pages/CaseStudy";
-import Play from "@/pages/Play";
+import Games from "@/pages/Games";
+import PaperPlanePost from "@/pages/games/PaperPlanePost";
+import LostAndFound from "@/pages/games/LostAndFound";
 import PenCursor from "@/components/PenCursor";
 
 class ErrorBoundary extends Component {
@@ -69,7 +71,10 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects/:slug" element={<CaseStudy />} />
-          <Route path="/play" element={<Play />} />
+          <Route path="/games" element={<Games />} />
+          <Route path="/games/paper-plane-post" element={<PaperPlanePost />} />
+          <Route path="/games/lost-and-found" element={<LostAndFound />} />
+          <Route path="/play" element={<Navigate to="/games/paper-plane-post" replace />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </BrowserRouter>

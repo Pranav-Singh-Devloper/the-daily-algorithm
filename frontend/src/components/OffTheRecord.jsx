@@ -97,20 +97,20 @@ export default function OffTheRecord() {
           </div>
         </Reveal>
 
-        {/* Puzzle corner: the paper's one game */}
+        {/* Rejuvenate: the paper's two little games */}
         <Reveal delay={0.1}>
           <Link
-            to="/play"
+            to="/games"
             className="group mt-6 flex flex-wrap items-center justify-between gap-3 border border-ink bg-card px-4 sm:px-5 py-3 hover:bg-ink hover:text-paper transition-colors duration-200"
-            data-testid="puzzle-corner-link"
+            data-testid="arcade-link"
           >
             <span className="flex items-baseline gap-3">
               <span className="font-kicker font-bold uppercase tracking-[0.3em] text-[10px] text-azure group-hover:text-paper">
-                Puzzle Corner
+                Rejuvenate
               </span>
-              <span className="font-heading font-bold text-base sm:text-lg">Paper Plane Post</span>
+              <span className="font-heading font-bold text-base sm:text-lg">The Arcade</span>
               <span className="hidden sm:inline font-body italic text-sm opacity-80">
-                fly the morning paper, catch ✦ tokens, dodge the ink
+                fly the morning paper, or play the flute and bring the calves home
               </span>
             </span>
             <span className="font-kicker font-bold uppercase tracking-[0.22em] text-[11px]">Play →</span>

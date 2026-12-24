@@ -340,3 +340,40 @@ export const PLAY_HEADLINES = [
   "Met Jensen Huang at the NVIDIA AI Summit",
   "Five half marathons, and still flying",
 ];
+
+/* The Arcade (/games): a one-minute break, reached from the masthead's Rejuvenate button. */
+export const GAMES = [
+  {
+    slug: "paper-plane-post",
+    kicker: "Puzzle Corner · No. 1",
+    title: "Paper Plane Post",
+    blurb: "Fly the morning paper across town. Catch ✦ tokens, dodge the googly ink blots, and climb through five editions.",
+    how: "Tap · Space",
+  },
+  {
+    slug: "lost-and-found",
+    kicker: "Classifieds · No. 2",
+    title: "Lost & Found",
+    blurb: "LOST: eight very small calves. Answer to the flute. Hold to play the bansuri and lead them home before sunset.",
+    how: "Hold & drag",
+  },
+];
+
+export const PLANE_EDITIONS = [
+  ["Morning Edition", "Clear skies"],
+  ["Afternoon Edition", "Ink blots spotted"],
+  ["Evening Edition", "Breezy: mind the gusts"],
+  ["Night Edition", "The columns are swaying"],
+  ["Special Edition", "Everything, all at once"],
+];
+
+export const MEADOW_NAMES = [
+  ["First Light", "Three calves, one open meadow. Hold anywhere to play; they follow the music."],
+  ["The Fence Line", "A fence runs down the middle. Lead them through the gaps."],
+  ["Puddle Lane", "Nobody likes wet hooves. And someone is napping: play close to wake them."],
+  ["Butterfly Meadow", "Butterflies! Calves chase them whenever the flute goes quiet."],
+  ["Sunset Round-up", "Eight calves, every trouble at once, and the sun won't wait."],
+];
+
+// Every calf is named after a sweet.
+export const CALF_NAMES = ["Laddoo", "Jalebi", "Makhan", "Mishri", "Peda", "Barfi", "Kaju", "Rasmalai"];

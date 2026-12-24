@@ -3,6 +3,8 @@ import { TICKER_ITEMS, NAV_LINKS } from "@/data/content";
 import ThemeToggle from "@/components/ThemeToggle";
 import useScrollSpy from "@/hooks/useScrollSpy";
 import AmbientAudio from "@/components/AmbientAudio";
+import { Link } from "react-router-dom";
+import { Sparkles } from "lucide-react";
 import Invocation from "@/components/krishna/Invocation";
 
 const scrollTo = (id) => (e) => {
@@ -50,6 +52,20 @@ export default function Masthead({ onNoBs }) {
           <span className="hidden lg:inline">Now accepting AI/ML internship opportunities</span>
           <AmbientAudio />
           <ThemeToggle />
+          <span className="relative group flex">
+            <Link
+              to="/games"
+              data-testid="rejuvenate-button"
+              aria-label="Rejuvenate: play a one-minute game"
+              className="flex items-center gap-1 font-mono-np text-[9px] uppercase tracking-widest border border-azure text-azure px-2 py-0.5 hover:bg-azure hover:text-paper transition-colors duration-200"
+            >
+              <Sparkles size={11} />
+              <span className="hidden sm:inline">Rejuvenate</span>
+            </Link>
+            <span className="pointer-events-none absolute top-full right-0 mt-2 w-56 border border-ink bg-ink text-paper font-mono-np text-[9px] uppercase tracking-widest leading-relaxed p-3 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-200 z-50">
+              A one-minute break: fly the paper plane or bring the calves home
+            </span>
+          </span>
           <span className="relative group flex">
             <button
               type="button"

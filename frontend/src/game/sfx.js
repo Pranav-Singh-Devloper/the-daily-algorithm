@@ -1,8 +1,9 @@
-/* Paper Plane Post sounds — all synthesized, like the rest of the paper.
-   Tokens climb Raag Bhupali (S R G P D S'), so a good run plays a little melody. */
+/* Arcade sounds, all synthesized like the rest of the paper. One mute switch for every
+   game (localStorage "playMuted"). Tokens and the flute walk Raag Bhupali
+   (S R G P D S'), so play turns into a little melody. */
 
-const SA = 523.25; // C5
-const BHUPALI = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2, 9 / 4, 5 / 2];
+export const SA = 523.25; // C5
+export const BHUPALI = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2, 9 / 4, 5 / 2];
 const KEY = "playMuted";
 
 let ctx = null;
@@ -14,7 +15,7 @@ let muted = (() => {
   }
 })();
 
-function ac() {
+export function ac() {
   if (muted) return null;
   try {
     if (!ctx) {
@@ -29,7 +30,7 @@ function ac() {
   }
 }
 
-function tone(freq, { dur = 0.18, type = "sine", vol = 0.12, glide = 0, delay = 0 } = {}) {
+export function tone(freq, { dur = 0.18, type = "sine", vol = 0.12, glide = 0, delay = 0 } = {}) {
   const c = ac();
   if (!c) return;
   const t = c.currentTime + delay;
@@ -47,7 +48,7 @@ function tone(freq, { dur = 0.18, type = "sine", vol = 0.12, glide = 0, delay = 
   o.stop(t + dur + 0.05);
 }
 
-function noise({ dur = 0.12, freq = 1200, q = 0.8, vol = 0.08, type = "bandpass", sweep = 1 } = {}) {
+export function noise({ dur = 0.12, freq = 1200, q = 0.8, vol = 0.08, type = "bandpass", sweep = 1 } = {}) {
   const c = ac();
   if (!c) return;
   const t = c.currentTime;
@@ -69,25 +70,121 @@ function noise({ dur = 0.12, freq = 1200, q = 0.8, vol = 0.08, type = "bandpass"
   src.start(t);
 }
 
+const chime = (notes, gap = 0.1, vol = 0.08) =>
+  notes.forEach((r, i) => tone(SA * r, { dur: 0.28, type: "triangle", vol, delay: i * gap }));
+
+/* A held bansuri voice: start on press, glide between Bhupali notes, fade on release. */
+let fluteV = null;
+function fluteStart(freq) {
+  const c = ac();
+  if (!c || fluteV) return;
+  const t = c.currentTime;
+  const o = c.createOscillator();
+  o.type = "sine";
+  o.frequency.setValueAtTime(freq, t);
+  const lfo = c.createOscillator();
+  lfo.frequency.value = 5.4;
+  const lfoG = c.createGain();
+  lfoG.gain.value = freq * 0.012;
+  lfo.connect(lfoG);
+  lfoG.connect(o.frequency);
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.075, t + 0.08);
+  // breath
+  const len = Math.floor(c.sampleRate * 2);
+  const buf = c.createBuffer(1, len, c.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  const br = c.createBufferSource();
+  br.buffer = buf;
+  br.loop = true;
+  const bp = c.createBiquadFilter();
+  bp.type = "bandpass";
+  bp.frequency.value = freq * 2;
+  bp.Q.value = 2;
+  const bg = c.createGain();
+  bg.gain.value = 0.012;
+  br.connect(bp);
+  bp.connect(bg);
+  bg.connect(g);
+  o.connect(g);
+  g.connect(c.destination);
+  o.start(t);
+  lfo.start(t);
+  br.start(t);
+  fluteV = { c, o, g, lfo, br, bp, lfoG, freq };
+}
+function fluteSet(freq) {
+  if (!fluteV || fluteV.freq === freq) return;
+  const t = fluteV.c.currentTime;
+  fluteV.o.frequency.setTargetAtTime(freq, t, 0.035); // meend: a soft glide
+  fluteV.bp.frequency.setTargetAtTime(freq * 2, t, 0.05);
+  fluteV.lfoG.gain.setTargetAtTime(freq * 0.012, t, 0.05);
+  fluteV.freq = freq;
+}
+function fluteStop() {
+  if (!fluteV) return;
+  const { c, o, g, lfo, br } = fluteV;
+  const t = c.currentTime;
+  g.gain.cancelScheduledValues(t);
+  g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+  [o, lfo, br].forEach((n) => n.stop(t + 0.22));
+  fluteV = null;
+}
+
+/* A small calf "mmeh": a buzzy voice through a moving vowel filter. */
+function moo(pitch = 1) {
+  const c = ac();
+  if (!c) return;
+  const t = c.currentTime;
+  const o = c.createOscillator();
+  o.type = "sawtooth";
+  o.frequency.setValueAtTime(310 * pitch, t);
+  o.frequency.exponentialRampToValueAtTime(240 * pitch, t + 0.5);
+  const f = c.createBiquadFilter();
+  f.type = "lowpass";
+  f.Q.value = 7;
+  f.frequency.setValueAtTime(500, t);
+  f.frequency.exponentialRampToValueAtTime(1300, t + 0.16);
+  f.frequency.exponentialRampToValueAtTime(650, t + 0.55);
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.07, t + 0.06);
+  g.gain.setValueAtTime(0.07, t + 0.3);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
+  o.connect(f);
+  f.connect(g);
+  g.connect(c.destination);
+  o.start(t);
+  o.stop(t + 0.65);
+}
+
 export const sfx = {
+  flute: { start: fluteStart, set: fluteSet, stop: fluteStop },
+  moo,
+  bell: () => {
+    tone(1568, { dur: 0.55, type: "triangle", vol: 0.05, delay: 0.05 });
+    tone(2349, { dur: 0.4, type: "sine", vol: 0.03, delay: 0.05 });
+  },
+  wake: () => tone(SA * 2, { dur: 0.12, type: "triangle", vol: 0.07, glide: 1.5 }),
   flap: () => noise({ dur: 0.13, freq: 700, sweep: 2.6, vol: 0.07 }),
-  token: (n) => {
-    const r = BHUPALI[(n - 1) % BHUPALI.length];
-    tone(SA * r, { dur: 0.22, type: "triangle", vol: 0.1 });
-  },
-  extra: () => {
-    tone(SA * 2, { dur: 0.16, type: "triangle", vol: 0.08, delay: 0.12 });
-    tone(SA * 2.5, { dur: 0.3, type: "triangle", vol: 0.08, delay: 0.24 });
-  },
+  token: (n) => tone(SA * BHUPALI[(n - 1) % BHUPALI.length], { dur: 0.22, type: "triangle", vol: 0.1 }),
+  extra: () => chime([2, 5 / 2], 0.12),
+  level: () => chime([1, 5 / 4, 3 / 2, 2], 0.09, 0.09),
   feather: () => tone(SA * 1.5, { dur: 0.7, vol: 0.09, glide: 4 / 3 }),
   pop: () => noise({ dur: 0.1, freq: 400, vol: 0.12, type: "lowpass" }),
   crash: () => {
     noise({ dur: 0.35, freq: 900, sweep: 0.2, vol: 0.14, type: "lowpass" });
     tone(140, { dur: 0.3, vol: 0.18, glide: 0.4 });
   },
+  win: () => chime([1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2], 0.11, 0.09),
+  lose: () => chime([3 / 2, 5 / 4, 9 / 8, 1], 0.16, 0.07),
   isMuted: () => muted,
   setMuted: (m) => {
     muted = m;
+    if (m) fluteStop();
     try {
       localStorage.setItem(KEY, m ? "1" : "0");
     } catch (e) {

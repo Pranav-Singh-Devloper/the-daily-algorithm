@@ -49,15 +49,35 @@ Four beats, ~3.9 s, once per session (`utils/intro.js`, sessionStorage `introSee
    remounts the About hero. `html.intro-running` hides the real title until 3.65 s.
 Scroll/Lenis locked meanwhile. Click, tap, key or wheel skips; reduced motion skips.
 
-### Paper Plane Post (/play)
-`game/planePost.js` is a plain canvas engine with no React inside; `pages/Play.jsx` owns
-the UI through hooks (`onScore`, `onExtra`, `onOver`, …). One rAF loop, dt clamped to
-1/30 s; units scale with height (`u = H/600`). Plane: gravity 1550u/s², flap −440u/s,
-circle hitbox r=12u. Columns (76u wide) get harder per column passed: speed 188→335u/s,
-gap 218→152u, spacing 312→236u. ✦ tokens sit in ~72% of gaps and 45% of the spaces
-between; ink blots (from column 6, 26%) bob in the gap; a feather every 11–16 columns
-gives a 4.5 s shield (passes through columns, pops blots). Pauses on blur or hidden tab.
-Colours come from the CSS vars, so it follows Day/Evening.
+### The Arcade (/games)
+`pages/Games.jsx` is the hub (cards from `GAMES` in content.js, progress read from
+localStorage). Each game page wraps itself in `components/games/GameShell.jsx` (back link,
+title, mute, edition toggle, hint line). The engines in `game/` are plain canvas with no
+React inside; the pages own the UI through hooks. One rAF loop each, dt clamped to 1/30 s,
+colours read from the CSS vars and re-read when the html class changes (Day/Evening).
+`/play` redirects to `/games/paper-plane-post`. The masthead's Rejuvenate button
+(`data-testid="rejuvenate-button"`), the Off the Record strip and the footer link to /games.
+
+#### Paper Plane Post (/games/paper-plane-post)
+`game/planePost.js`, UI in `pages/games/PaperPlanePost.jsx`. Units scale with height
+(`u = H/600`). Plane: gravity 1550u/s², circle hitbox r=12u, a face that blinks, smiles
+when it catches ✦ and goes dizzy on a crash. Five `EDITIONS` start at 0/8/18/30/44
+columns passed: Morning (clear), Afternoon (googly-eyed ink blots), Evening (sunset +
+wind gusts), Night (moon + swaying columns), Special (stars, everything). Each level-up
+leaves a breather gap and shows an edition banner. Token bob/scale/rotation depend only
+on time and each token's own phase, never on x (that was the old jitter). A feather
+gives a 4.5 s shield. Best score in `planeBest`, furthest edition in `planeBestEdition`.
+
+#### Lost & Found (/games/lost-and-found)
+`game/calves.js`, UI in `pages/games/LostAndFound.jsx`. Hold and drag to play the bansuri
+(`sfx.flute`: held sine with vibrato, pitch quantised to Raag Bhupali by height). Calves
+within `hearR = 150u` follow it and sit within 40u of it; otherwise they wander, chase
+butterflies, or sleep until the flute plays nearby for 0.9 s. Fences and puddles push them
+back; they keep apart from each other. A calf entering the barn pen goes "home" to a slot
+and faces its neighbour. Five `MEADOWS` (3/4/5/6/8 calves, 45–72 s before sunset); stars
+by daylight left (>45% = 3, >18% = 2). The layout transposes on portrait screens; `u`
+gets a phone boost (`max(min(W,H)/560, max(W,H)/900)`). Progress in `calvesProgress`.
+Calf names come from `CALF_NAMES` (sweets).
 
 ### Sound design (all synthesized, zero assets)
 - `playLift()` in IntroPress: soft paper slide as the sheet lifts (0.8 s noise buffer,

@@ -57,11 +57,11 @@ export default function Footer() {
 
         <p className="text-center mt-6">
           <Link
-            to="/play"
+            to="/games"
             className="font-kicker font-bold uppercase tracking-[0.25em] text-[10px] text-ink hover:text-azure transition-colors"
             data-testid="footer-play-link"
           >
-            Puzzle Corner: Paper Plane Post →
+            Rejuvenate: The Arcade →
           </Link>
         </p>
         <p className="text-center font-body italic text-xs text-ink-soft mt-4">
