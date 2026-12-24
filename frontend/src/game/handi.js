@@ -13,9 +13,10 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 const T = 40; // one layer of the pyramid
 const HOLD = 22; // the furthest a govinda can land off-centre and still hold on
-const PERFECT = 4.5;
-const TOPPLE = 26; // average lean (from the base) that tumbles the pyramid
-const WORRY = 15;
+const MOMENTUM = 0.16; // share of the swing he keeps when he lets go
+const PERFECT = 3;
+const TOPPLE = 26; // overhang (weight above vs the govinda below) that tumbles it
+const WORRY = 17;
 const G = 2300; // fall gravity, units/s²
 const BLUSH = "#e7b9b0";
 const BUTTER = "#fffaf0";
@@ -82,6 +83,11 @@ export function createHandi(canvas, hooks = {}) {
     handi: 0,
     phod: null,
     swayPh: 0,
+    th: 0,
+    om: 0,
+    bendP: 1.15,
+    toppling: null,
+    worryT: 0,
     cheer: 0,
     endT: 0,
     endWhy: "",
@@ -104,9 +110,43 @@ export function createHandi(canvas, hooks = {}) {
     for (let i = 1; i < s.tiers.length; i++) a += s.tiers[i].x;
     return a / (s.tiers.length - 1);
   };
-  const off = (i) => Math.sin(s.swayPh) * 0.25 * Math.pow(i, 1.2) * cfg().wind * (1 + Math.abs(lean()) / TOPPLE);
-  const camTarget = () => Math.max(0, n() * T - (groundY() - H * 0.62) / u);
+  const camTarget = () => (s.toppling ? 0 : Math.max(0, n() * T - (groundY() - H * 0.62) / u));
   const potBottom = (k) => (handiAt(k) - 1) * T + 64; // world y
+
+  /* The pyramid is a springy chain: tier i leans by a_i = θ·(i/(N−1))^p, so it bends
+     more towards the top. θ is a damped spring pulled by wind and by every landing,
+     and sagging towards the heavy side. Returns each tier's feet (x, y) and angle. */
+  function pose() {
+    const N = s.tiers.length;
+    const out = [{ x: s.tiers[0].x, y: 0, a: 0 }];
+    const p = s.bendP;
+    for (let i = 1; i < N; i++) {
+      const a = s.th * Math.pow(i / Math.max(1, N - 1), p);
+      const prev = out[i - 1];
+      const d = s.tiers[i].x - s.tiers[i - 1].x; // how far he stands off the one below
+      out.push({ x: prev.x + d * Math.cos(prev.a) + T * Math.sin(prev.a), y: prev.y + T * Math.cos(prev.a) - d * Math.sin(prev.a) * 0.3, a });
+    }
+    return out;
+  }
+  // where the next govinda's feet go: the top govinda's shoulders
+  function shoulders() {
+    const P = pose();
+    const q = P[P.length - 1];
+    return { x: q.x + T * Math.sin(q.a), y: q.y + T * Math.cos(q.a), a: q.a };
+  }
+  // like stacked blocks: at every level, the weight above must stay over the govinda
+  // below. Returns the worst overhang (signed), bend included.
+  const com = () => {
+    const P = pose();
+    let worst = 0;
+    let sum = 0;
+    for (let k = P.length - 2; k >= 0; k--) {
+      sum += P[k + 1].x;
+      const over = sum / (P.length - 1 - k) - P[k].x;
+      if (Math.abs(over) > Math.abs(worst)) worst = over;
+    }
+    return worst;
+  };
 
   /* ---------- setup ---------- */
   function reset() {
@@ -125,13 +165,18 @@ export function createHandi(canvas, hooks = {}) {
     s.endT = 0;
     s.potShake = 0;
     s.maxN = 1;
+    s.th = 0;
+    s.om = 0;
+    s.bendP = 1.15;
+    s.toppling = null;
+    s.worryT = 0;
     s.sides = [traits(), traits()];
     s.clouds = Array.from({ length: 22 }, (_, i) => ({ wy: 260 + i * 170 + rnd(-40, 40), fx: rnd(0.12, 0.88), k: rnd(0.7, 1.25) }));
     newHang();
   }
 
   function newHang() {
-    s.hang = { st: "enter", t: 0, phi: rnd(0, TAU), tr: traits(), wx: 0, wy: 0, vy: 0, rot: 0, blink: 2 };
+    s.hang = { st: "enter", t: 0, phi: rnd(0, TAU), tr: traits(), wx: 0, wy: 0, vx: 0, vy: 0, rot: 0, vr: 0, blink: 2 };
   }
 
   function resize() {
@@ -156,6 +201,7 @@ export function createHandi(canvas, hooks = {}) {
   }
 
   /* ---------- the swinging govinda ---------- */
+  const swingW = () => cfg().swing + 0.012 * n();
   function hangPose() {
     const h = s.hang;
     const A = swingA();
@@ -165,9 +211,10 @@ export function createHandi(canvas, hooks = {}) {
     const L = (handsRest - pivotY) * (0.35 + 0.65 * enter);
     const amax = Math.asin(clamp((A * u) / L, -0.95, 0.95));
     const a = amax * Math.sin(h.phi);
+    const da = amax * Math.cos(h.phi) * swingW(); // angular speed of the rope
     const hx = W / 2 + Math.sin(a) * L;
     const hy = pivotY + Math.cos(a) * L;
-    return { hx, hy, a, px: W / 2, py: pivotY };
+    return { hx, hy, a, da, L, px: W / 2, py: pivotY };
   }
 
   function drop() {
@@ -190,24 +237,28 @@ export function createHandi(canvas, hooks = {}) {
     const fy = p.hy + Math.cos(p.a) * 66 * u;
     h.wx = (fx - W / 2) / u;
     h.wy = (groundY() - fy) / u + s.cam;
-    h.vy = 0;
+    // he lets go with some of the swing's momentum, so he drifts as he falls
+    const R = (p.L + 66 * u) / u;
+    h.vx = R * Math.cos(p.a) * p.da * MOMENTUM;
+    h.vy = R * Math.sin(p.a) * p.da * MOMENTUM;
     h.rot = -p.a;
+    h.vr = -p.da * 0.5;
     h.st = "fall";
     sfx.hup();
   }
 
-  function land(h) {
+  function land(h, sh) {
     const top = s.tiers[n() - 1];
-    const topX = top.x + off(n() - 1);
-    const dx = h.wx - topX;
+    const dx = (h.wx - sh.x) / Math.max(0.6, Math.cos(sh.a));
     const sx = X(h.wx);
     const sy = Y(h.wy);
     if (Math.abs(dx) > HOLD) {
-      // slipped off the shoulders
+      // caught the edge of the shoulder and tipped off
       const dir = Math.sign(dx) || 1;
-      s.fallers.push({ wx: h.wx, wy: h.wy, vx: dir * 80, vy: 160, rot: h.rot, vr: dir * 6, tr: h.tr, face: "scared" });
+      s.fallers.push({ wx: h.wx, wy: h.wy, vx: dir * 60 + h.vx * 0.6, vy: 90, rot: h.rot, vr: dir * 5, tr: h.tr, face: "scared", rest: 0 });
       text(sx, sy - 70 * u, "oops!");
       sfx.oops();
+      s.om += Math.sign(dx) * 0.25;
       s.combo = 0;
       s.lives -= 1;
       hooks.onLives?.(s.lives);
@@ -221,10 +272,14 @@ export function createHandi(canvas, hooks = {}) {
       return;
     }
     const perfect = Math.abs(dx) <= PERFECT;
-    const x = perfect ? top.x : h.wx - off(n());
-    s.tiers.push({ x, tr: h.tr, face: perfect ? "happy" : "idle", faceT: perfect ? 0.9 : 0, blink: rnd(1, 4), sq: 1, butter: false });
+    s.tiers.push({ x: top.x + (perfect ? 0 : dx), tr: h.tr, face: perfect ? "happy" : "idle", faceT: perfect ? 0.9 : 0, blink: rnd(1, 4), sq: 1, butter: false });
     top.sq = Math.max(top.sq, 0.6);
     s.maxN = Math.max(s.maxN, n());
+    // the landing shoves the pyramid: by how far off he landed, and by his drift
+    const N = n();
+    const Lh = (N * T) / 2;
+    const w0 = Math.sqrt(springK(N));
+    s.om += ((perfect ? 0 : 0.3 * dx) + 0.035 * h.vx) / Lh * w0;
     if (perfect) {
       s.combo += 1;
       s.perfects += 1;
@@ -247,17 +302,6 @@ export function createHandi(canvas, hooks = {}) {
     hooks.onCombo?.(s.combo);
     hooks.onHeight?.(n());
 
-    if (Math.abs(lean()) > TOPPLE) {
-      topple();
-      return;
-    }
-    if (Math.abs(lean()) > WORRY) {
-      for (const t of s.tiers) {
-        t.face = "worried";
-        t.faceT = 1.2;
-      }
-      sfx.creak();
-    }
     if (n() >= handiAt(s.handi)) {
       s.phod = { t: 0, burst: false, k: s.handi };
       s.potShake = 1;
@@ -310,19 +354,30 @@ export function createHandi(canvas, hooks = {}) {
     hooks.onPhod?.(k, n());
   }
 
+  /* The pyramid goes over: it keeps curving the way it leans, faster and faster, and
+     the govindas let go from the top down, each keeping the speed he had. */
   function topple() {
-    const dir = Math.sign(lean()) || 1;
-    for (let i = 1; i < s.tiers.length; i++) {
-      const t = s.tiers[i];
-      const f = i / s.tiers.length;
-      s.fallers.push({ wx: t.x + off(i), wy: i * T, vx: dir * rnd(40, 130) * (0.4 + f), vy: rnd(40, 160), rot: 0, vr: dir * rnd(1.5, 4.5), tr: t.tr, face: "dizzy" });
-    }
-    s.tiers.length = 1;
-    s.tiers[0].face = "dizzy";
-    s.tiers[0].faceT = 9;
+    const dir = Math.sign(com() || s.th) || 1;
+    s.toppling = { dir, t: 0, prev: null };
+    if (s.phod && !s.phod.burst) s.phod = null;
     s.hang = { st: "wait", t: 0 };
-    sfx.crash();
+    for (const t of s.tiers) {
+      t.face = "scared";
+      t.faceT = 9;
+      t.letGo = rnd(0.5, 0.75);
+    }
+    sfx.creak();
     end("topple");
+  }
+
+  function letGo(i, P, prev, dt) {
+    const t = s.tiers[i];
+    const q = P[i];
+    const o = prev && prev[i] ? prev[i] : q;
+    const vx = (q.x - o.x) / Math.max(dt, 1e-3);
+    const vy = (q.y - o.y) / Math.max(dt, 1e-3);
+    const omega = s.om * Math.pow(i / Math.max(1, P.length - 1), s.bendP);
+    s.fallers.push({ wx: q.x, wy: q.y, vx: vx + rnd(-15, 15), vy: vy + rnd(20, 70), rot: q.a, vr: omega + rnd(-1, 1), tr: t.tr, face: "scared", rest: 0, butter: t.butter });
   }
 
   function end(why) {
@@ -332,12 +387,14 @@ export function createHandi(canvas, hooks = {}) {
   }
 
   const potX = (k) => Math.sin(s.t * 1.3 + k) * (k >= 2 ? 5 : 2);
+  const springK = (N) => 14 / (1 + 0.06 * N);
+  const wallX = () => (W / 2 - bw()) / u - 14;
 
   /* ---------- simulation ---------- */
   function step(dt) {
     s.t += dt;
     s.swayPh += dt * (1.25 + 0.15 * Math.sin(s.t * 0.37));
-    s.cam += (camTarget() - s.cam) * Math.min(1, dt * 3);
+    s.cam += (camTarget() - s.cam) * Math.min(1, dt * (s.toppling ? 1.6 : 3));
     if (s.cheer > 0) s.cheer = Math.max(0, s.cheer - dt);
     if (s.potShake > 0 && !s.phod) s.potShake = Math.max(0, s.potShake - dt);
 
@@ -351,21 +408,71 @@ export function createHandi(canvas, hooks = {}) {
       }
     }
 
+    // the pyramid's bend
+    const N = n();
+    if (s.toppling) {
+      const tp = s.toppling;
+      tp.t += dt;
+      const prev = pose();
+      s.om += tp.dir * 5.5 * (0.2 + Math.abs(s.th)) * dt;
+      s.th += s.om * dt;
+      s.bendP = Math.min(2.2, s.bendP + dt * 0.9); // the top folds over first
+      const P = pose();
+      // let go from the top down
+      for (let i = s.tiers.length - 1; i >= 1; i--) {
+        if (Math.abs(P[i].a) > s.tiers[i].letGo || Math.abs(s.th) > 1.5) {
+          letGo(i, P, prev, dt);
+          s.tiers.length = i;
+        } else break;
+      }
+      if (s.tiers.length === 1) {
+        s.th = 0;
+        s.om = 0;
+        s.tiers[0].face = "dizzy";
+      }
+    } else if (N >= 2) {
+      const lr = lean();
+      const eq = (lr / (N * T)) * (1 + (Math.abs(lr) / TOPPLE) * 1.5); // sags to the heavy side
+      const wind = 0.0065 * N * cfg().wind * Math.sin(s.swayPh) * (1 + 0.3 * Math.sin(s.t * 0.61));
+      s.om += (-springK(N) * (s.th - eq) - 2.3 * s.om + wind) * dt;
+      s.th += s.om * dt;
+      if (s.phase === "play") {
+        const c = Math.abs(com());
+        if (c > TOPPLE) topple();
+        else if (c > WORRY) {
+          s.worryT -= dt;
+          if (s.worryT <= 0) {
+            s.worryT = 1.4;
+            sfx.creak();
+            for (const t of s.tiers) {
+              t.face = "worried";
+              t.faceT = 1.2;
+            }
+          }
+        }
+      }
+    }
+
     const h = s.hang;
     if (h && (s.phase === "play" || s.phase === "ready")) {
       h.t += dt;
       if (h.st === "enter" || h.st === "swing") {
-        h.phi += dt * (cfg().swing + 0.012 * n());
+        h.phi += dt * swingW();
         h.blink -= dt;
         if (h.blink < -0.13) h.blink = rnd(2, 5);
         if (h.st === "enter" && h.t > 0.45) h.st = "swing";
       } else if (h.st === "fall") {
         h.vy -= G * dt;
         h.wy += h.vy * dt;
-        h.rot *= Math.exp(-dt * 7);
-        if (h.wy <= n() * T) {
-          h.wy = n() * T;
-          land(h);
+        h.wx += h.vx * dt;
+        h.vx *= Math.exp(-0.5 * dt);
+        h.rot += h.vr * dt;
+        h.vr *= Math.exp(-4 * dt);
+        h.rot *= Math.exp(-dt * 3);
+        const sh = shoulders();
+        if (h.wy <= sh.y) {
+          h.wy = sh.y;
+          land(h, sh);
         }
       } else if (h.st === "wait" && !s.phod && s.phase === "play" && h.t > 0.45) newHang();
     }
@@ -381,13 +488,60 @@ export function createHandi(canvas, hooks = {}) {
       }
     }
 
+    // fallen govindas: gravity, a bump on the ground, a little roll, then a dizzy rest
+    const wl = wallX();
     for (const f of s.fallers) {
-      f.vy -= G * 0.6 * dt;
+      if (f.rest > 0) {
+        f.rest += dt;
+        f.vx *= Math.exp(-6 * dt);
+        f.wx += f.vx * dt;
+        const target = Math.abs(Math.sin(f.rot)) > 0.55 ? Math.sign(Math.sin(f.rot)) * 1.45 : 0;
+        const base = Math.round((f.rot - target) / TAU) * TAU;
+        f.rot += (base + target - f.rot) * Math.min(1, dt * 6);
+        f.face = "dizzy";
+        continue;
+      }
+      f.vy -= G * 0.7 * dt;
+      f.vx *= Math.exp(-0.3 * dt);
       f.wy += f.vy * dt;
       f.wx += f.vx * dt;
       f.rot += f.vr * dt;
+      if (Math.abs(f.wx) > wl) {
+        f.wx = Math.sign(f.wx) * wl;
+        f.vx = -f.vx * 0.4;
+      }
+      if (f.wy <= 0) {
+        f.wy = 0;
+        if (f.vy < -140) {
+          f.vy = -f.vy * 0.3;
+          f.vx *= 0.55;
+          f.vr *= -0.45;
+          if (Y(0) < H) sfx.thud();
+        } else {
+          f.vy = 0;
+          f.vr = 0;
+          f.rest = 0.001;
+        }
+      }
     }
-    s.fallers = s.fallers.filter((f) => Y(f.wy) < H + 120 * u);
+    // fallen friends shuffle apart instead of lying in one heap
+    for (let i = 0; i < s.fallers.length; i++) {
+      const a = s.fallers[i];
+      if (a.wy > 30) continue;
+      for (let j = i + 1; j < s.fallers.length; j++) {
+        const b = s.fallers[j];
+        if (b.wy > 30) continue;
+        const d = b.wx - a.wx;
+        const min = 44 * (0.6 + 0.4 * Math.max(Math.abs(Math.sin(a.rot)), Math.abs(Math.sin(b.rot)))); // lying down takes more room
+        if (Math.abs(d) < min) {
+          const push = (min - Math.abs(d)) * 0.5 * Math.min(1, dt * 8) * (Math.sign(d) || (Math.random() < 0.5 ? -1 : 1));
+          a.wx = clamp(a.wx - push, -wl, wl);
+          b.wx = clamp(b.wx + push, -wl, wl);
+        }
+      }
+    }
+    // offscreen, or rested a while during play: they dust off and leave
+    s.fallers = s.fallers.filter((f) => Y(f.wy) < H + 120 * u && !(s.phase === "play" && f.rest > 2.4) && !(f.rest > 0 && Y(0) > H + 80 * u));
 
     for (const p of s.parts) {
       p.t += dt;
@@ -400,7 +554,7 @@ export function createHandi(canvas, hooks = {}) {
 
     if (s.phase === "topple") {
       s.endT += dt;
-      if (s.endT > 1.7) {
+      if (s.endT > (s.endWhy === "topple" ? 2.8 : 1.7)) {
         s.phase = "over";
         hooks.onOver?.({ height: s.maxN, handis: s.handi, perfects: s.perfects, combo: s.bestCombo, why: s.endWhy });
       }
@@ -1129,32 +1283,35 @@ export function createHandi(canvas, hooks = {}) {
     const N = s.tiers.length;
     const gy = Y(0);
     // base row: two sturdy friends either side of the middle govinda
+    const tp = s.toppling;
     const sides = [
       [-38, s.sides[0]],
       [38, s.sides[1]],
     ];
     const baseFace = s.tiers[0].face;
     for (const [dx, tr] of sides) {
-      withKid(X(dx), gy, 0, 1.06, 1.02, () => {
-        kidBody({ tr, arms: s.cheer > 0 ? "cheer" : "hips" });
-        kidHead({ tr, face: s.cheer > 0 || baseFace === "happy" ? "happy" : baseFace === "dizzy" ? "dizzy" : baseFace === "worried" ? "worried" : "idle", blink: Math.sin(s.t * 0.7 + dx) > 0.97 ? -1 : 1, look: dx > 0 ? -1 : 1 });
+      // when it goes over, the friend on that side braces and leans in
+      const brace = tp && Math.sign(dx) === tp.dir && N > 1 ? -tp.dir * Math.min(0.22, tp.t * 0.5) : 0;
+      withKid(X(dx), gy, brace, 1.06, 1.02, () => {
+        kidBody({ tr, arms: s.cheer > 0 ? "cheer" : tp ? "cheer" : "hips" });
+        kidHead({ tr, face: s.cheer > 0 || baseFace === "happy" ? "happy" : baseFace === "dizzy" ? "dizzy" : baseFace === "worried" || baseFace === "scared" ? "worried" : "idle", blink: Math.sin(s.t * 0.7 + dx) > 0.97 ? -1 : 1, look: dx > 0 ? -1 : 1 });
       });
     }
     // bodies bottom → top, then heads bottom → top (each head sits in front of the
     // legs of the govinda on its shoulders)
-    const pos = s.tiers.map((t, i) => [X(t.x + off(i)), Y(i * T)]);
+    const P = pose();
     for (let i = 0; i < N; i++) {
       const t = s.tiers[i];
       const sq = t.sq;
-      withKid(pos[i][0], pos[i][1], off(i) * 0.004, 1 + 0.08 * sq, 1 - 0.1 * sq, () =>
-        kidBody({ tr: t.tr, arms: i === N - 1 ? "up" : "hold", splay: i > 0 }),
+      withKid(X(P[i].x), Y(P[i].y), P[i].a, 1 + 0.08 * sq, 1 - 0.1 * sq, () =>
+        kidBody({ tr: t.tr, arms: i === N - 1 ? (tp ? "flail" : "up") : "hold", splay: i > 0 }),
       );
     }
     for (let i = 0; i < N; i++) {
       const t = s.tiers[i];
       const sq = t.sq;
       const lookUp = i === N - 1 ? 0 : clamp((s.tiers[Math.min(N - 1, i + 1)].x - t.x) * 0.08, -1.2, 1.2);
-      withKid(pos[i][0], pos[i][1], off(i) * 0.004, 1 + 0.08 * sq, 1 - 0.1 * sq, () =>
+      withKid(X(P[i].x), Y(P[i].y), P[i].a, 1 + 0.08 * sq, 1 - 0.1 * sq, () =>
         kidHead({ tr: t.tr, face: t.face, blink: t.blink, butter: t.butter, look: lookUp }),
       );
     }
@@ -1180,28 +1337,9 @@ export function createHandi(canvas, hooks = {}) {
       kidBody(o);
       kidHead(o);
       ctx.restore();
-      // a faint guide straight down
-      ctx.save();
-      ctx.setLineDash([3 * u, 6 * u]);
-      ctx.strokeStyle = C.rule;
-      ctx.lineWidth = Math.max(1, 1.2 * u);
-      const fx = p.hx + Math.sin(p.a) * 66 * u;
-      const fy = p.hy + Math.cos(p.a) * 66 * u;
-      ctx.beginPath();
-      ctx.moveTo(fx, fy + 4 * u);
-      ctx.lineTo(fx, Y(n() * T));
-      ctx.stroke();
-      ctx.restore();
-    } else if (h.st === "fall") {
-      drawKid(X(h.wx), Y(h.wy), { tr: h.tr, arms: "up", face: "scared" }, h.rot);
-      // the empty rope swinging back up
-      ctx.strokeStyle = C.ink;
-      ctx.lineWidth = Math.max(1.2, 1.8 * u);
-      ctx.beginPath();
-      ctx.moveTo(W / 2 + Math.sin(s.t * 3) * 2 * u, 0);
-      ctx.lineTo(W / 2 + Math.sin(s.t * 3) * 10 * u, H * 0.02);
-      ctx.stroke();
     } else {
+      if (h.st === "fall") drawKid(X(h.wx), Y(h.wy), { tr: h.tr, arms: "up", face: "scared" }, h.rot);
+      // the empty rope swinging back up
       ctx.strokeStyle = C.ink;
       ctx.lineWidth = Math.max(1.2, 1.8 * u);
       ctx.beginPath();
@@ -1212,7 +1350,27 @@ export function createHandi(canvas, hooks = {}) {
   }
 
   function drawFallers() {
-    for (const f of s.fallers) drawKid(X(f.wx), Y(f.wy), { tr: f.tr, arms: "flail", face: f.face }, f.rot);
+    for (const f of s.fallers) {
+      // pivot about the middle; lying down, the middle sits lower
+      const c = 30 - 14 * Math.abs(Math.sin(f.rot));
+      const x = X(f.wx);
+      const y = Y(f.wy) - c * u + 30 * u;
+      const fade = s.phase === "play" && f.rest > 1.8 ? Math.max(0, 1 - (f.rest - 1.8) / 0.6) : 1;
+      ctx.globalAlpha = fade;
+      drawKid(x, y, { tr: f.tr, arms: f.rest ? "hips" : "flail", face: f.face, butter: f.butter }, f.rot);
+      if (f.rest) {
+        // dizzy stars over his head
+        const hx = x + Math.sin(f.rot) * 15 * u;
+        const hy = y - 30 * u - Math.cos(f.rot) * 15 * u;
+        for (let k = 0; k < 3; k++) {
+          const a = s.t * 5 + (k * TAU) / 3;
+          ctx.fillStyle = k === 1 ? C.azure : C.ink;
+          starPath(hx + Math.sin(f.rot) * 14 * u + Math.cos(a) * 11 * u, hy - Math.cos(f.rot) * 14 * u + Math.sin(a) * 3.5 * u, 3 * u, a);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
   }
 
   function drawParts() {
@@ -1293,7 +1451,7 @@ export function createHandi(canvas, hooks = {}) {
   resize();
   reset();
   raf = requestAnimationFrame(frame);
-  if (process.env.NODE_ENV !== "production") window.__handi = { s, drop, off, lean, hangPose, X, get u() { return u; } }; // dev-only test hook
+  if (process.env.NODE_ENV !== "production") window.__handi = { s, drop, lean, com, pose, shoulders, hangPose, X, get u() { return u; } }; // dev-only test hook
 
   return {
     drop,

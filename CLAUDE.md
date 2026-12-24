@@ -80,7 +80,9 @@ frontend/src/
 │   ├── CountUp.jsx           stat count-up (memoised — deps were a bug once, keep memo!)
 │   ├── ThemeToggle.jsx       Evening Edition (html.night + localStorage "edition")
 │   ├── AmbientAudio.jsx      jazz toggle UI (singleton in utils/ambient.js)
-│   ├── PenCursor.jsx         fountain-pen nib cursor (fine pointers, newspaper only)
+│   ├── PenCursor.jsx         fountain-pen nib cursor (fine pointers, newspaper only); it
+│   │                         sets html.pen-cursor while visible: only then is the native
+│   │                         cursor hidden (never hide it globally in CSS)
 │   └── ui/sonner.jsx         toaster (only shadcn component kept)
 ├── data/content.js           ⭐ single source of copy
 └── utils/{date.js, ambient.js, bansuri.js, intro.js}   bansuri = synthesized Raag Bhupali, ducks jazz

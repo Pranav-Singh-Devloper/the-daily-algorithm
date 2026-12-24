@@ -188,26 +188,19 @@ body {
   .np-ticker-track { animation: none; }
 }
 
-/* ---- Fountain-pen cursor: native cursor retires on fine pointers ---- */
+/* ---- Fountain-pen cursor: the native cursor retires only while the pen is on screen
+   (PenCursor sets html.pen-cursor on the newspaper page, and drops it when the pointer
+   leaves the window). Every other page keeps the normal cursor. ---- */
 @media (hover: hover) and (pointer: fine) {
-  body,
-  body a,
-  body button,
-  body [role="button"],
-  body label,
-  body span,
-  body p,
-  body h1,
-  body h2,
-  body h3,
-  body li,
-  body div {
-    cursor: none;
+  html.pen-cursor,
+  html.pen-cursor * {
+    cursor: none !important;
   }
-  input,
-  textarea,
-  select {
-    cursor: text;
+  html.pen-cursor input,
+  html.pen-cursor textarea,
+  html.pen-cursor select,
+  html.pen-cursor [contenteditable="true"] {
+    cursor: text !important;
   }
 }
 

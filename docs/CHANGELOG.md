@@ -2,6 +2,16 @@
 
 All notable changes, newest first.
 
+## v24 — 2026-12-24
+- Matki Phod: harder, but fair. No drop guide; the govinda keeps some of the swing's
+  momentum; a tighter Perfect. The pyramid is now a springy, bending chain that wobbles
+  with every landing and wind, and topples by the stacked-blocks rule; it curves over, the
+  govindas let go from the top, bounce and lie dizzy. Swing speed unchanged.
+- Cursor fix: the native cursor was hidden on every page while the pen cursor only exists
+  on the newspaper page, and the intro sat above the pen. Now the native cursor is hidden
+  only while the pen is on screen (html.pen-cursor), the pen sits above everything, and it
+  hands back the cursor when the pointer leaves the window.
+
 ## v23 — 2026-12-24
 - New game in the Arcade, Matki Phod: a cute Dahi Handi tower. Drop the swinging govinda
   onto the shoulders below, line them up for Perfects, keep the pyramid straight, and climb

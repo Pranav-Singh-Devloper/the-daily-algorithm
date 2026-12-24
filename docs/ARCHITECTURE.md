@@ -83,15 +83,22 @@ Calf names come from `CALF_NAMES` (sweets).
 #### Matki Phod (/games/matki-phod)
 `game/handi.js`, UI in `pages/games/MatkiPhod.jsx`. A Dahi Handi pyramid built one govinda
 at a time. World units: x from the centre line, y up from the ground; `u = min(W/360, H/540)`;
-one layer `T = 40`. The next govinda swings on a long rope (pivot at −0.7H, so the arc is
-flat); tap/Space drops him straight down. Landing within `PERFECT` (4.5) of the govinda below
-snaps him level (Perfect, Bhupali note, 3 in a row returns a life); within `HOLD` (22) he
-holds on; further he slips off (−1 of 3 lives). The pyramid sways with height (`off(i)`,
-larger with wind and lean); average lean past `TOPPLE` (26) tumbles it. `HANDIS` sit at 4, 8,
-13, 19, 26 layers, then every 8 (`handiAt`); reaching one cracks and bursts the matki
-(shards, makhan blobs, butter on a few heads, dhol). Endless: best height in `handiBest`,
-most handis in `handiBestPots`. Draw order: bodies bottom→top, then heads bottom→top, so
-each head sits in front of the legs of the govinda on its shoulders.
+one layer `T = 40`. The next govinda swings on a long rope (pivot at −0.7H, flat arc); on
+release he keeps `MOMENTUM` (16%) of the rope's tangential speed, so he drifts as he falls
+(no guide line: timing is the skill). Landing within `PERFECT` (3) of the shoulders below
+snaps him level (Perfect, Bhupali note; 3 in a row returns a life); within `HOLD` (22) he
+holds on; further he tips off (−1 of 3 lives).
+Physics: the pyramid is a springy chain. `pose()` gives each tier's feet and angle, with
+`a_i = θ·(i/(N−1))^p`, so it bends more towards the top. θ is a damped spring
+(`springK(N)` softens with height) pushed by wind, by each landing (off-centre distance and
+drift), and sagging towards the heavy side. Toppling uses the stacked-blocks rule: at every
+level the average of everything above must stay within `TOPPLE` (26) of the govinda below
+(`com()`, bend included). Then the chain keeps curving (θ accelerates, `p` grows so the top
+folds first) and govindas let go from the top down with the speed they had; fallen ones
+bounce, roll, shuffle apart and lie dizzy, and the camera pans down to the pile.
+`HANDIS` sit at 4, 8, 13, 19, 26 layers, then every 8 (`handiAt`); reaching one bursts the
+matki (shards, makhan, butter on a few heads, dhol). Endless: best height in `handiBest`,
+most handis in `handiBestPots`. Draw order: bodies bottom→top, then heads bottom→top.
 
 ### Sound design (all synthesized, zero assets)
 - `playLift()` in IntroPress: soft paper slide as the sheet lifts (0.8 s noise buffer,

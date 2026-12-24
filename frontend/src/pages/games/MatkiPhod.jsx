@@ -226,8 +226,9 @@ export default function MatkiPhod() {
               <div className="bg-card border-2 border-ink px-5 py-4 max-w-sm text-center shadow-[6px_6px_0_0_var(--ink)]">
                 <p className="font-kicker font-bold uppercase tracking-[0.3em] text-[10px] text-azure">Dahi Handi · festival special</p>
                 <p className="font-body text-sm sm:text-[15px] leading-snug mt-2">
-                  <b>Tap, click or press Space</b> to let the swinging govinda go. Land him on the shoulders below; line
-                  him up for a <i>Perfect</i>. Lean too far and the pyramid tumbles. Reach the matki to break it.
+                  <b>Tap, click or press Space</b> to let the swinging govinda go. He keeps a little of the swing, so let
+                  go a touch early. Land him on the shoulders below; line him up for a <i>Perfect</i>. Keep the pyramid
+                  straight or it bends over. Reach the matki to break it.
                 </p>
                 <p className="font-body italic text-xs text-ink-soft mt-2">Three Perfects in a row bring back a govinda.</p>
                 {best > 1 && (

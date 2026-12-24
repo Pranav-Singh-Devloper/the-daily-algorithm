@@ -17,39 +17,74 @@ export default function PenCursor() {
   const [fine, setFine] = useState(false);
   const [ink, setInk] = useState(0);
 
+  const [shown, setShown] = useState(false);
+
   useEffect(() => {
     const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
     setFine(mq.matches);
-    if (!mq.matches) return;
+  }, []);
+
+  const active = fine && newspaper;
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!active) {
+      root.classList.remove("pen-cursor");
+      setShown(false);
+      return undefined;
+    }
+    let visible = false;
+    const show = (on) => {
+      if (on === visible) return;
+      visible = on;
+      // the native cursor retires only while the pen is actually on screen
+      root.classList.toggle("pen-cursor", on);
+      setShown(on);
+    };
     const move = (e) => {
+      if (!visible) {
+        // re-entering: put the pen straight under the pointer, no glide in from afar
+        sx.jump(e.clientX);
+        sy.jump(e.clientY);
+      }
       x.set(e.clientX);
       y.set(e.clientY);
+      show(true);
       const t = e.target;
       const el = t?.closest?.("a,button,[role='button'],label");
-      const field = t?.closest?.("input,textarea,select");
+      const field = t?.closest?.("input,textarea,select,[contenteditable='true']");
       setHot(!!el);
       setDim(!!field);
     };
+    const leave = (e) => {
+      if (!e.relatedTarget) show(false);
+    };
+    const hide = () => show(false);
     const down = () => {
       setPress(true);
       setInk((n) => n + 1);
     };
     const up = () => setPress(false);
     window.addEventListener("mousemove", move, { passive: true });
+    document.addEventListener("mouseout", leave);
+    window.addEventListener("blur", hide);
     window.addEventListener("pointerdown", down);
     window.addEventListener("pointerup", up);
     return () => {
       window.removeEventListener("mousemove", move);
+      document.removeEventListener("mouseout", leave);
+      window.removeEventListener("blur", hide);
       window.removeEventListener("pointerdown", down);
       window.removeEventListener("pointerup", up);
+      root.classList.remove("pen-cursor");
     };
-  }, [x, y]);
+  }, [active, x, y, sx, sy]);
 
-  if (!fine || !newspaper) return null;
+  if (!active || !shown) return null;
 
   return (
     <>
-      <motion.div className="fixed left-0 top-0 z-[90] pointer-events-none" style={{ x: sx, y: sy }}>
+      <motion.div className="fixed left-0 top-0 pointer-events-none" style={{ x: sx, y: sy, zIndex: 2147483000 }}>
         <motion.div
           style={{ marginLeft: -20, marginTop: -46, transformOrigin: "20px 46px", rotate: -32 }}
           animate={{
@@ -88,8 +123,8 @@ export default function PenCursor() {
       {ink > 0 && (
         <motion.div
           key={ink}
-          className="fixed rounded-full border-2 border-azure pointer-events-none z-[89]"
-          style={{ x: sx, y: sy, width: 10, height: 10, marginLeft: -5, marginTop: -5 }}
+          className="fixed rounded-full border-2 border-azure pointer-events-none"
+          style={{ x: sx, y: sy, width: 10, height: 10, marginLeft: -5, marginTop: -5, zIndex: 2147482999 }}
           initial={{ scale: 0.6, opacity: 0.75 }}
           animate={{ scale: 3.4, opacity: 0 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
