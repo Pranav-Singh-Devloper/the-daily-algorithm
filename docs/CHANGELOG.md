@@ -2,6 +2,16 @@
 
 All notable changes, newest first.
 
+## v25 — 2026-12-24
+- Lost & Found is harder and busier: eight meadows (new: River Crossing, Crow Corner,
+  Moti's Mischief, Monsoon Round-up), shorter days and stricter stars. New things in the
+  field: hay tufts (+2 s), a river with bridges, swooping crows, Moti the puppy (play to
+  him and he naps), a grumpy monsoon cloud whose thunder scatters the herd, homecoming
+  chains and a ticking clock. Calves near the music stay brave.
+- Much bigger sound in every game: a mixing desk with reverb, echo and stereo, plus
+  crowds, brass fanfares, dhol, slide whistles, a sad trombone, moos, barks, caws, thunder
+  and an ambient bed per game (birds, meadow to crickets, festival crowd).
+
 ## v24 — 2026-12-24
 - Matki Phod: harder, but fair. No drop guide; the govinda keeps some of the swing's
   momentum; a tighter Perfect. The pyramid is now a springy, bending chain that wobbles

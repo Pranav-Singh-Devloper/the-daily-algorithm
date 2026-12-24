@@ -283,6 +283,7 @@ export function createGame(canvas, hooks = {}) {
     if (s.phase === "ready") {
       reset();
       s.phase = "play";
+      sfx.ambient.start("sky");
       hooks.onStart?.();
     }
     if (s.phase === "paused") {
@@ -368,6 +369,7 @@ export function createGame(canvas, hooks = {}) {
           c.passed = true;
           s.passed += 1;
           s.score += 1;
+          sfx.pass();
           hooks.onScore?.(s.score, s.tokens);
         }
         if (s.shield <= 0 && (circleRect(px, s.py, r, c.x, -50, c.w, top + 50) || circleRect(px, s.py, r, c.x, bot, c.w, gY - bot))) crash();
@@ -424,6 +426,7 @@ export function createGame(canvas, hooks = {}) {
       }
       if (s.crashT > 0.9) {
         s.phase = "over";
+        sfx.lose();
         hooks.onOver?.({ score: s.score, tokens: s.tokens, passed: s.passed, level: s.level });
       }
     }
@@ -980,6 +983,7 @@ export function createGame(canvas, hooks = {}) {
     },
     destroy() {
       cancelAnimationFrame(raf);
+      sfx.ambient.stop();
     },
   };
 }

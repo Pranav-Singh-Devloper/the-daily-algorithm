@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import ThemeToggle from "@/components/ThemeToggle";
-import { GAMES, PLANE_EDITIONS } from "@/data/content";
+import { GAMES, MEADOW_NAMES, PLANE_EDITIONS } from "@/data/content";
 
 /* The Arcade: a one-minute break from the résumé. Reached from the masthead's
    Rejuvenate button; the paper plane game is always first. */
@@ -149,7 +149,7 @@ function useProgress() {
       const hp = Number(localStorage.getItem("handiBestPots")) || 0;
       setP({
         "paper-plane-post": best ? `Best ${best} · reached the ${PLANE_EDITIONS[ed][0]}` : "Not yet flown",
-        "lost-and-found": stars ? `${stars} of 15 ★ · meadow ${(c.unlocked || 0) + 1} open` : "No calves found yet",
+        "lost-and-found": stars ? `${stars} of ${MEADOW_NAMES.length * 3} ★ · meadow ${(c.unlocked || 0) + 1} open` : "No calves found yet",
         "matki-phod": hb > 1 ? `Highest ${hb} layers · ${hp} ${hp === 1 ? "handi" : "handis"} broken` : "Not yet climbed",
       });
     } catch (e) {

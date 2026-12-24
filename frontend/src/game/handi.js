@@ -225,6 +225,7 @@ export function createHandi(canvas, hooks = {}) {
     }
     if (s.phase === "ready") {
       s.phase = "play";
+      sfx.ambient.start("festival");
       hooks.onStart?.();
       return;
     }
@@ -245,6 +246,7 @@ export function createHandi(canvas, hooks = {}) {
     h.vr = -p.da * 0.5;
     h.st = "fall";
     sfx.hup();
+    sfx.fall();
   }
 
   function land(h, sh) {
@@ -267,7 +269,10 @@ export function createHandi(canvas, hooks = {}) {
         t.face = "worried";
         t.faceT = 0.8;
       }
-      if (s.lives <= 0) end("lives");
+      if (s.lives <= 0) {
+        end("lives");
+        sfx.lose();
+      }
       s.hang = { st: "wait", t: 0 };
       return;
     }
@@ -294,6 +299,7 @@ export function createHandi(canvas, hooks = {}) {
         heart(sx + 20 * u, sy - 60 * u);
         heart(sx - 20 * u, sy - 60 * u);
         text(sx, sy - 98 * u, "+ one more govinda");
+        sfx.bonus();
       }
     } else {
       s.combo = 0;
@@ -367,6 +373,7 @@ export function createHandi(canvas, hooks = {}) {
       t.letGo = rnd(0.5, 0.75);
     }
     sfx.creak();
+    sfx.topple();
     end("topple");
   }
 
@@ -444,6 +451,7 @@ export function createHandi(canvas, hooks = {}) {
           if (s.worryT <= 0) {
             s.worryT = 1.4;
             sfx.creak();
+            if (Math.random() < 0.35) sfx.gasp();
             for (const t of s.tiers) {
               t.face = "worried";
               t.faceT = 1.2;
@@ -516,7 +524,7 @@ export function createHandi(canvas, hooks = {}) {
           f.vy = -f.vy * 0.3;
           f.vx *= 0.55;
           f.vr *= -0.45;
-          if (Y(0) < H) sfx.thud();
+          if (Y(0) < H) sfx.bump(clamp(f.wx / wl, -1, 1) * 0.7);
         } else {
           f.vy = 0;
           f.vr = 0;
@@ -1465,6 +1473,7 @@ export function createHandi(canvas, hooks = {}) {
     restart() {
       reset();
       s.phase = "play";
+      sfx.ambient.start("festival");
       hooks.onStart?.();
     },
     pause() {
@@ -1475,6 +1484,7 @@ export function createHandi(canvas, hooks = {}) {
     },
     destroy() {
       cancelAnimationFrame(raf);
+      sfx.ambient.stop();
     },
   };
 }

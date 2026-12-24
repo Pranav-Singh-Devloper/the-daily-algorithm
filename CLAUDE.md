@@ -47,13 +47,15 @@ frontend/src/
 ├── pages/CaseStudy.jsx       case files from PROJECTS (slugOf), figures, next-project link
 ├── pages/Games.jsx           The Arcade hub (cards from GAMES, progress from localStorage)
 ├── pages/games/              PaperPlanePost.jsx (5 editions, HUD, Extras, game-over card),
-│                             LostAndFound.jsx (bansuri herding, 5 meadows, stars),
+│                             LostAndFound.jsx (bansuri herding, 8 meadows, stars),
 │                             MatkiPhod.jsx (Dahi Handi tower, endless, handis as milestones)
 ├── components/games/GameShell.jsx   shared frame: back link, title, mute, edition toggle
 ├── game/planePost.js         canvas engine (plane, columns, ✦ tokens, ink blots, editions)
-├── game/calves.js            canvas engine (calves, flute, barn, fences, puddles, butterflies)
+├── game/calves.js            canvas engine (calves, flute, barn, fences, puddles, butterflies,
+│                             hay, river + bridges, crows, Moti the pup, monsoon cloud)
 ├── game/handi.js             canvas engine (govinda pyramid, swing, sway, matki, makhan)
-├── game/sfx.js               game sounds + held bansuri, Raag Bhupali; mute in localStorage
+├── game/sfx.js               synth mixing desk (reverb/echo/pan), SFX, ambient beds, bansuri;
+│                             Raag Bhupali; mute in localStorage
 ├── components/
 │   ├── PaperPlaneLayer.jsx   ⭐ scroll-driven 3D paper plane + trail (see notes)
 │   ├── IntroPress.jsx        "Model to Press" opening: tokens decode → roller inks →

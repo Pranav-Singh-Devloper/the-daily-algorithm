@@ -354,7 +354,7 @@ export const GAMES = [
     slug: "lost-and-found",
     kicker: "Classifieds · No. 2",
     title: "Lost & Found",
-    blurb: "LOST: eight very small calves. Answer to the flute. Hold to play the bansuri and lead them home before sunset.",
+    blurb: "LOST: eight very small calves. Answer to the flute. Lead them home past rivers, crows, a puppy and a monsoon before sunset.",
     how: "Hold & drag",
   },
   {
@@ -385,11 +385,14 @@ export const PLANE_EDITIONS = [
 ];
 
 export const MEADOW_NAMES = [
-  ["First Light", "Three calves, one open meadow. Hold anywhere to play; they follow the music."],
+  ["First Light", "Three calves, one open meadow. Hold anywhere to play; they follow the music. Hay buys a little time."],
   ["The Fence Line", "A fence runs down the middle. Lead them through the gaps."],
   ["Puddle Lane", "Nobody likes wet hooves. And someone is napping: play close to wake them."],
+  ["River Crossing", "Calves can't swim. One little bridge, five little calves. Single file, please."],
   ["Butterfly Meadow", "Butterflies! Calves chase them whenever the flute goes quiet."],
-  ["Sunset Round-up", "Eight calves, every trouble at once, and the sun won't wait."],
+  ["Crow Corner", "Crows swoop low and scatter the herd. Calves close to the flute stay brave."],
+  ["Moti's Mischief", "Moti the puppy only wants to play, with everyone, at once. Play to him and he naps."],
+  ["Monsoon Round-up", "Eight calves, two bridges, crows, Moti and a grumpy rain cloud. Thunder spooks anyone far from the music."],
 ];
 
 // Every calf is named after a sweet.

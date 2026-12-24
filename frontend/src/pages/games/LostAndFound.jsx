@@ -176,7 +176,7 @@ export default function LostAndFound() {
         {/* HUD */}
         <div className="absolute top-7 inset-x-3 sm:inset-x-4 flex items-start justify-between pointer-events-none">
           <div className="bg-paper/80 px-2 py-1">
-            <p className="font-mono-np text-[9px] uppercase tracking-widest text-ink-soft">Meadow {level + 1} / 5</p>
+            <p className="font-mono-np text-[9px] uppercase tracking-widest text-ink-soft">Meadow {level + 1} / {MEADOWS.length}</p>
             <p className="font-kicker font-bold uppercase tracking-[0.18em] text-xs sm:text-sm">{mName}</p>
           </div>
           <div className="bg-paper/80 px-2 py-1 text-right">
@@ -213,7 +213,7 @@ export default function LostAndFound() {
                 </p>
                 <h2 className="font-masthead font-black uppercase text-xl sm:text-2xl leading-none mt-2">{mName}</h2>
                 <p className="font-body text-sm leading-snug mt-2">{mBlurb}</p>
-                <div className="flex justify-center gap-1.5 mt-3">
+                <div className="grid grid-cols-8 gap-1 mt-3">
                   {MEADOWS.map((_, i) => {
                     const locked = i > progress.unlocked;
                     return (
@@ -223,7 +223,7 @@ export default function LostAndFound() {
                         disabled={locked}
                         onClick={() => go(i)}
                         title={locked ? "Locked" : MEADOW_NAMES[i][0]}
-                        className={`h-9 w-11 border font-kicker font-bold text-xs leading-none transition-colors ${
+                        className={`h-9 w-full border font-kicker font-bold text-xs leading-none transition-colors ${
                           i === level ? "border-azure bg-azure text-paper" : "border-ink"
                         } ${locked ? "opacity-30 cursor-not-allowed" : "cursor-pointer hover:bg-ink hover:text-paper"}`}
                         data-testid={`meadow-${i + 1}`}
@@ -245,7 +245,7 @@ export default function LostAndFound() {
                   Play the flute ♪
                 </button>
                 <p className="font-mono-np text-[9px] uppercase tracking-widest text-ink-soft mt-2">
-                  Before sunset: {MEADOWS[level].time} seconds
+                  Before sunset: {MEADOWS[level].time} seconds · hay +2s · quick homecomings chain +1s
                 </p>
               </div>
             </motion.div>

@@ -59,6 +59,14 @@ colours read from the CSS vars and re-read when the html class changes (Day/Even
 (`data-testid="rejuvenate-button"`), the Off the Record strip and the footer link to /games. Three games: the plane, the calves,
 the matki.
 
+Sound (`game/sfx.js`): everything is synthesized. One small mixing desk (master
+compressor, a generated-impulse reverb, a feedback echo; per-sound stereo pan) feeds
+instruments (bell partials, kick/snare/clap, dhol dhin/dha, brass stabs, a two-formant
+"voice" for hups, moos, caws, barks and crowds, slide whistle, sad trombone) and the game
+sounds built from them. `sfx.ambient.start("sky" | "meadow" | "festival")` runs a bed per
+game (birds and bells, birdsong turning to crickets as `ambient.set(dusk)` rises, a festival
+crowd with a distant dhol); engines stop it on destroy, and mute stops it too.
+
 #### Paper Plane Post (/games/paper-plane-post)
 `game/planePost.js`, UI in `pages/games/PaperPlanePost.jsx`. Units scale with height
 (`u = H/600`). Plane: gravity 1550u/s², circle hitbox r=12u, a face that blinks, smiles
@@ -75,8 +83,16 @@ gives a 4.5 s shield. Best score in `planeBest`, furthest edition in `planeBestE
 within `hearR = 150u` follow it and sit within 40u of it; otherwise they wander, chase
 butterflies, or sleep until the flute plays nearby for 0.9 s. Fences and puddles push them
 back; they keep apart from each other. A calf entering the barn pen goes "home" to a slot
-and faces its neighbour. Five `MEADOWS` (3/4/5/6/8 calves, 45–72 s before sunset); stars
-by daylight left (>45% = 3, >18% = 2). The layout transposes on portrait screens; `u`
+and faces its neighbour. Eight `MEADOWS` (3–8 calves, 32–58 s before sunset); stars
+by daylight left (>50% = 3, >25% = 2). Troublemakers, all optional per meadow:
+`hay` tufts (+2 s when a calf eats one; wanderers drift to them), `river` (water strips are
+obstacles like fences, crossed only by `bridges`), `crows` (a swoop every N s along a curve
+through a calf; calves within 85u bolt), `pup` (Moti chases the nearest calf, spooks those
+within 86u, rests after 4.5 s; play to him for 1.3 s and he naps 5.5 s), `storm` (a cloud
+whose rain slows calves to 68%; thunder every 6–8.5 s, warned by a rumble, scatters calves
+near it). Calves within `calmR` (0.75·hearR) of the playing flute ignore crows and thunder.
+Homecomings within 2.2 s of each other chain (+1 s each). Under 10 s the clock ticks.
+The layout transposes on portrait screens; `u`
 gets a phone boost (`max(min(W,H)/560, max(W,H)/900)`). Progress in `calvesProgress`.
 Calf names come from `CALF_NAMES` (sweets).
 
