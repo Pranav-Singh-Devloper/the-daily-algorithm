@@ -2,6 +2,13 @@
 
 All notable changes, newest first.
 
+## v29 — 2026-12-30
+- A real contact form: letters POST to a Vercel function (`api/letter.js`) that emails
+  them through Resend with Reply-To set to the sender. Field checks, a hidden honeypot,
+  a too-fast-to-be-human check and a per-address rate limit; HTML is escaped. A
+  "Delivered" stamp confirms; if the letterbox isn't connected or the network fails, the
+  visitor's mail app opens with the letter instead.
+
 ## v28 — 2026-12-30
 - Mobile, compact: the phone page is about half as long (≈14,900 → ≈7,400 px). Experiences,
   projects, skills, honours, Off the Record and the contact form fold behind one tap;

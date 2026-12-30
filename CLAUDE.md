@@ -12,7 +12,11 @@ cd frontend && yarn build            # static build → frontend/build (Vercel r
 cd frontend && yarn add <pkg>        # ONLY yarn, never npm
 ```
 
-Static site only: no backend. Deployed on Vercel (`frontend/vercel.json`, SPA rewrite).
+Static site plus one Vercel function: `frontend/api/letter.js` (POST /api/letter) emails
+contact-form letters through Resend. It needs `RESEND_API_KEY` and `CONTACT_TO` (optional
+`CONTACT_FROM`) in the Vercel project's environment; without them it answers 503 and the
+form opens the visitor's mail app instead. The SPA rewrite in `frontend/vercel.json` skips
+`/api/`. `yarn start` doesn't serve /api, so locally the form always takes the mailto path.
 
 ## The one file to edit for content
 
@@ -75,7 +79,8 @@ frontend/src/
 │   ├── Achievements.jsx      gazette box + APPROVED stamp (useInView + thump)
 │   ├── OffTheRecord.jsx      2 photos, 4 life items, Gita 2.47 strip + bansuri button
 │   ├── ResumeSnapshot.jsx    on screen: download/print strip; full sheet is print-only
-│   ├── Contact.jsx           form → opens the visitor's mail app (mailto), sonner toast
+│   ├── Contact.jsx           form → POST /api/letter (Resend email); "Delivered" stamp;
+│   │                         falls back to mailto when the letterbox isn't connected
 │   ├── Footer.jsx            colophon, elsewhere links, back-to-top (lenis)
 │   ├── BottomTabBar.jsx      phone nav (useScrollSpy)
 │   ├── krishna/              PeacockFeather (+ featherArt.js paths), Bansuri, Invocation
