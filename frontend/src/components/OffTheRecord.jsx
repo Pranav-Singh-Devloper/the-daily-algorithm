@@ -6,6 +6,7 @@ import { Reveal, SectionHeading } from "@/components/Reveal";
 import PeacockFeather from "@/components/krishna/PeacockFeather";
 import Bansuri from "@/components/krishna/Bansuri";
 import { playBansuri } from "@/utils/bansuri";
+import PhoneFold from "@/components/PhoneFold";
 
 // The weekend supplement: the life around the code, closed by the shloka this
 // correspondent signs beneath his posts (Bhagavad Gita 2.47).
@@ -19,7 +20,7 @@ export default function OffTheRecord() {
   };
 
   return (
-    <section id="off-the-record" className="relative z-10 px-4 sm:px-8 py-12 sm:py-16" data-testid="off-the-record-section">
+    <section id="off-the-record" className="relative z-10 px-4 sm:px-8 py-9 sm:py-16" data-testid="off-the-record-section">
       <div className="max-w-6xl mx-auto">
         <SectionHeading kicker="Weekend Supplement" title="Off the Record" />
 
@@ -30,7 +31,7 @@ export default function OffTheRecord() {
               <Reveal key={src} delay={i * 0.08}>
                 <figure>
                   <div className="halftone border border-ink">
-                    <img src={src} alt={alt} loading="lazy" className="w-full aspect-[4/5] object-cover" />
+                    <img src={src} alt={alt} loading="lazy" className="w-full aspect-square sm:aspect-[4/5] object-cover" />
                   </div>
                   <figcaption className="font-mono-np text-[9px] uppercase tracking-widest text-ink-soft mt-2 leading-relaxed">
                     <span className="text-azure">Fig {i + 1}</span> — {caption}
@@ -44,9 +45,10 @@ export default function OffTheRecord() {
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 border-t border-l border-ink self-start">
             {OFF_THE_RECORD.map(([head, body], i) => (
               <Reveal key={head} delay={(i % 2) * 0.08} className="border-r border-b border-ink">
-                <article className="h-full p-4 sm:p-5 bg-card hover:bg-paper2 transition-colors">
-                  <h3 className="font-heading font-black text-lg leading-snug">{head}</h3>
-                  <p className="font-body text-[14px] leading-relaxed mt-1.5 text-ink">{body}</p>
+                <article className="h-full px-4 py-3 sm:p-5 bg-card hover:bg-paper2 transition-colors">
+                  <PhoneFold head={<span className="block font-heading font-black text-base sm:text-lg leading-snug">{head}</span>}>
+                    <p className="font-body text-[14px] leading-relaxed mt-1.5 text-ink">{body}</p>
+                  </PhoneFold>
                 </article>
               </Reveal>
             ))}

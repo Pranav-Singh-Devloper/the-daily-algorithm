@@ -157,12 +157,14 @@ export default function MatkiPhod() {
       testid="handi-page"
       slug="matki-phod"
       onHelp={pauseForHelp}
+      upright
     >
       <div
         ref={wrap}
         onPointerDown={onPointer}
         className="relative h-full max-w-5xl mx-auto border-2 border-ink overflow-hidden select-none cursor-pointer"
-        style={{ touchAction: "none" }}
+        style={{ touchAction: "none", WebkitTouchCallout: "none", WebkitUserSelect: "none" }}
+        onContextMenu={(e) => e.preventDefault()}
         data-testid="handi-area"
       >
         <canvas ref={canvas} className="absolute inset-0 w-full h-full block" aria-label="Matki Phod game" />

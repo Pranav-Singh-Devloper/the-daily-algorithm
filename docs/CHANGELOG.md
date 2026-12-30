@@ -2,6 +2,17 @@
 
 All notable changes, newest first.
 
+## v28 — 2026-12-30
+- Mobile, compact: the phone page is about half as long (≈14,900 → ≈7,400 px). Experiences,
+  projects, skills, honours, Off the Record and the contact form fold behind one tap;
+  the lede shows three lines; the Wire shows three PRs then "Show all"; featured stories
+  move to Projects on phones. Text is ragged-right on phones, the flight line no longer
+  crosses the copy, and the footer hint says "tap the feather" on touch screens.
+- Games on phones: the flute sits above your finger, no long-press menus or page bounce,
+  sideways phones are asked to turn upright for the tall games, the How-to-play sheet drops
+  keyboard hints on touch, and each Arcade card shows where it plays (all three: phone and
+  computer).
+
 ## v27 — 2026-12-25
 - Every game has a "How to play" sheet (ⓘ in the header, or the i key): the story, the
   controls as key caps, every element with a little ink drawing, and tips. Opening it

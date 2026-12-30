@@ -108,7 +108,9 @@ export default function LostAndFound() {
 
   const pos = (e) => {
     const r = wrap.current.getBoundingClientRect();
-    return [e.clientX - r.left, e.clientY - r.top];
+    // on a touch screen the flute sits just above the fingertip, so the thumb doesn't hide it
+    const lift = e.pointerType === "touch" ? 44 : 0;
+    return [e.clientX - r.left, Math.max(0, e.clientY - r.top - lift)];
   };
   const onDown = (e) => {
     if (e.target.closest("button, a")) return;
@@ -117,7 +119,11 @@ export default function LostAndFound() {
     if (ph === "won" || ph === "lost") return;
     if (ph === "intro") start();
     down.current = true;
-    wrap.current.setPointerCapture?.(e.pointerId);
+    try {
+      wrap.current.setPointerCapture?.(e.pointerId);
+    } catch (err) {
+      /* some browsers refuse capture for a pointer that already ended */
+    }
     game.current?.setFlute(...pos(e), true);
   };
   const onMove = (e) => {
@@ -149,7 +155,8 @@ export default function LostAndFound() {
         onPointerUp={onUp}
         onPointerCancel={onUp}
         className="relative h-full max-w-5xl mx-auto border-2 border-ink overflow-hidden select-none cursor-crosshair"
-        style={{ touchAction: "none" }}
+        style={{ touchAction: "none", WebkitTouchCallout: "none", WebkitUserSelect: "none" }}
+        onContextMenu={(e) => e.preventDefault()}
         data-testid="calves-area"
       >
         <canvas ref={canvas} className="absolute inset-0 w-full h-full block" aria-label="Lost and Found game" />

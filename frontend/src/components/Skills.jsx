@@ -1,9 +1,10 @@
 import { SKILLS } from "@/data/content";
 import { Reveal, SectionHeading } from "@/components/Reveal";
+import PhoneFold from "@/components/PhoneFold";
 
 export default function Skills() {
   return (
-    <section id="almanac" className="relative z-10 px-4 sm:px-8 py-12 sm:py-20" data-testid="skills-section">
+    <section id="almanac" className="relative z-10 px-4 sm:px-8 py-9 sm:py-20" data-testid="skills-section">
       <div className="max-w-6xl mx-auto">
         <SectionHeading kicker="The Engineer's Almanac" title="Tools of the Trade" />
         <div
@@ -11,18 +12,25 @@ export default function Skills() {
           data-testid="skills-grid"
         >
           {SKILLS.map((cat, i) => (
-            <Reveal key={cat.category} delay={i * 0.12} className="p-5 sm:p-7">
-              <p className="font-kicker font-bold uppercase tracking-[0.22em] text-xs border-b border-ink pb-2 mb-4">
-                {cat.category}
-              </p>
-              <ul className="space-y-2.5">
+            <Reveal key={cat.category} delay={i * 0.12} className="px-4 py-3 sm:p-7">
+              <PhoneFold
+                defaultOpen={i === 0}
+                headClassName="sm:border-b sm:border-ink sm:pb-2 sm:mb-4"
+                head={
+                  <span className="font-kicker font-bold uppercase tracking-[0.22em] text-xs">
+                    {cat.category} <span className="sm:hidden text-ink-soft">· {cat.skills.length}</span>
+                  </span>
+                }
+              >
+              <ul className="grid grid-cols-2 gap-x-3 gap-y-2 max-sm:mt-3 sm:block sm:space-y-2.5">
                 {cat.skills.map((s) => (
-                  <li key={s} className="skill-item font-body text-[15px] flex items-start cursor-default">
+                  <li key={s} className="skill-item font-body text-[13px] leading-snug sm:text-[15px] sm:leading-normal flex items-start cursor-default">
                     <span className="tickbox" aria-hidden="true" />
                     {s}
                   </li>
                 ))}
               </ul>
+              </PhoneFold>
             </Reveal>
           ))}
         </div>

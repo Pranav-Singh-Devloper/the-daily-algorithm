@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { Monitor, Smartphone } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 import { GAMES, MEADOW_NAMES, PLANE_EDITIONS } from "@/data/content";
 
@@ -207,6 +208,26 @@ function useProgress() {
   return p;
 }
 
+const TOUCH = typeof window !== "undefined" && !!window.matchMedia?.("(pointer: coarse)").matches;
+
+/* Where a game plays: ✓ phone / ✓ computer. */
+function Plays({ plays = [] }) {
+  return (
+    <span className="flex items-center gap-2.5 font-mono-np text-[9px] uppercase tracking-widest text-ink-soft" aria-label={`Plays on ${plays.join(" and ")}`}>
+      {plays.includes("phone") && (
+        <span className="flex items-center gap-1">
+          <Smartphone size={11} /> Phone <span className="text-azure">✓</span>
+        </span>
+      )}
+      {plays.includes("computer") && (
+        <span className="flex items-center gap-1">
+          <Monitor size={11} /> Computer <span className="text-azure">✓</span>
+        </span>
+      )}
+    </span>
+  );
+}
+
 export default function Games() {
   const progress = useProgress();
   useEffect(() => {
@@ -272,6 +293,12 @@ export default function Games() {
                       {g.title}
                     </h2>
                     <p className="font-body text-sm sm:text-[15px] leading-snug mt-2">{g.blurb}</p>
+                    <div className="mt-3">
+                      <Plays plays={g.plays} />
+                    </div>
+                    {TOUCH && !g.plays?.includes("phone") && (
+                      <p className="mt-2 font-kicker font-bold uppercase tracking-[0.2em] text-[10px] text-azure">Please open on a computer to play</p>
+                    )}
                     <div className="flex items-center justify-between mt-4">
                       <span className="font-mono-np text-[9px] uppercase tracking-widest text-ink-soft">
                         {progress[g.slug] || g.how}

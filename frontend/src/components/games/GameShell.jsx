@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Info, Volume2, VolumeX } from "lucide-react";
+import { Info, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 import HelpSheet from "@/components/games/HelpSheet";
 import { GAME_HELP } from "@/data/content";
@@ -8,10 +8,33 @@ import { sfx } from "@/game/sfx";
 
 /* The newspaper frame every arcade game sits in: back to the Arcade, title, how to play
    (ⓘ or the i key; pauses the game through onHelp), sound, edition. */
-export default function GameShell({ kicker, title, hint, children, testid, slug, onHelp }) {
+const SIDEWAYS = "(pointer: coarse) and (orientation: landscape) and (max-height: 500px)";
+
+export default function GameShell({ kicker, title, hint, children, testid, slug, onHelp, upright = false }) {
   const [muted, setMuted] = useState(sfx.isMuted());
   const [helpOpen, setHelpOpen] = useState(false);
   const help = GAME_HELP[slug];
+
+  // a phone held sideways leaves too little height for the tall games: ask to turn it
+  const [sideways, setSideways] = useState(() => upright && !!window.matchMedia?.(SIDEWAYS).matches);
+  useEffect(() => {
+    if (!upright || !window.matchMedia) return undefined;
+    const mq = window.matchMedia(SIDEWAYS);
+    const on = () => setSideways(mq.matches);
+    mq.addEventListener?.("change", on);
+    return () => mq.removeEventListener?.("change", on);
+  }, [upright]);
+  useEffect(() => {
+    if (sideways) onHelp?.(); // pause
+  }, [sideways, onHelp]);
+
+  // no rubber-band bounce or pull-to-refresh while a game is on screen
+  useEffect(() => {
+    const els = [document.documentElement, document.body];
+    const prev = els.map((el) => el.style.overscrollBehavior);
+    els.forEach((el) => (el.style.overscrollBehavior = "none"));
+    return () => els.forEach((el, i) => (el.style.overscrollBehavior = prev[i]));
+  }, []);
 
   const openHelp = useCallback(() => {
     onHelp?.();
@@ -98,6 +121,13 @@ export default function GameShell({ kicker, title, hint, children, testid, slug,
       </header>
       <main className="flex-1 min-h-0 px-4 sm:px-8 pb-2">{children}</main>
       <p className="pb-3 px-4 text-center font-mono-np text-[9px] uppercase tracking-widest text-ink-soft">{hint}</p>
+      {sideways && (
+        <div className="fixed inset-0 z-[210] bg-paper flex flex-col items-center justify-center gap-3 px-6 text-center" data-testid="turn-upright">
+          <RotateCcw size={28} className="text-azure" />
+          <p className="font-masthead font-black uppercase text-2xl leading-none">Turn your phone upright</p>
+          <p className="font-body italic text-sm text-ink-soft max-w-xs">{title} is a tall game: it plays best held the long way. It&apos;s paused until then.</p>
+        </div>
+      )}
       <HelpSheet open={helpOpen} onClose={() => setHelpOpen(false)} title={title} kicker={kicker} help={help} />
     </div>
   );

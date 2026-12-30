@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { OPEN_SOURCE, PERSON } from "@/data/content";
 import { Reveal, SectionHeading } from "@/components/Reveal";
 
@@ -5,9 +6,12 @@ import { Reveal, SectionHeading } from "@/components/Reveal";
 export default function OpenSource() {
   const merged = OPEN_SOURCE.prs.filter((p) => p[3] === "merged");
   const review = OPEN_SOURCE.prs.filter((p) => p[3] !== "merged");
+  const [all, setAll] = useState(false);
+  const PHONE = 3; // rows per list on phones until "Show all"
+  const hideOnPhone = (i) => (!all && i >= PHONE ? "max-sm:hidden" : "");
 
   const Row = ([repo, stars, title, status, url], i) => (
-    <li key={url}>
+    <li key={url} className={hideOnPhone(i)}>
       <a
         href={url}
         target="_blank"
@@ -33,7 +37,7 @@ export default function OpenSource() {
   );
 
   return (
-    <section id="wire" className="relative z-10 px-4 sm:px-8 py-12 sm:py-20" data-testid="open-source-section">
+    <section id="wire" className="relative z-10 px-4 sm:px-8 py-9 sm:py-20" data-testid="open-source-section">
       <div className="max-w-6xl mx-auto">
         <SectionHeading kicker="From the Wire — Upstream Contributions" title="Fixes Filed Upstream" />
         <Reveal>
@@ -51,7 +55,7 @@ export default function OpenSource() {
                 Full record on GitHub ↗
               </a>
             </div>
-            <p className="font-body italic text-[14px] text-ink-soft px-4 sm:px-6 pt-4 leading-relaxed">
+            <p className="font-body italic text-[14px] text-ink-soft px-4 sm:px-6 pt-4 leading-relaxed max-sm:hidden">
               Method: read the source until the bug makes sense, file the issue with a reproduction,
               send a small, focused fix with tests, and let the maintainers decide.
             </p>
@@ -62,13 +66,22 @@ export default function OpenSource() {
                 </p>
                 <ul className="divide-y divide-rule-light">{merged.map(Row)}</ul>
               </div>
-              <div className="p-4 sm:px-6 sm:pb-6 border-t lg:border-t-0 border-ink">
+              <div className={`p-4 sm:px-6 sm:pb-6 border-t lg:border-t-0 border-ink ${all ? "" : "max-sm:hidden"}`}>
                 <p className="font-kicker font-bold uppercase tracking-[0.22em] text-[10px] text-ink-soft mb-1">
                   In review · {review.length}
                 </p>
-                <ul className="divide-y divide-rule-light">{review.map(Row)}</ul>
+                <ul className="divide-y divide-rule-light">{review.map((r, i) => Row(r, i + PHONE))}</ul>
               </div>
             </div>
+            {!all && merged.length + review.length > PHONE && (
+              <button
+                type="button"
+                onClick={() => setAll(true)}
+                className="sm:hidden w-full border-t-2 border-ink py-3 font-kicker font-bold uppercase tracking-[0.2em] text-[10px] text-azure cursor-pointer hover:bg-paper2"
+              >
+                Show all {merged.length + review.length} pull requests · {review.length} in review ↓
+              </button>
+            )}
           </div>
         </Reveal>
       </div>

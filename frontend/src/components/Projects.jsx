@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { PROJECTS, slugOf } from "@/data/content";
 import { MaskedLines, Reveal, SectionHeading } from "@/components/Reveal";
 import { Rich } from "@/components/Rich";
+import MoreText from "@/components/MoreText";
+import PhoneFold from "@/components/PhoneFold";
 import ProjectLinks from "@/components/ProjectLinks";
 
 
@@ -35,10 +37,52 @@ export default function Projects() {
     ),
   ];
   return (
-    <section id="features" className="relative z-10 px-4 sm:px-8 py-12 sm:py-20" data-testid="projects-section">
+    <section id="features" className="relative z-10 px-4 sm:px-8 py-9 sm:py-20" data-testid="projects-section">
       <div className="max-w-6xl mx-auto">
         <SectionHeading kicker="Featured Dispatches" title="Investigations in Machine Intelligence" />
 
+        {/* Phones: one compact row per project; tap to open the story */}
+        <ul className="sm:hidden border-t-2 border-b-2 border-ink divide-y divide-rule-light" data-testid="projects-phone">
+          {PROJECTS.map((p, i) => {
+            const [name, sub] = p.title.split(": ");
+            return (
+              <li key={p.title} className="py-3">
+                <PhoneFold
+                  testid={`project-fold-${i}`}
+                  head={
+                    <span className="flex gap-3">
+                      <img src={p.image} alt="" loading="lazy" className="w-20 h-[60px] object-cover border border-ink shrink-0" />
+                      <span className="min-w-0 block">
+                        <span className="block font-kicker font-bold uppercase tracking-[0.18em] text-[9px] text-azure truncate">
+                          {i === 0 ? "★ Lead story" : p.category}
+                        </span>
+                        <span className="block font-heading font-black text-[17px] leading-tight mt-0.5">{name}</span>
+                        {sub && <span className="block font-body italic text-[13px] leading-snug text-ink-soft">{sub}</span>}
+                      </span>
+                    </span>
+                  }
+                >
+                  <div className="pt-2">
+                    <Rich text={p.summary} className="font-body text-[14px] leading-relaxed" />
+                    <Tags tags={p.tags} />
+                    <Metric>{p.metrics}</Metric>
+                    <div className="flex flex-wrap items-center gap-2 mt-3">
+                      <Link
+                        to={`/projects/${slugOf(p.title)}`}
+                        className="font-kicker font-bold uppercase tracking-[0.2em] text-[10px] bg-azure text-paper border border-azure px-3 py-1"
+                      >
+                        Read the case file →
+                      </Link>
+                      <ProjectLinks links={p.links} />
+                    </div>
+                  </div>
+                </PhoneFold>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="max-sm:hidden">
         {/* Lead story */}
         <article
           className="grid grid-cols-1 lg:grid-cols-2 gap-8 border-b-2 border-ink pb-10 transition-all duration-300 hover:-translate-y-1"
@@ -70,7 +114,9 @@ export default function Projects() {
               delay={0.1}
             />
             <Reveal delay={0.25}>
-              <Rich text={lead.summary} className="font-body text-base sm:text-lg leading-relaxed justify-editorial mt-4" />
+              <div className="mt-4">
+                <MoreText text={lead.summary} lines={4} className="font-body text-base sm:text-lg leading-relaxed justify-editorial" />
+              </div>
               <Tags tags={lead.tags} />
               <Metric>{lead.metrics}</Metric>
               <div className="flex flex-wrap items-center gap-3 mt-4">
@@ -88,7 +134,7 @@ export default function Projects() {
         </article>
 
         {/* Secondary stories */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12 mt-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10 sm:gap-y-12 mt-10">
           {rest.map((p, i) => (
             <article
               key={p.title}
@@ -100,7 +146,7 @@ export default function Projects() {
                   <img
                     src={p.image}
                     alt={p.title}
-                    className="w-full h-[200px] sm:h-[230px] object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-[170px] sm:h-[230px] object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                   />
                 </div>
@@ -118,7 +164,7 @@ export default function Projects() {
                     {p.title}
                   </Link>
                 </h3>
-                <Rich text={p.summary} className="font-body text-[15px] leading-relaxed justify-editorial mt-2 line-clamp-4" />
+                <Rich text={p.summary} className="font-body text-[15px] leading-relaxed justify-editorial mt-2 line-clamp-3 sm:line-clamp-4" />
                 <Tags tags={p.tags} />
                 <Metric>{p.metrics}</Metric>
                 <div className="flex flex-wrap items-center gap-3 mt-3">
@@ -133,6 +179,7 @@ export default function Projects() {
               </Reveal>
             </article>
           ))}
+        </div>
         </div>
       </div>
     </section>

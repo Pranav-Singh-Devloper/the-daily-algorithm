@@ -130,6 +130,19 @@ frontend/src/
 11. **Sound**: all SFX are synthesized WebAudio (no assets) except the jazz loop.
    Autoplay may be blocked — every sound silently no-ops; jazz waits for interaction.
 
+12. **Phones first, compact** (<640px): long copy folds. `components/PhoneFold.jsx` (head
+   always shown, body hidden on phones until tapped; from sm up it is a plain heading +
+   body) is used for experiences, skill categories, honours, Off the Record items and the
+   contact form; `MoreText` clamps the About lede; Projects renders a separate phone list
+   (`projects-phone`) and hides the newspaper layout below sm; the Wire shows 3 merged PRs
+   then "Show all"; justified text and the plane's flight line are desktop-only. When you
+   add a section, keep the phone version to headings + one tap. Desktop must not change.
+13. **Games on phones**: all three are touch games (tap, or hold & drag). Lost & Found lifts
+   the flute 44px above a touch so the thumb doesn't hide it; game fields block long-press
+   menus; GameShell stops page bounce and, with `upright`, asks a sideways phone to turn
+   (plane, Matki). Arcade cards show `plays` (phone / computer); a game without "phone" is
+   marked "Please open on a computer" on touch screens.
+
 ## Verification habits
 
 - `cd frontend && yarn build` must compile.

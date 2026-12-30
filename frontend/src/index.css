@@ -132,8 +132,13 @@ body {
 }
 
 .justify-editorial {
-  text-align: justify;
   hyphens: auto;
+}
+/* justified columns need width: on phones, ragged-right reads better than rivers */
+@media (min-width: 640px) {
+  .justify-editorial {
+    text-align: justify;
+  }
 }
 
 /* ---- Marquee ticker ---- */
@@ -253,6 +258,22 @@ body {
 /* ---- Theme-aware trail ---- */
 .np-trail-base {
   stroke-opacity: 0.22;
+}
+/* PhoneFold: a short drop-in when a fold opens on a phone */
+@keyframes fold-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+.fold-in {
+  animation: fold-in 0.3s ease both;
+}
+
+/* phones have no margins for the flight line: it would cross the copy */
+@media (max-width: 639px) {
+  .np-trail-base,
+  .np-trail {
+    display: none;
+  }
 }
 .np-trail {
   opacity: 0.5;

@@ -76,7 +76,8 @@ export default function Footer() {
         >
           <PeacockFeather className="h-7 w-auto -rotate-[24deg] transition-transform duration-500 group-hover:-rotate-[8deg]" />
           <span className="font-mono-np text-[9px] uppercase tracking-widest">
-            psst: type “krishna” anywhere
+            <span className="hidden [@media(hover:hover)]:inline">psst: type “krishna” anywhere</span>
+            <span className="[@media(hover:hover)]:hidden">psst: tap the feather</span>
           </span>
         </button>
       </div>

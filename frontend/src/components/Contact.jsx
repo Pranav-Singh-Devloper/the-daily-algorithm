@@ -1,6 +1,7 @@
 import { toast } from "sonner";
 import { PERSON } from "@/data/content";
 import { MaskedLines, Reveal, SectionHeading } from "@/components/Reveal";
+import PhoneFold from "@/components/PhoneFold";
 
 const LINKS = [
   { label: "Email", value: PERSON.email, href: `mailto:${PERSON.email}`, id: "email-link" },
@@ -35,16 +36,23 @@ export default function Contact() {
     "w-full bg-transparent border border-ink px-3 py-2.5 font-body text-[15px] placeholder:text-ink-soft focus:outline-none focus:bg-card focus:border-azure focus:shadow-[4px_4px_0_#1A5D8F] transition-all duration-200";
 
   return (
-    <section id="letters" className="relative z-10 px-4 sm:px-8 py-12 sm:py-20" data-testid="contact-section">
+    <section id="letters" className="relative z-10 px-4 sm:px-8 py-9 sm:py-20" data-testid="contact-section">
       <div className="max-w-6xl mx-auto">
         <SectionHeading kicker="Correspondence & Inquiries" title="Letters to the Editor" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10">
           {/* Form */}
-          <Reveal className="lg:col-span-7">
+          <Reveal className="lg:col-span-7 order-2 lg:order-1">
+            <PhoneFold
+              headClassName="max-sm:border-2 max-sm:border-azure max-sm:px-4 max-sm:py-3 max-sm:items-center sm:hidden"
+              chevronClassName="mt-0"
+              head={
+                <span className="font-kicker font-bold uppercase tracking-[0.22em] text-[11px] text-azure">✎ Write a letter to the editor</span>
+              }
+            >
             <form
               onSubmit={onSubmit}
-              className="border-2 border-ink p-5 sm:p-8 bg-card transition-all duration-300 hover:shadow-[10px_10px_0_#1A5D8F]"
+              className="border-2 border-ink p-5 sm:p-8 bg-card max-sm:mt-3 transition-all duration-300 hover:shadow-[10px_10px_0_#1A5D8F]"
               data-testid="letter-form"
             >
               <p className="font-mono-np text-[9px] uppercase tracking-widest text-ink-soft mb-6">
@@ -84,23 +92,24 @@ export default function Contact() {
                 Send Despatch →
               </button>
             </form>
+            </PhoneFold>
           </Reveal>
 
           {/* Quick links */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 order-1 lg:order-2">
             <MaskedLines
               as="h3"
               lines={["The Editor", "is accepting", "correspondence."]}
               className="font-heading font-black text-2xl sm:text-3xl leading-[1.05] tracking-tight"
             />
             <Reveal delay={0.15}>
-              <p className="font-body text-[15px] leading-relaxed mt-4 text-ink">
+              <p className="font-body text-[15px] leading-relaxed mt-4 text-ink max-sm:hidden">
                 Recruiting for AI, machine learning or generative AI roles? A letter
                 here lands directly in the editor's inbox — replies are typically filed
                 within one news cycle.
               </p>
             </Reveal>
-            <div className="border border-ink mt-6 divide-y divide-ink" data-testid="quick-links">
+            <div className="border border-ink mt-4 sm:mt-6 divide-y divide-ink" data-testid="quick-links">
               {LINKS.map((l, i) => (
                 <Reveal key={l.label} delay={0.1 + i * 0.08}>
                   <a
@@ -108,7 +117,7 @@ export default function Contact() {
                     target={l.href.startsWith("mailto") || l.href.startsWith("tel") || l.href === "#" ? undefined : "_blank"}
                     rel="noreferrer"
                     data-testid={l.id}
-                    className="flex items-center justify-between gap-3 px-4 py-3.5 hover:bg-azure hover:text-paper hover:px-5 transition-all duration-200 group"
+                    className="flex items-center justify-between gap-3 px-4 py-2.5 sm:py-3.5 hover:bg-azure hover:text-paper hover:px-5 transition-all duration-200 group"
                   >
                     <span className="font-kicker font-bold uppercase tracking-[0.2em] text-[11px]">
                       {l.label}

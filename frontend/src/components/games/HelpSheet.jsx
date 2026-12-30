@@ -123,7 +123,7 @@ export default function HelpSheet({ open, onClose, title, kicker, help }) {
                 >
                   Got it, back to the game
                 </button>
-                <p className="font-mono-np text-[9px] uppercase tracking-widest text-ink-soft mt-2">Press i any time to open this · Esc to close</p>
+                <p className="hidden [@media(hover:hover)]:block font-mono-np text-[9px] uppercase tracking-widest text-ink-soft mt-2">Press i any time to open this · Esc to close</p>
               </div>
             </div>
           </motion.div>

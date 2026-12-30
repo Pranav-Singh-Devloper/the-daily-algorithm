@@ -4,10 +4,10 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Download, MapPin } from "lucide-react";
 import { PERSON, ABOUT_BODY, HIGHLIGHTS, PROJECTS, slugOf } from "@/data/content";
 import { MaskedLines, Reveal } from "@/components/Reveal";
-import { Rich } from "@/components/Rich";
 import { CountUp } from "@/components/CountUp";
 import PeacockFeather from "@/components/krishna/PeacockFeather";
 import { useIntroReady } from "@/utils/intro";
+import MoreText from "@/components/MoreText";
 
 const plain = (t) => t.replace(/##/g, "");
 
@@ -157,11 +157,11 @@ export default function About() {
         </div>
 
         {/* Lede + featured stories: projects surface on the first scroll */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 mt-10 border-t-2 border-ink pt-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 mt-8 sm:mt-10 border-t-2 border-ink pt-6 sm:pt-8">
           <Reveal className="lg:col-span-4 order-2 lg:order-1">
-            <Rich text={lede} className="font-body text-[15px] sm:text-base leading-relaxed justify-editorial text-ink dropcap" />
+            <MoreText text={lede} lines={3} className="font-body text-[15px] sm:text-base leading-relaxed justify-editorial text-ink dropcap" />
           </Reveal>
-          <div className="lg:col-span-8 order-1 lg:order-2" data-testid="featured-stories">
+          <div className="lg:col-span-8 order-1 lg:order-2 max-sm:hidden" data-testid="featured-stories">
             <div className="flex items-center justify-between bg-azure text-paper px-3 py-1.5">
               <span className="font-kicker font-bold uppercase tracking-[0.22em] text-[10px] sm:text-[11px]">
                 Featured Stories — Selected Projects
