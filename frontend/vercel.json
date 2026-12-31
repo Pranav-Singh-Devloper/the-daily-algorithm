@@ -25,6 +25,28 @@
       ],
       "destination": "https://pranav-singh.dev/:path",
       "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "pranav-singh.vercel.app"
+        }
+      ],
+      "destination": "https://pranav-singh.dev/",
+      "permanent": true
+    },
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "pranav-singh.vercel.app"
+        }
+      ],
+      "destination": "https://pranav-singh.dev/:path",
+      "permanent": true
     }
   ],
   "rewrites": [
