@@ -110,8 +110,8 @@ old sections. The code is `REACT_APP_PREVIEW_CODE` (`frontend/.env.local` and th
 the repo is public, so never write the number in code, docs or commit messages.
 
 Redesign rules (owner + designer feedback): newspaper character, kept light. In: faint paper texture,
-dateline and big masthead, double rules, ruled boxes, section names, count-ups and reveals, one stamp.
-Out: pen cursor, feathers, plane, ticker, opening, extra fonts. Three fonts only: Fraunces headings
+dateline and big masthead, double rules, ruled boxes, section names, count-ups and reveals, one stamp, the paper plane.
+Out: pen cursor, feathers, ticker, opening, extra fonts. Three fonts only: Fraunces headings
 (`font-heading`), Newsreader text (`font-body`), Archivo for labels and buttons (`font-sans-np`). Blue
 sticky nav bar. Games is its own page (`<preview>/games`), opened by the button beside music and dark mode.
 
@@ -133,8 +133,8 @@ sticky nav bar. Games is its own page (`<preview>/games`), opened by the button 
    palette for the Krishna touches: the feather and bansuri are `currentColor` ink, only
    the feather's eye uses `var(--azure)`. Photos in natural colour, no filters.
    The portrait is a background-removed cutout on `.portrait-backdrop`.
-6. **Devotion, kept light**: Krishna appears in the masthead invocation, the portrait
-   feather, the Gita 2.47 strip in Off the Record, the footer hint, and the hidden
+6. **Devotion, kept light**: Krishna appears in the masthead invocation (no feather on the
+   portrait), the Gita 2.47 strip in Off the Record, the footer hint, and the hidden
    "krishna" easter egg. Don't add more sections for it.
 7. **Print**: `.print-only` is `display:none` on screen; `@media print` shows it and
    hides everything but `.print-snapshot`, forcing day vars.

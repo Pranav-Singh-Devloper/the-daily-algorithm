@@ -5,7 +5,6 @@ import { Download, MapPin } from "lucide-react";
 import { PERSON, ABOUT_BODY, HIGHLIGHTS, PROJECTS, slugOf } from "@/data/content";
 import { MaskedLines, Reveal } from "@/components/Reveal";
 import { CountUp } from "@/components/CountUp";
-import PeacockFeather from "@/components/krishna/PeacockFeather";
 import { useIntroReady } from "@/utils/intro";
 import MoreText from "@/components/MoreText";
 
@@ -69,7 +68,6 @@ export default function About() {
                   className="absolute inset-0 w-full h-full object-cover object-top scale-[1.04]"
                   loading="eager"
                 />
-                <PeacockFeather className="absolute top-3 right-2 h-24 sm:h-28 w-auto rotate-[14deg] pointer-events-none text-ink" />
               </div>
               <figcaption className="hidden lg:block font-mono-np text-[9px] uppercase tracking-widest text-ink-soft mt-2">
                 <span className="text-azure">FIG 1.1</span> — The correspondent, photographed for this edition.

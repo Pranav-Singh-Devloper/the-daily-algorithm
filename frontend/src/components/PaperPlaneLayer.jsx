@@ -49,7 +49,7 @@ const OPENING = [
   [0.36, 1180],
 ];
 
-const START_Y = OPENING[0][1];
+const defaultOpening = () => OPENING;
 
 function pForY({ ys, N }, y) {
   if (y <= ys[0]) return 0;
@@ -65,16 +65,16 @@ function pForY({ ys, N }, y) {
   return (lo + (y - ys[lo]) / span) / N;
 }
 
-function buildPath(w, h, vh) {
+function buildPath(w, h, vh, opening) {
   const phone = w < 640;
   const pad = Math.max(24, w * 0.045);
   // Phones: run the path to where the screen's centre can reach, so the plane
   // stays centred right down to the footer.
   const bottom = phone ? h - vh * 0.5 : h - Math.max(220, h * 0.035);
-  const pts = OPENING.map(([fx, y]) => [clamp(fx * w, pad, w - pad), y]);
+  const pts = opening.map(([fx, y]) => [clamp(fx * w, pad, w - pad), y]);
 
   // Organic wander: irregular phase + varying amplitude
-  const startY = OPENING[OPENING.length - 1][1] + 160;
+  const startY = opening[opening.length - 1][1] + 160;
   // Phones get longer, gentler swings (the trail is hidden there anyway)
   const M = Math.max(2, Math.round((bottom - startY) / (phone ? 520 : 300)));
   let phase = 4.2;
@@ -108,7 +108,9 @@ export const Plane = () => (
   </svg>
 );
 
-export default function PaperPlaneLayer() {
+// getOpening(w) returns the opening points for a page whose first screen is laid out differently
+export default function PaperPlaneLayer({ getOpening = defaultOpening }) {
+  const startYRef = useRef(OPENING[0][1]);
   const [dims, setDims] = useState({ w: 0, h: 0, vh: 0 });
   const raf = useRef(0);
   const basePathRef = useRef(null);
@@ -163,8 +165,13 @@ export default function PaperPlaneLayer() {
   const lookupRef = useRef(null);
   const lookupVer = useMotionValue(0);
   const path = useMemo(
-    () => (dims.w > 0 && dims.h > 0 ? buildPath(dims.w, dims.h, dims.vh) : ""),
-    [dims]
+    () => {
+      if (!(dims.w > 0 && dims.h > 0)) return "";
+      const opening = getOpening(dims.w);
+      startYRef.current = opening[0][1];
+      return buildPath(dims.w, dims.h, dims.vh, opening);
+    },
+    [dims, getOpening]
   );
   useEffect(() => {
     const el = basePathRef.current;
@@ -195,7 +202,8 @@ export default function PaperPlaneLayer() {
       const vh = window.innerHeight;
       const t = clamp(sy / (vh * 0.45), 0, 1);
       const e = t * t * (3 - 2 * t);
-      const target = sy + START_Y + (vh / 2 - START_Y) * e;
+      const startY = startYRef.current;
+      const target = sy + startY + (vh / 2 - startY) * e;
       pScroll = pForY(lk, target);
     }
     return Math.max(pScroll, i * 0.015);
@@ -232,7 +240,7 @@ export default function PaperPlaneLayer() {
   // Phone flight: the plane is position:fixed, so the browser keeps it on screen
   // while scrolling; JS places it on the exact path point and heading (no springs,
   // or it slides off its line).
-  const pointY = useMotionValue(START_Y);
+  const pointY = useMotionValue(OPENING[0][1]);
   const phoneY = useTransform([pointY, scrollY], ([py, sy]) => py - sy);
   const phoneX = useMotionValue(0);
   const phoneRot = useMotionValue(0);
