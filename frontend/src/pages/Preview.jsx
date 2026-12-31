@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { isPreviewPath } from "@/utils/preview";
 import PreviewHome from "@/preview/Home";
 import PreviewCase from "@/preview/Case";
+import PreviewGames from "@/preview/Games";
 import { Footer, Header, TabBar } from "@/preview/Shell";
 
 // The redesign, at a private address: unlinked and kept out of search. It has its own
@@ -28,15 +29,17 @@ export default function Preview() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-paper text-ink" id="top">
+    <div className="relative min-h-screen overflow-x-clip bg-paper text-ink" id="top">
+      <div className="paper-texture" aria-hidden="true" />
       <Header key={`h-${home}`} home={home} />
       <Routes>
         <Route index element={<PreviewHome />} />
         <Route path="projects/:slug" element={<PreviewCase />} />
+        <Route path="games" element={<PreviewGames />} />
         <Route path="*" element={<PreviewHome />} />
       </Routes>
       <Footer home={home} />
-      <TabBar key={`t-${home}`} home={home} />
+      <TabBar key={`t-${home}`} home={home} games={/\/games\/?$/.test(pathname)} />
       <Toaster position="bottom-center" mobileOffset={{ bottom: 76 }} />
       <Link
         to="/"

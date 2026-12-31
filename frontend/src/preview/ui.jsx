@@ -1,5 +1,6 @@
 import { PREVIEW_PATH } from "@/utils/preview";
 import { slugOf } from "@/data/content";
+import { Reveal } from "@/components/Reveal";
 
 export const primary =
   "inline-flex items-center justify-center gap-2 bg-azure text-paper border border-azure px-5 py-2.5 font-sans-np font-semibold text-sm hover:bg-ink hover:border-ink transition-colors";
@@ -20,12 +21,17 @@ export const goTo = (id) => (e) => {
   else el.scrollIntoView({ behavior: "smooth" });
 };
 
-export const Section = ({ id, title, children }) => (
-  <section id={id} className="px-4 sm:px-8 py-10 sm:py-14" data-testid={`p-${id}`}>
+// a solid shadow, like a second sheet behind the box
+export const lift = "transition-all duration-300 hover:-translate-y-1 hover:shadow-[8px_8px_0_var(--azure)]";
+
+export const Section = ({ id, kicker, title, children }) => (
+  <section id={id} className="relative z-10 px-4 sm:px-8 py-10 sm:py-14" data-testid={`p-${id}`}>
     <div className="max-w-6xl mx-auto">
-      <h2 className="font-heading font-bold text-[1.7rem] sm:text-4xl leading-tight tracking-tight border-b border-ink pb-3 mb-6 sm:mb-8">
-        {title}
-      </h2>
+      <Reveal className="mb-6 sm:mb-8">
+        <p className="font-sans-np font-semibold text-[13px] text-azure">{kicker}</p>
+        <h2 className="font-heading font-black text-3xl sm:text-5xl leading-tight tracking-tight pb-3 mt-1">{title}</h2>
+        <div className="border-t-2 border-b border-ink h-[5px]" aria-hidden="true" />
+      </Reveal>
       {children}
     </div>
   </section>

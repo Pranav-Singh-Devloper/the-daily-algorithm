@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Info, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 import HelpSheet from "@/components/games/HelpSheet";
@@ -11,6 +11,7 @@ import { sfx } from "@/game/sfx";
 const SIDEWAYS = "(pointer: coarse) and (orientation: landscape) and (max-height: 500px)";
 
 export default function GameShell({ kicker, title, hint, children, testid, slug, onHelp, upright = false }) {
+  const gamesPage = useLocation().state?.gamesPage || "/games";
   const [muted, setMuted] = useState(sfx.isMuted());
   const [helpOpen, setHelpOpen] = useState(false);
   const help = GAME_HELP[slug];
@@ -80,7 +81,7 @@ export default function GameShell({ kicker, title, hint, children, testid, slug,
       <header className="px-4 sm:px-8 pt-3 pb-2">
         <div className="max-w-5xl mx-auto flex items-center justify-between gap-3 border-b-2 border-ink pb-2">
           <Link
-            to="/games"
+            to={gamesPage}
             className="shrink-0 whitespace-nowrap font-kicker font-bold uppercase tracking-[0.22em] text-[10px] sm:text-xs hover:text-azure transition-colors"
             data-testid="game-back-link"
             aria-label="Back to the Arcade"

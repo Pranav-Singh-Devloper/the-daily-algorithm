@@ -1,31 +1,43 @@
+import { Link } from "react-router-dom";
 import { Briefcase, Code2, Gamepad2, Home, Mail } from "lucide-react";
 import { PERSON } from "@/data/content";
 import { PREVIEW_PATH } from "@/utils/preview";
 import useScrollSpy from "@/hooks/useScrollSpy";
 import AmbientAudio from "@/components/AmbientAudio";
 import ThemeToggle from "@/components/ThemeToggle";
-import { SECTIONS } from "./copy";
+import { TODAY_LINE } from "@/utils/date";
+import { SECTIONS, calm } from "./copy";
 import { goTo, small } from "./ui";
+
+export const GAMES_PATH = `${PREVIEW_PATH}/games`;
 
 const IDS = SECTIONS.map((s) => s.id);
 const TABS = SECTIONS.filter((s) => s.tab);
-const ICONS = { about: Home, experience: Briefcase, projects: Code2, games: Gamepad2, contact: Mail };
+const ICONS = { about: Home, experience: Briefcase, projects: Code2, contact: Mail };
 const href = (id) => `${PREVIEW_PATH}#${id}`;
 
 export function Header({ home }) {
   const active = useScrollSpy(IDS);
   return (
     <>
-      <header className="px-4 sm:px-8 py-3 md:py-5 max-md:border-b border-ink print:hidden">
-        <a
-          href={href("about")}
-          onClick={goTo("about")}
-          className="block w-fit md:mx-auto font-heading font-bold tracking-tight leading-none text-xl md:text-4xl"
-        >
-          The Daily Algorithm
-        </a>
+      <header className="relative z-10 px-4 sm:px-8 pt-3 pb-4 md:pb-6 print:hidden">
+        <div className="max-w-6xl mx-auto">
+          <div className="hidden md:grid grid-cols-3 border-b border-ink pb-2 font-sans-np text-[13px] text-ink-soft">
+            <span>Vol. 1, No. 1</span>
+            <span className="text-center">{calm(TODAY_LINE)}</span>
+            <span className="text-right">{PERSON.location}</span>
+          </div>
+          <a
+            href={href("about")}
+            onClick={goTo("about")}
+            className="block w-fit md:mx-auto md:mt-5 font-heading font-black uppercase tracking-tight leading-none text-[1.35rem] md:text-6xl lg:text-7xl xl:text-[5.25rem]"
+          >
+            The Daily Algorithm
+          </a>
+          <p className={`${small} md:hidden mt-1`}>{calm(TODAY_LINE)}</p>
+        </div>
       </header>
-      <nav aria-label="Sections" className="hidden md:block sticky top-0 z-40 bg-azure text-paper px-2 lg:px-8 print:hidden" data-testid="p-nav">
+      <nav aria-label="Sections" className="hidden md:block sticky top-0 z-40 border-y-2 border-ink bg-azure text-paper px-2 lg:px-8 print:hidden" data-testid="p-nav">
         <div className="max-w-6xl mx-auto flex justify-between">
           {SECTIONS.map((s) => {
             const on = home && active === s.id;
@@ -50,7 +62,7 @@ export function Header({ home }) {
   );
 }
 
-export function TabBar({ home }) {
+export function TabBar({ home, games }) {
   const active = useScrollSpy(IDS);
   return (
     <nav
@@ -69,10 +81,18 @@ export function TabBar({ home }) {
             className={`flex flex-col items-center gap-0.5 py-2 font-sans-np font-medium text-[11px] ${on ? "text-azure" : "text-ink-soft"}`}
           >
             <Icon size={20} strokeWidth={1.8} />
-            {t.id === "games" ? t.name : t.label}
+            {t.label}
           </a>
         );
       })}
+      <Link
+        to={GAMES_PATH}
+        aria-current={games ? "page" : undefined}
+        className={`flex flex-col items-center gap-0.5 py-2 font-sans-np font-medium text-[11px] ${games ? "text-azure" : "text-ink-soft"}`}
+      >
+        <Gamepad2 size={20} strokeWidth={1.8} />
+        Games
+      </Link>
     </nav>
   );
 }
@@ -89,10 +109,10 @@ const ELSEWHERE = [
 
 export function Footer({ home }) {
   return (
-    <footer className="px-4 sm:px-8 pt-6 pb-24 md:pb-10 print:hidden" data-testid="p-footer">
-      <div className="max-w-6xl mx-auto border-t border-ink pt-6 grid grid-cols-1 md:grid-cols-[1fr_auto_auto] gap-x-14 lg:gap-x-20 gap-y-7">
+    <footer className="relative z-10 px-4 sm:px-8 pt-6 pb-24 md:pb-10 print:hidden" data-testid="p-footer">
+      <div className="max-w-6xl mx-auto border-t-4 border-double border-ink pt-6 grid grid-cols-1 md:grid-cols-[1fr_auto_auto] gap-x-14 lg:gap-x-20 gap-y-7">
         <div>
-          <p className="font-heading font-bold text-2xl leading-tight">The Daily Algorithm</p>
+          <p className="font-heading font-black uppercase tracking-tight text-2xl leading-tight">The Daily Algorithm</p>
           <p className={`${small} mt-1`}>© 2026 {PERSON.name}</p>
         </div>
         <nav aria-label="Profiles" className="grid grid-cols-2 gap-x-10 gap-y-2 justify-start">
@@ -107,7 +127,15 @@ export function Footer({ home }) {
             {home ? "Back to top" : "Back to home"}
           </a>
           {/* Wide screens have a margin to hold these; everywhere else they sit in the footer */}
-          <div className="flex gap-2 xl:fixed xl:bottom-5 xl:right-3 xl:flex-col xl:z-40" data-testid="controls">
+          <div className="flex flex-wrap gap-2 xl:fixed xl:bottom-5 xl:right-1.5 xl:w-[52px] xl:flex-col xl:z-40" data-testid="controls">
+            <Link
+              to={GAMES_PATH}
+              data-testid="games-button"
+              className="h-10 xl:h-[52px] px-3 xl:px-0 inline-flex xl:flex-col items-center justify-center gap-2 xl:gap-0.5 bg-azure text-paper border border-azure font-sans-np font-semibold text-[13px] xl:text-[11px] hover:bg-ink hover:border-ink transition-colors"
+            >
+              <Gamepad2 size={18} aria-hidden="true" />
+              Games
+            </Link>
             <AmbientAudio plain />
             <ThemeToggle plain />
           </div>

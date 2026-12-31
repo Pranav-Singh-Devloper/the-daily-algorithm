@@ -109,10 +109,11 @@ public components, so `/` stays unchanged until the owner approves. Then `src/pr
 old sections. The code is `REACT_APP_PREVIEW_CODE` (`frontend/.env.local` and the Vercel project env);
 the repo is public, so never write the number in code, docs or commit messages.
 
-Redesign rules (owner + designer feedback): no decoration (no textures, plane, pen cursor, stamps,
-feathers, ticker, reveals, count-ups); three fonts only: Fraunces headings (`font-heading`), Newsreader
-text (`font-body`), Archivo for labels and buttons (`font-sans-np`); blue sticky nav bar; music and
-dark mode at the bottom; Games gets its own highlighted section.
+Redesign rules (owner + designer feedback): newspaper character, kept light. In: faint paper texture,
+dateline and big masthead, double rules, ruled boxes, section names, count-ups and reveals, one stamp.
+Out: pen cursor, feathers, plane, ticker, opening, extra fonts. Three fonts only: Fraunces headings
+(`font-heading`), Newsreader text (`font-body`), Archivo for labels and buttons (`font-sans-np`). Blue
+sticky nav bar. Games is its own page (`<preview>/games`), opened by the button beside music and dark mode.
 
 ## Non-obvious engineering rules
 

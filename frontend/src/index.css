@@ -354,7 +354,18 @@ html.preview .font-mono-np,
 html.preview [data-sonner-toaster] {
   font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
 }
+/* the same paper, still and fainter, so it reads as stock rather than as a stain */
+html.preview .paper-texture {
+  transform: none;
+  opacity: 0.45;
+}
+html.preview.night .paper-texture {
+  opacity: 0.2;
+}
 @media print {
+  html.preview .paper-texture {
+    display: none;
+  }
   /* the preview has no one-page sheet, so it prints as it looks */
   html.preview body * {
     visibility: visible;

@@ -58,7 +58,7 @@ export default function Contact() {
   };
 
   return (
-    <Section id="contact" title="Contact">
+    <Section id="contact" kicker="Letters" title="Contact">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-14 gap-y-8">
         <dl className="divide-y divide-rule-light self-start">
           {LINKS.map((l) => (
@@ -87,7 +87,7 @@ export default function Contact() {
           <form
             onSubmit={onSubmit}
             onFocus={() => { if (!started.current) started.current = Date.now(); }}
-            className="relative space-y-4"
+            className="relative space-y-4 border-2 border-ink bg-card p-4 sm:p-7 transition-shadow duration-300 hover:shadow-[8px_8px_0_var(--azure)]"
             aria-label={`Message ${PERSON.name}`}
           >
             <label className="absolute -left-[9999px] w-px h-px overflow-hidden" aria-hidden="true">

@@ -10,7 +10,6 @@ export const SECTIONS = [
   { id: "open-source", name: "The Wire", label: "Open source" },
   { id: "skills", name: "Almanac", label: "Skills" },
   { id: "achievements", name: "Honours", label: "Achievements" },
-  { id: "games", name: "Games", label: "Play", tab: true },
   { id: "contact", name: "Letters", label: "Contact", tab: true },
 ];
 

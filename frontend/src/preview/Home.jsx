@@ -1,26 +1,34 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import { Download } from "lucide-react";
-import { PERSON, HIGHLIGHTS, EXPERIENCES, PROJECTS, OPEN_SOURCE, SKILLS, OFF_THE_RECORD, LIFE_PHOTOS, GAMES } from "@/data/content";
+import { PERSON, HIGHLIGHTS, EXPERIENCES, PROJECTS, OPEN_SOURCE, SKILLS, OFF_THE_RECORD, LIFE_PHOTOS, SHLOKA } from "@/data/content";
 import PhoneFold from "@/components/PhoneFold";
-import { GAME_ART } from "@/pages/Games";
-import { GAME_LINES, HONOURS, calm } from "./copy";
-import { Links, Section, Text, caseUrl, goTo, primary, secondary, small, textLink } from "./ui";
+import { CountUp } from "@/components/CountUp";
+import { Reveal } from "@/components/Reveal";
+import { HONOURS, calm } from "./copy";
+import { Links, Section, Text, caseUrl, goTo, lift, primary, secondary, small, textLink } from "./ui";
 import Contact from "./Contact";
 
 const Hero = () => (
-  <section id="about" className="px-4 sm:px-8 pt-6 sm:pt-12 pb-6" data-testid="p-about">
+  <section id="about" className="relative z-10 px-4 sm:px-8 pt-6 sm:pt-12 pb-6" data-testid="p-about">
     <div className="max-w-6xl mx-auto">
       <div className="grid grid-cols-[1fr_38%] md:grid-cols-[1fr_260px] lg:grid-cols-[1fr_300px] gap-x-5 lg:gap-x-16 gap-y-5">
         <div className="self-end">
-          <h1 className="font-heading font-bold tracking-tight leading-[1] text-[2.6rem] sm:text-6xl lg:text-7xl">{PERSON.name}</h1>
-          <p className="font-heading font-semibold leading-snug text-azure text-lg sm:text-2xl lg:text-3xl mt-3">{PERSON.tagline}</p>
+          <Reveal>
+            <h1 className="font-heading font-black tracking-tight leading-[0.98] text-[2.7rem] sm:text-7xl lg:text-[5.5rem]">
+              {PERSON.name.split(" ").map((w) => <span key={w} className="block">{w} </span>)}
+            </h1>
+          </Reveal>
+          <p className="font-heading font-semibold italic leading-snug text-azure text-lg sm:text-2xl lg:text-3xl mt-4 lg:mt-6">{PERSON.tagline}</p>
         </div>
-        <img
-          src={PERSON.portrait}
-          alt={`Portrait of ${PERSON.name}`}
-          className="portrait-backdrop md:row-span-2 w-full aspect-[3/4] object-cover object-top"
-        />
+        <figure className="md:row-span-2">
+          <img
+            src={PERSON.portrait}
+            alt={`Portrait of ${PERSON.name}`}
+            className="portrait-backdrop w-full aspect-[3/4] object-cover object-top border border-ink md:shadow-[10px_10px_0_var(--azure)]"
+          />
+        </figure>
         <div className="max-md:col-span-2">
           <p className="font-body text-lg sm:text-xl leading-relaxed max-w-2xl">{PERSON.summary}</p>
           <p className={`${small} leading-relaxed mt-3`}>
@@ -43,11 +51,11 @@ const Hero = () => (
           </div>
         </div>
       </div>
-      <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 lg:gap-x-10 gap-y-6 border-t border-ink mt-8 sm:mt-10 pt-6">
+      <dl className="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-ink bg-card mt-8 sm:mt-12">
         {HIGHLIGHTS.map((h) => (
-          <div key={h.value} className="flex flex-col-reverse justify-end">
+          <div key={h.value} className="flex flex-col-reverse justify-end p-4 sm:p-5 border-r border-b border-ink">
             <dt className="font-body text-[15px] leading-snug mt-1.5">{h.label}</dt>
-            <dd className="font-heading font-bold text-4xl leading-none">{h.value}</dd>
+            <dd className="font-heading font-black text-4xl sm:text-5xl leading-none text-azure"><CountUp value={h.value} /></dd>
           </div>
         ))}
       </dl>
@@ -56,25 +64,22 @@ const Hero = () => (
 );
 
 const Experience = () => (
-  <Section id="experience" title="Experience">
-    <div className="divide-y divide-rule-light">
+  <Section id="experience" kicker="Dispatches" title="Experience">
+    <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-ink">
       {EXPERIENCES.map((x) => (
-        <article key={x.role + x.org} className="py-4 sm:py-6 first:pt-0 last:pb-0 md:grid md:grid-cols-[220px_1fr] md:gap-x-8">
-          <p className={`${small} leading-relaxed max-md:mb-1`}>
-            {calm(x.period)}
-            <span className="md:hidden"> · </span>
-            <br className="max-md:hidden" />
-            {calm(x.location)}
+        <article key={x.role + x.org} className={`bg-card border-r border-b border-ink p-4 sm:p-7 ${lift}`}>
+          <p className="font-sans-np text-[13px] text-ink-soft mb-1.5">
+            <span className="font-semibold text-azure">{calm(x.period)}</span> · {calm(x.location)}
           </p>
           <PhoneFold
             head={
               <>
                 <span className="block font-heading font-bold text-xl sm:text-2xl leading-snug">{x.role}</span>
-                <span className="block font-body text-base text-ink-soft">{x.org}</span>
+                <span className="block font-body text-base italic text-ink-soft">{x.org}</span>
               </>
             }
           >
-            <Text className="text-base sm:text-[17px] mt-2 max-w-3xl">{x.summary}</Text>
+            <Text className="text-base mt-3">{x.summary}</Text>
           </PhoneFold>
         </article>
       ))}
@@ -85,17 +90,17 @@ const Experience = () => (
 const Project = ({ p, lead }) => {
   const [name, sub] = p.title.split(": ");
   return (
-    <article className={lead ? "md:col-span-2 md:grid md:grid-cols-2 md:gap-x-10" : ""}>
+    <article className={lead ? "md:col-span-2 md:grid md:grid-cols-2 md:gap-x-10 border-b border-ink pb-10" : ""}>
       <Link to={caseUrl(p)} tabIndex={-1} aria-hidden="true">
-        <img src={p.image} alt="" loading="lazy" className="w-full aspect-[16/9] object-cover border border-rule-light" />
+        <img src={p.image} alt="" loading="lazy" className={`w-full aspect-[16/9] object-cover border border-ink ${lift}`} />
       </Link>
       <div className={`mt-3 ${lead ? "md:mt-0 self-center" : ""}`}>
         <h3 className={`font-heading font-bold leading-tight text-2xl ${lead ? "lg:text-3xl" : ""}`}>
           <Link to={caseUrl(p)} className="hover:text-azure transition-colors">{name}</Link>
         </h3>
-        <p className="font-body text-base text-ink-soft">{sub}</p>
+        <p className="font-body italic text-[17px] text-ink-soft">{sub}</p>
         <Text className={`text-base mt-2 ${lead ? "" : "line-clamp-4"} max-sm:line-clamp-3`}>{p.summary}</Text>
-        <p className="font-sans-np font-semibold text-[13px] leading-snug mt-3">{p.metrics}</p>
+        <p className="font-sans-np font-semibold text-[13px] leading-snug text-azure border-t border-ink pt-3 mt-4">{p.metrics}</p>
         <p className={`${small} leading-snug mt-1`}>{p.tags.join(" · ")}</p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-3">
           <Link to={caseUrl(p)} className={`${textLink} !text-azure !font-semibold`}>Case study</Link>
@@ -107,7 +112,7 @@ const Project = ({ p, lead }) => {
 };
 
 const Projects = () => (
-  <Section id="projects" title="Projects">
+  <Section id="projects" kicker="Features" title="Projects">
     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10 sm:gap-y-12">
       {PROJECTS.map((p, i) => <Project key={p.title} p={p} lead={i === 0} />)}
     </div>
@@ -120,8 +125,8 @@ function OpenSource() {
   const merged = OPEN_SOURCE.prs.filter((p) => p[3] === "merged");
   const review = OPEN_SOURCE.prs.filter((p) => p[3] !== "merged");
   const list = (title, rows, limit) => (
-    <div className={!limit && !all ? "max-md:hidden" : ""}>
-      <h3 className="font-heading font-bold text-xl mb-2">{title} ({rows.length})</h3>
+    <div className={`p-4 sm:p-6 ${limit ? "" : "max-md:border-t max-md:border-ink"} ${!limit && !all ? "max-md:hidden" : ""}`}>
+      <h3 className="font-heading font-bold text-xl mb-2">{title} <span className="text-azure">{rows.length}</span></h3>
       <ul className="divide-y divide-rule-light">
         {rows.map(([repo, stars, what, , url], i) => (
           <li key={url} className={limit && !all && i >= limit ? "max-md:hidden" : ""}>
@@ -135,8 +140,8 @@ function OpenSource() {
     </div>
   );
   return (
-    <Section id="open-source" title="Open source">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
+    <Section id="open-source" kicker="The Wire" title="Open source">
+      <div className="grid grid-cols-1 md:grid-cols-2 md:divide-x divide-ink border-2 border-ink bg-card">
         {list("Merged", merged, PHONE_ROWS)}
         {list("In review", review)}
       </div>
@@ -150,13 +155,13 @@ function OpenSource() {
 }
 
 const Skills = () => (
-  <Section id="skills" title="Skills">
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-6">
+  <Section id="skills" kicker="Almanac" title="Skills">
+    <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-ink border border-ink bg-card">
       {SKILLS.map((c) => (
-        <div key={c.category}>
-          <h3 className="font-heading font-bold text-xl mb-2">{c.category}</h3>
+        <div key={c.category} className="p-4 sm:p-6">
+          <h3 className="font-heading font-bold text-xl border-b border-ink pb-2 mb-3">{c.category}</h3>
           <ul className="font-body text-base leading-relaxed max-md:grid max-md:grid-cols-2 max-md:gap-x-4 max-md:text-[15px] max-md:leading-snug max-md:gap-y-1.5">
-            {c.skills.map((s) => <li key={s}>{s}</li>)}
+            {c.skills.map((s) => <li key={s} className="flex items-start"><span className="tickbox mt-[0.35em]" aria-hidden="true" />{s}</li>)}
           </ul>
         </div>
       ))}
@@ -164,11 +169,14 @@ const Skills = () => (
   </Section>
 );
 
-const Pairs = ({ items }) => (
+const Pairs = ({ items, numbered }) => (
   <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5 sm:gap-y-7">
-    {items.map(([title, detail]) => (
+    {items.map(([title, detail], i) => (
       <li key={title}>
-        <h3 className="font-heading font-bold text-lg sm:text-xl leading-snug">{title}</h3>
+        <h3 className="font-heading font-bold text-lg sm:text-xl leading-snug">
+          {numbered && <span className="text-azure">{i + 1}. </span>}
+          {title}
+        </h3>
         <p className="font-body text-base leading-relaxed text-ink-soft mt-1">{detail}</p>
       </li>
     ))}
@@ -176,53 +184,43 @@ const Pairs = ({ items }) => (
 );
 
 const Achievements = () => (
-  <Section id="achievements" title="Achievements">
-    <Pairs items={HONOURS} />
+  <Section id="achievements" kicker="Honours" title="Achievements">
+    <div className="relative border-[3px] border-ink bg-card p-1.5">
+      <motion.p
+        initial={{ scale: 2.2, opacity: 0, rotate: -24 }}
+        whileInView={{ scale: 1, opacity: 1, rotate: -9 }}
+        viewport={{ once: true, amount: 1 }}
+        transition={{ type: "spring", stiffness: 330, damping: 18 }}
+        className="absolute -top-6 right-3 sm:-right-4 z-10 border-[3px] border-azure bg-paper text-azure px-3 sm:px-4 py-1.5 font-heading font-black uppercase text-base sm:text-xl leading-none pointer-events-none select-none"
+        aria-hidden="true"
+      >
+        Approved
+      </motion.p>
+      <div className="border border-ink px-4 sm:px-8 py-6 sm:py-8">
+        <Pairs items={HONOURS} numbered />
+      </div>
+    </div>
   </Section>
 );
 
 const Life = () => (
-  <Section id="life" title="Outside work">
+  <Section id="life" kicker="Weekend Supplement" title="Outside work">
     <div className="grid grid-cols-1 lg:grid-cols-[400px_1fr] gap-x-10 gap-y-6">
       <div className="grid grid-cols-2 gap-4 self-start">
         {LIFE_PHOTOS.map(([src, caption, alt]) => (
           <figure key={src}>
-            <img src={src} alt={alt} loading="lazy" className="w-full aspect-[4/5] object-cover" />
+            <img src={src} alt={alt} loading="lazy" className="w-full aspect-[4/5] object-cover border border-ink" />
             <figcaption className={`${small} leading-snug mt-2`}>{caption}</figcaption>
           </figure>
         ))}
       </div>
       <Pairs items={OFF_THE_RECORD} />
     </div>
+    <blockquote className="border-y border-ink mt-8 sm:mt-10 py-6 text-center">
+      <p className="font-heading font-semibold italic text-lg sm:text-2xl leading-snug max-w-3xl mx-auto">“{SHLOKA.translation}”</p>
+      <cite className="block not-italic font-sans-np text-[13px] text-ink-soft mt-3">{SHLOKA.source}</cite>
+    </blockquote>
   </Section>
-);
-
-const Games = () => (
-  <section id="games" className="bg-azure px-4 sm:px-8 py-10 sm:py-14 my-6" data-testid="p-games">
-    <div className="max-w-6xl mx-auto">
-      <h2 className="font-heading font-bold text-[1.7rem] sm:text-4xl leading-tight tracking-tight text-paper">Games</h2>
-      <p className="font-body text-lg text-paper mt-1 mb-6">Three small games I made. Each takes about a minute.</p>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
-        {GAMES.map((g) => {
-          const Art = GAME_ART[g.slug];
-          return (
-            <Link
-              key={g.slug}
-              to={`/games/${g.slug}`}
-              className="group bg-card text-ink p-4 sm:p-5 max-md:grid max-md:grid-cols-[104px_1fr] max-md:gap-x-4 max-md:items-center flex flex-col"
-            >
-              <span className="block md:h-36"><Art /></span>
-              <span className="md:mt-4 flex flex-col items-start flex-1">
-                <span className="font-heading font-bold text-xl sm:text-2xl leading-snug group-hover:text-azure transition-colors">{g.title}</span>
-                <span className="font-body text-base leading-snug mt-1 mb-3">{GAME_LINES[g.slug]}</span>
-                <span className={`${primary} mt-auto !px-5 !py-2`}>Play</span>
-              </span>
-            </Link>
-          );
-        })}
-      </div>
-    </div>
-  </section>
 );
 
 export default function PreviewHome() {
@@ -235,7 +233,6 @@ export default function PreviewHome() {
       <Skills />
       <Achievements />
       <Life />
-      <Games />
       <Contact />
     </main>
   );
