@@ -140,7 +140,7 @@ frontend/src/
    body) is used for experiences, skill categories, honours, Off the Record items and the
    contact form; `MoreText` clamps the About lede; Projects renders a separate phone list
    (`projects-phone`) and hides the newspaper layout below sm; the Wire shows 3 merged PRs
-   then "Show all"; justified text and the plane's flight line are desktop-only. When you
+   then "Show all"; justified text and the plane's flight line are desktop-only. On phones the plane itself is `position: fixed` at the screen centre (raw scroll, not the spring), always in front, faded, not tappable. When you
    add a section, keep the phone version to headings + one tap. Desktop must not change.
 13. **Games on phones**: all three are touch games (tap, or hold & drag). Lost & Found lifts
    the flute 44px above a touch so the thumb doesn't hide it; game fields block long-press

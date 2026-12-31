@@ -2,6 +2,12 @@
 
 All notable changes, newest first.
 
+## v30 — Phone paper plane stays centred
+
+- Phones: the background plane is now `position: fixed` and its height on screen is set from the raw scroll, so it holds the screen's vertical centre even through fast flings and down to the footer. (The old 0.72 scale sat on a 0×0 wrapper and shrank the whole path, so the plane crept up the screen.)
+- Sideways drift and heading are sprung; phone swings are longer and gentler (520px per swing, narrower).
+- On phones the plane stays in front of the cards as a light watermark and is no longer tappable, so it can't steal taps from links. Desktop unchanged.
+
 ## v29 — 2026-12-30
 - A real contact form: letters POST to a Vercel function (`api/letter.js`) that emails
   them through Resend with Reply-To set to the sender. Field checks, a hidden honeypot,

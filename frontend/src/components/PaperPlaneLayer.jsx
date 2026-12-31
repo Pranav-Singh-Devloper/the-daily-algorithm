@@ -65,19 +65,23 @@ function pForY({ ys, N }, y) {
   return (lo + (y - ys[lo]) / span) / N;
 }
 
-function buildPath(w, h) {
+function buildPath(w, h, vh) {
+  const phone = w < 640;
   const pad = Math.max(24, w * 0.045);
-  const bottom = h - Math.max(220, h * 0.035);
+  // Phones: run the path to where the screen's centre can reach, so the plane
+  // stays centred right down to the footer.
+  const bottom = phone ? h - vh * 0.5 : h - Math.max(220, h * 0.035);
   const pts = OPENING.map(([fx, y]) => [clamp(fx * w, pad, w - pad), y]);
 
   // Organic wander: irregular phase + varying amplitude
   const startY = OPENING[OPENING.length - 1][1] + 160;
-  const M = Math.max(2, Math.round((bottom - startY) / 300));
+  // Phones get longer, gentler swings (the trail is hidden there anyway)
+  const M = Math.max(2, Math.round((bottom - startY) / (phone ? 520 : 300)));
   let phase = 4.2;
   for (let i = 1; i <= M; i++) {
     const y = startY + (i / M) * (bottom - startY);
     phase += 1.15 + 0.65 * Math.sin(i * 2.31 + 0.8);
-    const amp = w * (0.29 + 0.085 * Math.sin(i * 1.27 + 1.2));
+    const amp = w * (phone ? 0.24 + 0.06 * Math.sin(i * 1.27 + 1.2) : 0.29 + 0.085 * Math.sin(i * 1.27 + 1.2));
     pts.push([clamp(w / 2 + amp * Math.sin(phase), pad, w - pad), y]);
   }
   return smoothPath(pts);
@@ -105,7 +109,7 @@ export const Plane = () => (
 );
 
 export default function PaperPlaneLayer() {
-  const [dims, setDims] = useState({ w: 0, h: 0 });
+  const [dims, setDims] = useState({ w: 0, h: 0, vh: 0 });
   const raf = useRef(0);
   const basePathRef = useRef(null);
   const [burst, setBurst] = useState(0);
@@ -117,6 +121,7 @@ export default function PaperPlaneLayer() {
         setDims({
           w: document.documentElement.clientWidth,
           h: document.documentElement.scrollHeight,
+          vh: window.innerHeight,
         });
       });
     };
@@ -158,7 +163,7 @@ export default function PaperPlaneLayer() {
   const lookupRef = useRef(null);
   const lookupVer = useMotionValue(0);
   const path = useMemo(
-    () => (dims.w > 0 && dims.h > 0 ? buildPath(dims.w, dims.h) : ""),
+    () => (dims.w > 0 && dims.h > 0 ? buildPath(dims.w, dims.h, dims.vh) : ""),
     [dims]
   );
   useEffect(() => {
@@ -178,7 +183,12 @@ export default function PaperPlaneLayer() {
 
   // At rest the plane sits top-left; as you scroll it glides to the vertical
   // centre of the screen and stays there, flying along the path as the page moves.
-  const effP = useTransform([smoothY, introP, lookupVer], ([sy, i]) => {
+  // Phones read the raw scroll: momentum scrolling outruns the spring and the
+  // plane would drift off centre.
+  const phoneRef = useRef(false);
+  phoneRef.current = dims.w > 0 && dims.w < 640;
+  const effP = useTransform([smoothY, scrollY, introP, lookupVer], ([ss, rs, i]) => {
+    const sy = phoneRef.current ? rs : ss;
     const lk = lookupRef.current;
     let pScroll = 0;
     if (lk) {
@@ -220,6 +230,15 @@ export default function PaperPlaneLayer() {
     ];
     return () => ctl.forEach((c) => c.stop());
   }, [idleX, idleY, idleRot, idleBank]);
+  // Phone flight: the plane is position:fixed, so the browser keeps it on screen
+  // while scrolling; JS only sets its height on screen (exact) and its x / heading
+  // (sprung, so a fast flick glides instead of whipping side to side).
+  const pointY = useMotionValue(START_Y);
+  const phoneY = useTransform([pointY, scrollY], ([py, sy]) => py - sy);
+  const rawX = useMotionValue(0);
+  const rawRot = useMotionValue(0);
+  const phoneX = useSpring(rawX, { stiffness: 70, damping: 18, mass: 0.8 });
+  const phoneRot = useSpring(rawRot, { stiffness: 80, damping: 20 });
   const filter = useMotionTemplate`blur(${blurPx}px) drop-shadow(0 ${shY}px ${shB}px rgba(18,18,18,0.3))`;
 
   useMotionValueEvent(effP, "change", (p) => {
@@ -237,6 +256,9 @@ export default function PaperPlaneLayer() {
     while (dA > Math.PI) dA -= 2 * Math.PI;
     while (dA < -Math.PI) dA += 2 * Math.PI;
     const curv = dA / (2 * e);
+    pointY.set(pa.y);
+    rawX.set(pa.x);
+    rawRot.set((Math.atan2(pb.y - pc.y, pb.x - pc.x) * 180) / Math.PI);
     bank.set(clamp(curv * 4200, -60, 60));
     const dx = pa.x - pc.x;
     const dy = pa.y - pc.y;
@@ -244,7 +266,9 @@ export default function PaperPlaneLayer() {
     yaw.set((dx / sp) * -26);
     const d = 0.5 + 0.5 * Math.sin(p * Math.PI * 3.2 + 0.8);
     scale.set(0.7 + d * 0.55);
-    opacity.set(0.45 + d * 0.55);
+    // Phones: the plane stays in front of the (mostly opaque) cards, so instead of
+    // ducking behind them it fades back to a light watermark over the text.
+    opacity.set(phoneRef.current ? 0.32 + d * 0.48 : 0.45 + d * 0.55);
     blurPx.set((1 - d) * 2.2);
     shY.set(2 + d * 5);
     shB.set(3 + d * 7);
@@ -269,64 +293,9 @@ export default function PaperPlaneLayer() {
   };
 
   if (!path) return null;
-  const planeScale = dims.w < 640 ? 0.72 : 1;
+  const phone = dims.w < 640;
 
-  return (
-    <div
-      aria-hidden="true"
-      className="absolute top-0 left-0 w-full pointer-events-none"
-      style={{ height: dims.h }}
-      data-testid="paper-plane-layer"
-    >
-      <svg
-        width={dims.w}
-        height={dims.h}
-        className="absolute top-0 left-0 z-[5]"
-        viewBox={`0 0 ${dims.w} ${dims.h}`}
-        fill="none"
-      >
-        <path
-          ref={basePathRef}
-          d={path}
-          stroke="var(--ink)"
-          className="np-trail-base"
-          strokeWidth="1.4"
-          strokeDasharray="2 9"
-          strokeLinecap="round"
-        />
-        <motion.path
-          d={path}
-          stroke="var(--ink)"
-          className="np-trail"
-          strokeWidth="1.7"
-          strokeLinecap="round"
-          style={{ pathLength: trailLength }}
-        />
-      </svg>
-
-      <div
-        className="absolute top-0 left-0"
-        style={{ transform: `scale(${planeScale})`, transformOrigin: "50% 50%", zIndex: zIdx }}
-      >
-        <motion.div
-          data-testid="paper-plane"
-          onClick={barrelRoll}
-          role="button"
-          aria-label="Paper plane — tap for a barrel roll"
-          title="Tap me!"
-          style={{
-            offsetPath: `path("${path}")`,
-            offsetDistance,
-            offsetRotate: "auto",
-            offsetAnchor: "center",
-            position: "absolute",
-            top: 0,
-            left: 0,
-            perspective: 700,
-            pointerEvents: "auto",
-            cursor: "pointer",
-          }}
-        >
+  const planeBody = (
           <motion.div
             className="relative"
             style={{
@@ -362,8 +331,87 @@ export default function PaperPlaneLayer() {
             )}
             <Plane />
           </motion.div>
+  );
+
+  return (
+    <div
+      aria-hidden="true"
+      className="absolute top-0 left-0 w-full pointer-events-none"
+      style={{ height: dims.h }}
+      data-testid="paper-plane-layer"
+    >
+      <svg
+        width={dims.w}
+        height={dims.h}
+        className="absolute top-0 left-0 z-[5]"
+        viewBox={`0 0 ${dims.w} ${dims.h}`}
+        fill="none"
+      >
+        <path
+          ref={basePathRef}
+          d={path}
+          stroke="var(--ink)"
+          className="np-trail-base"
+          strokeWidth="1.4"
+          strokeDasharray="2 9"
+          strokeLinecap="round"
+        />
+        <motion.path
+          d={path}
+          stroke="var(--ink)"
+          className="np-trail"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          style={{ pathLength: trailLength }}
+        />
+      </svg>
+
+      {phone ? (
+        <motion.div
+          className="fixed top-0 left-0"
+          style={{ zIndex: 50, x: phoneX, y: phoneY }}
+        >
+          {/* not tappable on phones: it sits over the copy and would steal taps */}
+          <motion.div
+            data-testid="paper-plane"
+            style={{
+              position: "absolute",
+              left: -36,
+              top: -32,
+              rotate: phoneRot,
+              scale: 0.72,
+              perspective: 700,
+              pointerEvents: "none",
+            }}
+          >
+            {planeBody}
+          </motion.div>
         </motion.div>
-      </div>
+      ) : (
+        <div className="absolute top-0 left-0" style={{ zIndex: zIdx }}>
+          <motion.div
+            data-testid="paper-plane"
+            onClick={barrelRoll}
+            role="button"
+            aria-label="Paper plane — tap for a barrel roll"
+            title="Tap me!"
+            style={{
+              offsetPath: `path("${path}")`,
+              offsetDistance,
+              offsetRotate: "auto",
+              offsetAnchor: "center",
+              position: "absolute",
+              top: 0,
+              left: 0,
+              perspective: 700,
+              pointerEvents: "auto",
+              cursor: "pointer",
+            }}
+          >
+            {planeBody}
+          </motion.div>
+        </div>
+      )}
     </div>
   );
 }
