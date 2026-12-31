@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ plain = false }) {
   const [night, setNight] = useState(false);
 
   useEffect(() => {
@@ -17,6 +17,16 @@ export default function ThemeToggle() {
     document.documentElement.classList.toggle("night", next);
     localStorage.setItem("edition", next ? "night" : "day");
   };
+
+  if (plain) {
+    const label = night ? "Light mode" : "Dark mode";
+    return (
+      <button type="button" onClick={toggle} data-testid="theme-toggle" title={label} aria-label={label} className="h-10 min-w-10 px-2.5 inline-flex items-center justify-center gap-2 bg-paper border border-ink font-sans-np font-medium text-[13px] hover:bg-ink hover:text-paper transition-colors">
+        {night ? <Sun size={16} /> : <Moon size={16} />}
+        <span className="xl:hidden">{label}</span>
+      </button>
+    );
+  }
 
   return (
     <button

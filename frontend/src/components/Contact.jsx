@@ -5,7 +5,7 @@ import { PERSON } from "@/data/content";
 import { MaskedLines, Reveal, SectionHeading } from "@/components/Reveal";
 import PhoneFold from "@/components/PhoneFold";
 
-const LINKS = [
+export const LINKS = [
   { label: "Email", value: PERSON.email, href: `mailto:${PERSON.email}`, id: "email-link" },
   { label: "Telegram", value: PERSON.phone, href: `tel:${PERSON.phone.replace(/\s/g, "")}`, id: "phone-link" },
   { label: "GitHub", value: "github.com/Pranav-Singh-Devloper", href: PERSON.github, id: "github-profile-link" },
@@ -16,14 +16,14 @@ const LINKS = [
 ];
 
 // The fallback: the letter opens in the visitor's own mail app, addressed and filled in.
-const mailtoLetter = ({ name, email, subject, body }) => {
+export const mailtoLetter = ({ name, email, subject, body }) => {
   const text = `${body}\n\n— ${name}${email ? ` <${email}>` : ""}`;
   window.location.href = `mailto:${PERSON.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
 };
 
 /* Letters go to /api/letter (a Vercel function that emails them via Resend). If the
    letterbox isn't connected yet, or the network fails, the mail app opens instead. */
-async function post(letter) {
+export async function post(letter) {
   try {
     const r = await fetch("/api/letter", {
       method: "POST",

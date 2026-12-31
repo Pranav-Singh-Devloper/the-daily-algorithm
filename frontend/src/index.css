@@ -346,3 +346,17 @@ body {
     background: #ffffff;
   }
 }
+
+/* ---- Redesign preview: three fonts only. Fraunces for headings, Newsreader for
+   reading text, Archivo for small labels and buttons. ---- */
+html.preview .font-kicker,
+html.preview .font-mono-np,
+html.preview [data-sonner-toaster] {
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+}
+@media print {
+  /* the preview has no one-page sheet, so it prints as it looks */
+  html.preview body * {
+    visibility: visible;
+  }
+}

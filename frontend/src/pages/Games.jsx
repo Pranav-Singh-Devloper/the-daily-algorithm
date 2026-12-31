@@ -136,7 +136,7 @@ const HandiArt = () => (
   </svg>
 );
 
-const ART = { "paper-plane-post": PlaneArt, "lost-and-found": CalfArt, "matki-phod": HandiArt };
+export const GAME_ART = { "paper-plane-post": PlaneArt, "lost-and-found": CalfArt, "matki-phod": HandiArt };
 
 /* A round rubber stamp, inked in azure: "Pranav's Favourite". */
 function FavStamp() {
@@ -262,7 +262,7 @@ export default function Games() {
 
         <div className="grid sm:grid-cols-2 gap-5 sm:gap-8 mt-8 sm:mt-12">
           {GAMES.map((g, i) => {
-            const Art = ART[g.slug];
+            const Art = GAME_ART[g.slug];
             return (
               <motion.div
                 key={g.slug}

@@ -79,7 +79,7 @@ function App() {
           <Route path="/games/lost-and-found" element={<LostAndFound />} />
           <Route path="/games/matki-phod" element={<MatkiPhod />} />
           <Route path="/play" element={<Navigate to="/games/paper-plane-post" replace />} />
-          {PREVIEW_PATH && <Route path={PREVIEW_PATH} element={<Preview />} />}
+          {PREVIEW_PATH && <Route path={`${PREVIEW_PATH}/*`} element={<Preview />} />}
           <Route path="*" element={<Home />} />
         </Routes>
       </BrowserRouter>

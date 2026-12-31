@@ -103,11 +103,16 @@ frontend/src/
 
 ## Redesign preview (private route)
 
-`/<code>` renders `pages/Preview.jsx`: Home with `PreviewContext` on, `html.preview` set, and
-noindex. The code is `REACT_APP_PREVIEW_CODE` (`frontend/.env.local` and the Vercel project env);
-the repo is public, so never write the number in code, docs or commit messages. Put redesign changes
-behind `usePreview()` (`utils/preview.js`) or `html.preview` CSS, so `/` stays unchanged until
-the owner approves; then remove the branch and keep the new version.
+`/<code>` renders `pages/Preview.jsx` (noindex, `html.preview` set). The redesign has its own
+sections and case-study page in `src/preview/`, sharing `data/content.js`; edit those, never the
+public components, so `/` stays unchanged until the owner approves. Then `src/preview/` replaces the
+old sections. The code is `REACT_APP_PREVIEW_CODE` (`frontend/.env.local` and the Vercel project env);
+the repo is public, so never write the number in code, docs or commit messages.
+
+Redesign rules (owner + designer feedback): no decoration (no textures, plane, pen cursor, stamps,
+feathers, ticker, reveals, count-ups); three fonts only: Fraunces headings (`font-heading`), Newsreader
+text (`font-body`), Archivo for labels and buttons (`font-sans-np`); blue sticky nav bar; music and
+dark mode at the bottom; Games gets its own highlighted section.
 
 ## Non-obvious engineering rules
 

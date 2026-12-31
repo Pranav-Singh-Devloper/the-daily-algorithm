@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useLocation } from "react-router-dom";
-import { isPreviewPath } from "@/utils/preview";
 
 /* Fountain-pen cursor: nib anchored at the pointer, leans into clicks,
    lifts over interactive elements, fades over text fields. Fine pointers only. */
 export default function PenCursor() {
   const { pathname } = useLocation();
-  const newspaper = pathname === "/" || isPreviewPath(pathname);
+  const newspaper = pathname === "/";
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
   const sx = useSpring(x, { stiffness: 560, damping: 42, mass: 0.35 });

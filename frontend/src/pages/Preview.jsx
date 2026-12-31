@@ -1,10 +1,17 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
-import Home from "@/pages/Home";
-import { PreviewContext } from "@/utils/preview";
+import { Link, Route, Routes, useLocation } from "react-router-dom";
+import { Toaster } from "@/components/ui/sonner";
+import { isPreviewPath } from "@/utils/preview";
+import PreviewHome from "@/preview/Home";
+import PreviewCase from "@/preview/Case";
+import { Footer, Header, TabBar } from "@/preview/Shell";
 
-// The home page with redesign changes switched on. Unlinked and kept out of search.
+// The redesign, at a private address: unlinked and kept out of search. It has its own
+// sections in src/preview, so nothing changed here can reach the public page.
 export default function Preview() {
+  const { pathname } = useLocation();
+  const home = isPreviewPath(pathname);
+
   useEffect(() => {
     const robots = document.createElement("meta");
     robots.name = "robots";
@@ -21,16 +28,24 @@ export default function Preview() {
   }, []);
 
   return (
-    <PreviewContext.Provider value={true}>
-      <Home />
+    <div className="relative min-h-screen bg-paper text-ink" id="top">
+      <Header key={`h-${home}`} home={home} />
+      <Routes>
+        <Route index element={<PreviewHome />} />
+        <Route path="projects/:slug" element={<PreviewCase />} />
+        <Route path="*" element={<PreviewHome />} />
+      </Routes>
+      <Footer home={home} />
+      <TabBar key={`t-${home}`} home={home} />
+      <Toaster position="bottom-center" mobileOffset={{ bottom: 76 }} />
       <Link
         to="/"
         target="_blank"
         data-testid="preview-tag"
-        className="fixed right-0 top-1/2 -translate-y-1/2 z-50 bg-ink text-paper font-kicker font-bold uppercase tracking-[0.14em] text-[10px] px-1 py-3 [writing-mode:vertical-rl] print:hidden"
+        className="absolute right-4 top-3 md:fixed md:right-0 md:top-1/2 md:-translate-y-1/2 z-50 bg-ink text-paper font-sans-np font-medium text-[11px] px-2 py-1 md:px-1 md:py-3 md:[writing-mode:vertical-rl] print:hidden"
       >
-        Preview · see current site
+        Preview<span className="max-md:hidden"> · see current site</span>
       </Link>
-    </PreviewContext.Provider>
+    </div>
   );
 }
