@@ -3,6 +3,12 @@
 All notable changes, newest first.
 
 
+
+## v32 — Own domain: pranav-singh.dev
+
+- Bought at Hostinger; nameservers point to Vercel (ns1/ns2.vercel-dns.com), so DNS is managed in Vercel (`vercel dns ls pranav-singh.dev`).
+- `www.pranav-singh.dev` redirects permanently to the apex (`vercel.json` host redirect).
+- Canonical, og:url, og:image and twitter:image now use https://pranav-singh.dev/ (they pointed at an old pranavsingh-dev.vercel.app address).
 ## v31 — Phone plane back on its line, under the text
 
 - Phones: the plane's x and heading are the exact path point again (the v30 springs let it slide off its line).

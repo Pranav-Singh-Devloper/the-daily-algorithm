@@ -3,5 +3,13 @@
   "installCommand": "yarn install",
   "buildCommand": "yarn build",
   "outputDirectory": "build",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.pranav-singh.dev" }],
+      "destination": "https://pranav-singh.dev/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
 }

@@ -12,6 +12,9 @@ cd frontend && yarn build            # static build → frontend/build (Vercel r
 cd frontend && yarn add <pkg>        # ONLY yarn, never npm
 ```
 
+Live at **https://pranav-singh.dev** (Hostinger registration, Vercel nameservers + DNS;
+www redirects to the apex in `frontend/vercel.json`).
+
 Static site plus one Vercel function: `frontend/api/letter.js` (POST /api/letter) emails
 contact-form letters through Resend. It needs `RESEND_API_KEY` and `CONTACT_TO` (optional
 `CONTACT_FROM`) in the Vercel project's environment; without them it answers 503 and the
