@@ -2,12 +2,12 @@ import { Link } from "react-router-dom";
 import { Briefcase, Code2, Gamepad2, Home, Mail } from "lucide-react";
 import { PERSON } from "@/data/content";
 import { PREVIEW_PATH } from "@/utils/preview";
-import useScrollSpy from "@/hooks/useScrollSpy";
 import AmbientAudio from "@/components/AmbientAudio";
 import ThemeToggle from "@/components/ThemeToggle";
 import { TODAY_LINE } from "@/utils/date";
 import { SECTIONS, calm } from "./copy";
 import { goTo, small } from "./ui";
+import useActive from "./useActive";
 
 export const GAMES_PATH = `${PREVIEW_PATH}/games`;
 
@@ -17,7 +17,7 @@ const ICONS = { about: Home, experience: Briefcase, projects: Code2, contact: Ma
 const href = (id) => `${PREVIEW_PATH}#${id}`;
 
 export function Header({ home }) {
-  const active = useScrollSpy(IDS);
+  const active = useActive(IDS);
   return (
     <>
       <header className="relative z-10 px-4 sm:px-8 pt-3 pb-4 md:pb-6 print:hidden">
@@ -30,7 +30,7 @@ export function Header({ home }) {
           <a
             href={href("about")}
             onClick={goTo("about")}
-            className="block w-fit md:mx-auto md:mt-5 font-heading font-black uppercase tracking-tight leading-none text-[1.35rem] md:text-6xl lg:text-7xl xl:text-[5.25rem]"
+            className="block w-fit md:mx-auto md:mt-5 font-heading font-black uppercase tracking-tight leading-none whitespace-nowrap text-[1.35rem] md:text-[3.5rem] lg:text-7xl xl:text-[5.25rem]"
           >
             The Daily Algorithm
           </a>
@@ -63,7 +63,7 @@ export function Header({ home }) {
 }
 
 export function TabBar({ home, games }) {
-  const active = useScrollSpy(IDS);
+  const active = useActive(IDS);
   return (
     <nav
       aria-label="Sections"
@@ -131,9 +131,9 @@ export function Footer({ home }) {
             <Link
               to={GAMES_PATH}
               data-testid="games-button"
-              className="h-10 xl:h-[52px] px-3 xl:px-0 inline-flex xl:flex-col items-center justify-center gap-2 xl:gap-0.5 bg-azure text-paper border border-azure font-sans-np font-semibold text-[13px] xl:text-[11px] hover:bg-ink hover:border-ink transition-colors"
+              className="games-pulse h-10 xl:h-[60px] px-3 xl:px-0 inline-flex xl:flex-col items-center justify-center gap-2 xl:gap-0.5 bg-azure text-paper border-2 border-paper font-sans-np font-bold text-[13px] xl:text-xs hover:bg-ink hover:border-ink transition-colors"
             >
-              <Gamepad2 size={18} aria-hidden="true" />
+              <Gamepad2 size={24} aria-hidden="true" className="games-wiggle" />
               Games
             </Link>
             <AmbientAudio plain />

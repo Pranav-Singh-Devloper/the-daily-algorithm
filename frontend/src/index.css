@@ -354,13 +354,20 @@ html.preview .font-mono-np,
 html.preview [data-sonner-toaster] {
   font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
 }
-/* the same paper, still and fainter, so it reads as stock rather than as a stain */
-html.preview .paper-texture {
-  transform: none;
-  opacity: 0.45;
+/* the games button asks to be noticed: a ring spreads out and the controller shakes */
+@keyframes games-pulse {
+  0%, 60% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--azure) 60%, transparent); }
+  100% { box-shadow: 0 0 0 14px transparent; }
 }
-html.preview.night .paper-texture {
-  opacity: 0.2;
+@keyframes games-wiggle {
+  0%, 60%, 100% { transform: rotate(0); }
+  66%, 78% { transform: rotate(-16deg); }
+  72%, 84% { transform: rotate(16deg); }
+}
+.games-pulse { animation: games-pulse 2.8s ease-out infinite; }
+.games-wiggle { animation: games-wiggle 2.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .games-pulse, .games-wiggle { animation: none; }
 }
 @media print {
   html.preview .paper-texture {

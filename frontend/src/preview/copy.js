@@ -32,3 +32,51 @@ export const GAME_LINES = {
 // "MAY 2026 — JULY 2026" → "May 2026 – July 2026"
 export const calm = (s) =>
   s.toLowerCase().replace(/(^|\s)\p{L}/gu, (m) => m.toUpperCase()).replace(/—/g, "–");
+
+// Experience cards, in the order of EXPERIENCES: the same facts, cut down to what fits a card.
+export const ROLES = [
+  {
+    tab: "Slay Health",
+    stat: "19",
+    statLabel: "agents in one diagnostic system",
+    points: [
+      "Architected it in LangGraph, with agents working in parallel",
+      "Built hybrid RAG and validated PDF/OCR extraction to cut hallucinations",
+      "Shipped a WhatsApp voice chatbot with ~300ms time-to-first-token",
+    ],
+    tools: "LangGraph · BGE + BM25 · Pydantic v2 · Claude, Gemini, Llama, Groq · 4-bit VLMs",
+  },
+  {
+    tab: "Open source",
+    stat: "7",
+    statLabel: "pull requests merged",
+    points: [
+      "UTF-8 fix in the crewAI CLI (★62k)",
+      "Websocket and stderr fixes across JdeRobot's robotics tools",
+      "REST validation and pagination fixes in Apicurio Registry",
+    ],
+    tools: "Five more in review, including Flagsmith (★10.6k)",
+  },
+  {
+    tab: "MA Studio",
+    stat: "70B",
+    statLabel: "model paired with BM25 search",
+    points: [
+      "Designed lexical-semantic retrieval on MongoDB Atlas Search",
+      "Wrote async FastAPI services that stay non-blocking under load",
+      "Migrated database schemas and secured sessions with JWT",
+    ],
+    tools: "OpenRouter · Together AI · FastAPI · Supabase Auth · Railway · Vercel",
+  },
+  {
+    tab: "GDG",
+    stat: "2",
+    statLabel: "hackathons run end to end",
+    points: [
+      "NST Hackathon at Neutron: inter-college, ₹70,000+ prize pool",
+      "Ideaverse: an innovation sprint for our college",
+      "Coordinated sponsors, mentors, faculty and on-ground operations",
+    ],
+    tools: "Operations · Communications · Logistics",
+  },
+];

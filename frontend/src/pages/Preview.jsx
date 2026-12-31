@@ -8,17 +8,17 @@ import PreviewCase from "@/preview/Case";
 import PreviewGames from "@/preview/Games";
 import { Footer, Header, TabBar } from "@/preview/Shell";
 
-// The plane waits in the free space of the first screen: between the name and the photo, or
-// on phones beside the profile links. [x as a fraction of the width, y in px]
+// The plane waits in the free space beside the buttons and profile links.
+// [x as a fraction of the width, y in px]; y must never decrease
 const planeOpening = (w) => {
-  if (w >= 640) {
-    return [
-      [0.36, 300], [0.44, 312], [0.52, 345], [0.6, 405], [0.645, 490], [0.655, 600],
-      [0.62, 700], [0.55, 780], [0.47, 860], [0.42, 960], [0.4, 1080], [0.39, 1180],
-    ];
-  }
   const links = document.getElementById("hero-links")?.getBoundingClientRect();
   const y = links ? links.top + links.height / 2 + window.scrollY : 550;
+  if (w >= 640) {
+    return [
+      [0.36, y - 42], [0.43, y - 38], [0.5, y - 26], [0.57, y], [0.62, y + 70], [0.6, y + 170],
+      [0.53, y + 260], [0.45, y + 360], [0.41, y + 470], [0.4, y + 580],
+    ];
+  }
   return [
     [0.44, y - 2], [0.62, y - 1], [0.8, y], [0.88, y + 60], [0.78, y + 160],
     [0.5, y + 260], [0.3, y + 380], [0.34, y + 520],

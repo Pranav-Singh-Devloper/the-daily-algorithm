@@ -2,27 +2,26 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Download } from "lucide-react";
-import { PERSON, HIGHLIGHTS, EXPERIENCES, PROJECTS, OPEN_SOURCE, SKILLS, OFF_THE_RECORD, LIFE_PHOTOS, SHLOKA } from "@/data/content";
-import PhoneFold from "@/components/PhoneFold";
+import { PERSON, HIGHLIGHTS, PROJECTS, OPEN_SOURCE, SKILLS, OFF_THE_RECORD, LIFE_PHOTOS, SHLOKA } from "@/data/content";
 import { CountUp } from "@/components/CountUp";
 import { Reveal } from "@/components/Reveal";
-import { HONOURS, calm } from "./copy";
+import { HONOURS } from "./copy";
 import { Links, Section, Text, caseUrl, goTo, lift, primary, secondary, small, textLink } from "./ui";
 import Contact from "./Contact";
+import Experience from "./Experience";
+import GamesBanner from "./GamesBanner";
 
 const Hero = () => (
   <section id="about" className="relative z-10 px-4 sm:px-8 pt-6 sm:pt-12 pb-6" data-testid="p-about">
     <div className="max-w-6xl mx-auto">
-      <div className="grid grid-cols-[1fr_38%] md:grid-cols-[1fr_260px] lg:grid-cols-[1fr_300px] gap-x-5 lg:gap-x-16 gap-y-5">
-        <div className="self-end">
-          <Reveal>
-            <h1 className="font-heading font-black tracking-tight leading-[0.98] text-[2.7rem] sm:text-7xl lg:text-[5.5rem]">
-              {PERSON.name.split(" ").map((w) => <span key={w} className="block">{w} </span>)}
-            </h1>
-          </Reveal>
-          <p className="font-heading font-semibold italic leading-snug text-azure text-lg sm:text-2xl lg:text-3xl mt-4 lg:mt-6">{PERSON.tagline}</p>
-        </div>
-        <figure className="md:row-span-2">
+      <div className="grid grid-cols-[1fr_38%] md:grid-cols-[1fr_260px] lg:grid-cols-[1fr_300px] md:grid-rows-[auto_auto_1fr] gap-x-5 lg:gap-x-16 gap-y-4 sm:gap-y-5">
+        <Reveal className="max-md:col-span-2 md:mt-4">
+          <h1 className="font-heading font-black tracking-tight leading-none whitespace-nowrap text-[14.5vw] sm:text-[5.2rem] md:text-[3.9rem] lg:text-[5.6rem] xl:text-[7.4rem]">
+            {PERSON.name}
+          </h1>
+        </Reveal>
+        <p className="font-heading font-semibold italic leading-snug text-azure text-2xl lg:text-3xl max-md:self-center">{PERSON.tagline}</p>
+        <figure className="md:col-start-2 md:row-start-1 md:row-span-3">
           <img
             src={PERSON.portrait}
             alt={`Portrait of ${PERSON.name}`}
@@ -61,30 +60,6 @@ const Hero = () => (
       </dl>
     </div>
   </section>
-);
-
-const Experience = () => (
-  <Section id="experience" kicker="Dispatches" title="Experience">
-    <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-ink">
-      {EXPERIENCES.map((x) => (
-        <article key={x.role + x.org} className={`bg-card border-r border-b border-ink p-4 sm:p-7 ${lift}`}>
-          <p className="font-sans-np text-[13px] text-ink-soft mb-1.5">
-            <span className="font-semibold text-azure">{calm(x.period)}</span> · {calm(x.location)}
-          </p>
-          <PhoneFold
-            head={
-              <>
-                <span className="block font-heading font-bold text-xl sm:text-2xl leading-snug">{x.role}</span>
-                <span className="block font-body text-base italic text-ink-soft">{x.org}</span>
-              </>
-            }
-          >
-            <Text className="text-base mt-3">{x.summary}</Text>
-          </PhoneFold>
-        </article>
-      ))}
-    </div>
-  </Section>
 );
 
 const Project = ({ p, lead }) => {
@@ -229,6 +204,7 @@ export default function PreviewHome() {
       <Hero />
       <Experience />
       <Projects />
+      <GamesBanner />
       <OpenSource />
       <Skills />
       <Achievements />
