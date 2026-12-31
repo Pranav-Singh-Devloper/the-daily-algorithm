@@ -2,6 +2,11 @@
 
 All notable changes, newest first.
 
+
+## v31 — Phone plane back on its line, under the text
+
+- Phones: the plane's x and heading are the exact path point again (the v30 springs let it slide off its line).
+- The plane no longer sits in front of the copy on phones; like desktop it flies under the sections. Removed the dead depth z-index toggle (it never applied on a plain div).
 ## v30 — Phone paper plane stays centred
 
 - Phones: the background plane is now `position: fixed` and its height on screen is set from the raw scroll, so it holds the screen's vertical centre even through fast flings and down to the footer. (The old 0.72 scale sat on a 0×0 wrapper and shrank the whole path, so the plane crept up the screen.)

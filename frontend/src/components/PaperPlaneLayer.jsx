@@ -212,7 +212,6 @@ export default function PaperPlaneLayer() {
   const blurPx = useMotionValue(0);
   const shY = useMotionValue(3);
   const shB = useMotionValue(5);
-  const zIdx = useMotionValue(50);
   // Idle hover: the plane never sits perfectly still
   const idleX = useMotionValue(0);
   const idleY = useMotionValue(0);
@@ -231,14 +230,12 @@ export default function PaperPlaneLayer() {
     return () => ctl.forEach((c) => c.stop());
   }, [idleX, idleY, idleRot, idleBank]);
   // Phone flight: the plane is position:fixed, so the browser keeps it on screen
-  // while scrolling; JS only sets its height on screen (exact) and its x / heading
-  // (sprung, so a fast flick glides instead of whipping side to side).
+  // while scrolling; JS places it on the exact path point and heading (no springs,
+  // or it slides off its line).
   const pointY = useMotionValue(START_Y);
   const phoneY = useTransform([pointY, scrollY], ([py, sy]) => py - sy);
-  const rawX = useMotionValue(0);
-  const rawRot = useMotionValue(0);
-  const phoneX = useSpring(rawX, { stiffness: 70, damping: 18, mass: 0.8 });
-  const phoneRot = useSpring(rawRot, { stiffness: 80, damping: 20 });
+  const phoneX = useMotionValue(0);
+  const phoneRot = useMotionValue(0);
   const filter = useMotionTemplate`blur(${blurPx}px) drop-shadow(0 ${shY}px ${shB}px rgba(18,18,18,0.3))`;
 
   useMotionValueEvent(effP, "change", (p) => {
@@ -257,8 +254,8 @@ export default function PaperPlaneLayer() {
     while (dA < -Math.PI) dA += 2 * Math.PI;
     const curv = dA / (2 * e);
     pointY.set(pa.y);
-    rawX.set(pa.x);
-    rawRot.set((Math.atan2(pb.y - pc.y, pb.x - pc.x) * 180) / Math.PI);
+    phoneX.set(pa.x);
+    phoneRot.set((Math.atan2(pb.y - pc.y, pb.x - pc.x) * 180) / Math.PI);
     bank.set(clamp(curv * 4200, -60, 60));
     const dx = pa.x - pc.x;
     const dy = pa.y - pc.y;
@@ -266,13 +263,10 @@ export default function PaperPlaneLayer() {
     yaw.set((dx / sp) * -26);
     const d = 0.5 + 0.5 * Math.sin(p * Math.PI * 3.2 + 0.8);
     scale.set(0.7 + d * 0.55);
-    // Phones: the plane stays in front of the (mostly opaque) cards, so instead of
-    // ducking behind them it fades back to a light watermark over the text.
-    opacity.set(phoneRef.current ? 0.32 + d * 0.48 : 0.45 + d * 0.55);
+    opacity.set(0.45 + d * 0.55);
     blurPx.set((1 - d) * 2.2);
     shY.set(2 + d * 5);
     shB.set(3 + d * 7);
-    zIdx.set(d > 0.45 ? 50 : 4);
   });
 
   // Compose intro + flight dynamics
@@ -369,9 +363,9 @@ export default function PaperPlaneLayer() {
       {phone ? (
         <motion.div
           className="fixed top-0 left-0"
-          style={{ zIndex: 50, x: phoneX, y: phoneY }}
+          style={{ x: phoneX, y: phoneY }}
         >
-          {/* not tappable on phones: it sits over the copy and would steal taps */}
+          {/* flies under the sections (z-10), like desktop; not tappable on phones */}
           <motion.div
             data-testid="paper-plane"
             style={{
@@ -388,7 +382,7 @@ export default function PaperPlaneLayer() {
           </motion.div>
         </motion.div>
       ) : (
-        <div className="absolute top-0 left-0" style={{ zIndex: zIdx }}>
+        <div className="absolute top-0 left-0">
           <motion.div
             data-testid="paper-plane"
             onClick={barrelRoll}

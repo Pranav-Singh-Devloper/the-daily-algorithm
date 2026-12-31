@@ -105,9 +105,9 @@ frontend/src/
    Observing the translated child never fires (clipped → ratio 0).
 2. **CountUp**: the regex match is memoised via `useMemo([value])`. Putting the match
    object in deps restarts the animation every render (this bug shipped once).
-3. **Plane z-ordering**: trail SVG lives at `z-[5]` (behind content, sections are
-   `z-10`); the plane's z toggles 4 ↔ 50 by depth — the z must sit on the outer
-   wrapper (`transform: scale()` creates a stacking context that traps inner z).
+3. **Plane z-ordering**: trail SVG lives at `z-[5]` and the plane has no z-index, so
+   both always fly *under* the sections (`z-10`) and never cover text. Keep it that way
+   (the owner asked: the plane must not come in front of written text).
 4. **Theme**: colors flow through CSS vars (--paper/--ink/--card/--azure/…) mapped in
    `tailwind.config.js` (`ink`, `paper`, `card`, `paper2`, `ink-soft`, `rule-light`,
    `azure`). `--card` must stay an **HSL triplet** (`0 0% 100%`) because the
@@ -140,7 +140,7 @@ frontend/src/
    body) is used for experiences, skill categories, honours, Off the Record items and the
    contact form; `MoreText` clamps the About lede; Projects renders a separate phone list
    (`projects-phone`) and hides the newspaper layout below sm; the Wire shows 3 merged PRs
-   then "Show all"; justified text and the plane's flight line are desktop-only. On phones the plane itself is `position: fixed` at the screen centre (raw scroll, not the spring), always in front, faded, not tappable. When you
+   then "Show all"; justified text and the plane's flight line are desktop-only. On phones the plane itself is `position: fixed` at the screen centre (raw scroll, not the spring), placed on the exact path point (no springs, or it leaves its line), under the text, not tappable. When you
    add a section, keep the phone version to headings + one tap. Desktop must not change.
 13. **Games on phones**: all three are touch games (tap, or hold & drag). Lost & Found lifts
    the flute 44px above a touch so the thumb doesn't hide it; game fields block long-press
