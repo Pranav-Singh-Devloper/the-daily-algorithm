@@ -43,7 +43,7 @@ const Hero = () => (
               <Download size={15} aria-hidden="true" /> Résumé
             </a>
           </div>
-          <div className="flex flex-wrap gap-x-5 gap-y-2 mt-5" id="hero-links">
+          <div className="flex flex-wrap gap-x-5 gap-y-2 mt-5">
             <a href={PERSON.github} target="_blank" rel="noreferrer" className={textLink}>GitHub</a>
             <a href={PERSON.linkedin} target="_blank" rel="noreferrer" className={textLink}>LinkedIn</a>
             <a href={PERSON.huggingface} target="_blank" rel="noreferrer" className={textLink}>Hugging Face</a>

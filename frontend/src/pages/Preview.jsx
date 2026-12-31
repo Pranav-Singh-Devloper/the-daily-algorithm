@@ -1,28 +1,22 @@
 import { useEffect } from "react";
 import { Link, Route, Routes, useLocation } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
-import PaperPlaneLayer from "@/components/PaperPlaneLayer";
+import PaperPlaneLayer, { OPENING } from "@/components/PaperPlaneLayer";
 import { isPreviewPath } from "@/utils/preview";
 import PreviewHome from "@/preview/Home";
 import PreviewCase from "@/preview/Case";
 import PreviewGames from "@/preview/Games";
 import { Footer, Header, TabBar } from "@/preview/Shell";
 
-// The plane waits in the free space beside the buttons and profile links.
-// [x as a fraction of the width, y in px]; y must never decrease
+// The main page's flight path. Only the take-off differs: it is lifted clear of the solid nav
+// bar, and on phones it waits in the header beside the date instead of on the text.
 const planeOpening = (w) => {
-  const links = document.getElementById("hero-links")?.getBoundingClientRect();
-  const y = links ? links.top + links.height / 2 + window.scrollY : 550;
-  if (w >= 640) {
-    return [
-      [0.36, y - 42], [0.43, y - 38], [0.5, y - 26], [0.57, y], [0.62, y + 70], [0.6, y + 170],
-      [0.53, y + 260], [0.45, y + 360], [0.41, y + 470], [0.4, y + 580],
-    ];
-  }
-  return [
-    [0.44, y - 2], [0.62, y - 1], [0.8, y], [0.88, y + 60], [0.78, y + 160],
-    [0.5, y + 260], [0.3, y + 380], [0.34, y + 520],
-  ];
+  const header = document.querySelector("header")?.getBoundingClientRect();
+  const nav = header ? header.bottom + window.scrollY : 170;
+  let start = [[0.09, nav - 66], [0.15, nav - 60], [0.235, nav - 26]];
+  if (w < 1024) start = [[0.06, nav - 56], [0.2, nav - 55], [0.38, nav - 52], [0.42, nav + 40]];
+  if (w < 768) start = [[0.24, 53], [0.45, 53], [0.72, 54], [0.8, 130]];
+  return [...start, ...OPENING.slice(3)];
 };
 
 // The redesign, at a private address: unlinked and kept out of search. It has its own

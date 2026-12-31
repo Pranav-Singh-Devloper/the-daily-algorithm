@@ -32,7 +32,7 @@ function smoothPath(pts) {
 /* Hand-drawn opening: lifts off the top-left white space, sweeps right across
    the hero, then curves back left and down. Points are [x as fraction of width,
    y in px]; after that the organic wander takes over for the rest of the page. */
-const OPENING = [
+export const OPENING = [
   [0.09, 142],
   [0.15, 150],
   [0.235, 200],
