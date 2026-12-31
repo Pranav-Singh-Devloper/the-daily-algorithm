@@ -9,6 +9,8 @@ import PaperPlanePost from "@/pages/games/PaperPlanePost";
 import LostAndFound from "@/pages/games/LostAndFound";
 import MatkiPhod from "@/pages/games/MatkiPhod";
 import PenCursor from "@/components/PenCursor";
+import Preview from "@/pages/Preview";
+import { PREVIEW_PATH } from "@/utils/preview";
 
 class ErrorBoundary extends Component {
   constructor(props) {
@@ -77,6 +79,7 @@ function App() {
           <Route path="/games/lost-and-found" element={<LostAndFound />} />
           <Route path="/games/matki-phod" element={<MatkiPhod />} />
           <Route path="/play" element={<Navigate to="/games/paper-plane-post" replace />} />
+          {PREVIEW_PATH && <Route path={PREVIEW_PATH} element={<Preview />} />}
           <Route path="*" element={<Home />} />
         </Routes>
       </BrowserRouter>

@@ -101,6 +101,14 @@ frontend/src/
 └── utils/{date.js, ambient.js, bansuri.js, intro.js}   bansuri = synthesized Raag Bhupali, ducks jazz
 ```
 
+## Redesign preview (private route)
+
+`/<code>` renders `pages/Preview.jsx`: Home with `PreviewContext` on, `html.preview` set, and
+noindex. The code is `REACT_APP_PREVIEW_CODE` (`frontend/.env.local` and the Vercel project env);
+the repo is public, so never write the number in code, docs or commit messages. Put redesign changes
+behind `usePreview()` (`utils/preview.js`) or `html.preview` CSS, so `/` stays unchanged until
+the owner approves; then remove the branch and keep the new version.
+
 ## Non-obvious engineering rules
 
 1. **Masked reveals**: `MaskedLines` animates a child span inside an `overflow-hidden`
